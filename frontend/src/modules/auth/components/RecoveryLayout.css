@@ -27,6 +27,7 @@ de recuperação, reutilizando os estilos da tela de login.
   outline-offset: 2px;
 }
 
+<<<<<<< HEAD
 .recovery__back-link[aria-disabled='true'] {
   opacity: 0.6;
   pointer-events: none;
@@ -39,6 +40,8 @@ de recuperação, reutilizando os estilos da tela de login.
   font-size: var(--font-xs);
 }
 
+=======
+>>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
 .recovery__description {
   margin: 0;
   color: var(--text-disabled);
