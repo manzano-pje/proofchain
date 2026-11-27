@@ -1,6 +1,7 @@
 package com.proofchain.user.interfaces.controller;
 
 import com.proofchain.user.applications.command.CreateUserCommand;
+import com.proofchain.user.applications.command.NewPasswordCommand;
 import com.proofchain.user.applications.command.TokenValidationCommand;
 import com.proofchain.user.applications.command.UpdateUserCommand;
 import com.proofchain.user.applications.handler.CreateUserHandler;
@@ -271,7 +272,8 @@ public class UserController {
 
     @PatchMapping("/reset-password")
     public ResponseEntity<String> newPassword(@Valid @RequestBody NewPasswordDto newPassword){
-        resetPassword.newPassword(newPassword);
+        NewPasswordCommand command = new NewPasswordCommand(newPassword);
+        resetPassword.newPassword(command);
         return ResponseEntity.ok("Senha alterada com sucesso.");
     }
 }
