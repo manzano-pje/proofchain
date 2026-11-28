@@ -19,6 +19,7 @@ public class PasswordResetToken {
     private String token;
     private String password;
     private Instant expirationDate;
+    private int attempts;
 
     @OneToOne(targetEntity = User.class, fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
