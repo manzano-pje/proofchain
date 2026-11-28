@@ -7,12 +7,12 @@ File..........: ValidateRecoveryCode.vue
 Version.......: 1.0.0
 
 Description...:
-Apresenta a etapa de entrada do código recebido por e-mail.
+Valida o código de recuperação recebido pelo usuário.
 
 Responsibilities:
-- Validar o formato do código informado.
-- Orientar o usuário sobre o estado da integração.
-- Apresentar mensagens pelo Modal global.
+- Validar e enviar o código ao backend.
+- Manter o e-mail e o código para a etapa de redefinição.
+- Apresentar os resultados pelo Modal global.
 
 Dependencies..:
 - RecoveryLayout
@@ -26,22 +26,25 @@ BEM
 -->
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
 import Modal from '@/core/components/ui/Modal/Modal.vue'
 import RecoveryLayout from '@/modules/auth/components/RecoveryLayout.vue'
-import { RECOVERY_EMAIL_STORAGE_KEY } from '@/modules/auth/services/PasswordRecovery.service'
+import { passwordRecoveryService } from '@/modules/auth/services/PasswordRecovery.service'
 
 defineOptions({ name: 'ValidateRecoveryCodeView' })
 
+const EMAIL_STORAGE_KEY = 'proofchain.password-recovery.email'
+const TOKEN_STORAGE_KEY = 'proofchain.password-recovery.token'
 const router = useRouter()
-const email = ref(sessionStorage.getItem(RECOVERY_EMAIL_STORAGE_KEY) ?? '')
+const email = ref(sessionStorage.getItem(EMAIL_STORAGE_KEY) ?? '')
 const token = ref('')
 const tokenError = ref('')
+const isSubmitting = ref(false)
 const showModal = ref(false)
-const modalType = ref<'success' | 'warning' | 'error'>('warning')
+const modalType = ref<'success' | 'error'>('error')
 const modalTitle = ref('')
 const modalMessage = ref('')
 const maskedEmail = computed(() => {
@@ -50,7 +53,11 @@ const maskedEmail = computed(() => {
   return `${name.slice(0, 2)}***@${domain}`
 })
 
-function openModal(type: 'success' | 'warning' | 'error', title: string, message: string): void {
+onMounted(() => {
+  if (!email.value) void router.replace({ name: 'requestPasswordRecovery' })
+})
+
+function openModal(type: 'success' | 'error', title: string, message: string): void {
   modalType.value = type
   modalTitle.value = title
   modalMessage.value = message
@@ -61,20 +68,30 @@ function closeModal(): void {
   showModal.value = false
 }
 
-function handleSubmit(): void {
+async function handleSubmit(): Promise<void> {
   tokenError.value = ''
 
   if (!/^\d{6}$/.test(token.value)) {
     tokenError.value = 'Informe o código de 6 dígitos recebido por e-mail.'
     return
   }
+  if (isSubmitting.value) return
 
-  // TODO: Conectar à validação do backend após ela deixar de alterar a senha.
-  openModal(
-    'warning',
-    'Validação indisponível',
-    'Não foi possível validar o código neste momento. Tente novamente mais tarde.',
-  )
+  isSubmitting.value = true
+  try {
+    await passwordRecoveryService.validateCode(email.value, token.value)
+    sessionStorage.setItem(TOKEN_STORAGE_KEY, token.value)
+    closeModal()
+    void router.push({ name: 'resetPassword' })
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível validar o código informado. Tente novamente.'
+    openModal('error', 'Código não validado', message)
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 function requestAnotherCode(): void {
@@ -89,8 +106,8 @@ function requestAnotherCode(): void {
       <header class="login__header">
         <h2 id="recovery-code-title">Confira seu e-mail</h2>
         <p class="recovery__description">
-          Se houver uma conta associada a <strong class="recovery__email">{{ maskedEmail }}</strong>,
-          enviaremos um código de recuperação.
+          Informe o código de verificação enviado para
+          <strong class="recovery__email">{{ maskedEmail }}</strong>.
         </p>
       </header>
     </template>
@@ -120,8 +137,15 @@ function requestAnotherCode(): void {
         </p>
       </div>
 
-      <BaseButton type="submit" variant="primary" class="login__buttom" size="lg" full-width>
-        Validar código
+      <BaseButton
+        type="submit"
+        variant="primary"
+        class="login__buttom"
+        size="lg"
+        full-width
+        :loading="isSubmitting"
+      >
+        {{ isSubmitting ? 'Validando...' : 'Validar código' }}
       </BaseButton>
 
       <RouterLink class="recovery__back-link" :to="{ name: 'requestPasswordRecovery' }">
@@ -138,19 +162,19 @@ function requestAnotherCode(): void {
       <template #actions>
         <BaseButton
           type="button"
+          variant="secondary"
+          class="modal__button modal__button--secondary"
+          @click="closeModal"
+        >
+          Tentar novamente
+        </BaseButton>
+        <BaseButton
+          type="button"
           variant="primary"
           class="modal__button modal__button--primary"
           @click="requestAnotherCode"
         >
           Solicitar novo código
-        </BaseButton>
-        <BaseButton
-          type="button"
-          variant="secondary"
-          class="modal__button modal__button--secondary"
-          @click="closeModal"
-        >
-          Fechar
         </BaseButton>
       </template>
     </Modal>

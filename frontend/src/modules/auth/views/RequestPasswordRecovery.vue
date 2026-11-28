@@ -32,24 +32,22 @@ import { useRouter } from 'vue-router'
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
 import Modal from '@/core/components/ui/Modal/Modal.vue'
 import RecoveryLayout from '@/modules/auth/components/RecoveryLayout.vue'
-import {
-  passwordRecoveryService,
-  RECOVERY_EMAIL_STORAGE_KEY,
-} from '@/modules/auth/services/PasswordRecovery.service'
+import { passwordRecoveryService } from '@/modules/auth/services/PasswordRecovery.service'
 
 defineOptions({ name: 'RequestPasswordRecoveryView' })
 
+const EMAIL_STORAGE_KEY = 'proofchain.password-recovery.email'
 const router = useRouter()
-const email = ref(sessionStorage.getItem(RECOVERY_EMAIL_STORAGE_KEY) ?? '')
+const email = ref(sessionStorage.getItem(EMAIL_STORAGE_KEY) ?? '')
 const emailError = ref('')
 const isSubmitting = ref(false)
 const showModal = ref(false)
-const modalType = ref<'success' | 'warning' | 'error'>('error')
+const modalType = ref<'success' | 'error'>('error')
 const modalTitle = ref('')
 const modalMessage = ref('')
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-function openModal(type: 'success' | 'warning' | 'error', title: string, message: string): void {
+function openModal(type: 'success' | 'error', title: string, message: string): void {
   modalType.value = type
   modalTitle.value = title
   modalMessage.value = message
@@ -79,18 +77,18 @@ async function handleSubmit(): Promise<void> {
   try {
     const normalizedEmail = email.value.trim()
     await passwordRecoveryService.requestCode(normalizedEmail)
-    sessionStorage.setItem(RECOVERY_EMAIL_STORAGE_KEY, normalizedEmail)
+    sessionStorage.setItem(EMAIL_STORAGE_KEY, normalizedEmail)
     openModal(
       'success',
-      'Solicitação realizada',
-      'Se houver uma conta associada ao e-mail informado, você receberá as instruções de recuperação.',
+      'Código enviado',
+      'Confira seu e-mail para obter o código de recuperação.',
     )
-  } catch {
-    openModal(
-      'error',
-      'Não foi possível solicitar a recuperação',
-      'Não foi possível concluir a operação. Tente novamente.',
-    )
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível concluir a operação. Tente novamente.'
+    openModal('error', 'Não foi possível solicitar a recuperação', message)
   } finally {
     isSubmitting.value = false
   }
@@ -107,7 +105,7 @@ function continueToCodeValidation(): void {
     <template #header>
       <header class="login__header">
         <h2 id="recovery-title">Esqueceu sua senha?</h2>
-        <p>Informe seu e-mail para receber as instruções de recuperação.</p>
+        <p>Informe seu e-mail para receber um código de recuperação.</p>
       </header>
     </template>
 
@@ -150,7 +148,7 @@ function continueToCodeValidation(): void {
         full-width
         :loading="isSubmitting"
       >
-        {{ isSubmitting ? 'Enviando...' : 'Enviar código' }}
+        {{ isSubmitting ? 'Enviando...' : 'Enviar código de recuperação' }}
       </BaseButton>
 
       <RouterLink class="recovery__back-link" :to="{ name: 'login' }">

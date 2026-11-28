@@ -6,47 +6,83 @@
 //
 // Description...:
 // Serviço de comunicação para recuperação de senha.
-// Os contratos são mantidos isolados da apresentação das telas.
+// Encaminha as requisições para os endpoints do módulo Auth.
 // =========================================================
 
-const USER_URL = `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/user`
+const AUTH_URL = `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/auth`
 
-export const RECOVERY_EMAIL_STORAGE_KEY = 'proofchain.password-recovery.email'
+interface ApiError {
+  message?: unknown
+  detail?: unknown
+  error?: unknown
+  description?: unknown
+}
 
-async function ensureSuccessfulResponse(response: Response): Promise<void> {
+function getResponseMessage(responseText: string, fallback: string): string {
+  const trimmedResponse = responseText.trim()
+  if (!trimmedResponse) return fallback
+
+  try {
+    const body: unknown = JSON.parse(trimmedResponse)
+
+    if (typeof body === 'string' && body.trim()) return body.trim()
+
+    if (typeof body === 'object' && body !== null) {
+      const errorBody = body as ApiError
+      for (const key of ['message', 'detail', 'error', 'description'] as const) {
+        const message = errorBody[key]
+        if (typeof message === 'string' && message.trim()) return message.trim()
+      }
+    }
+  } catch {
+    return trimmedResponse
+  }
+
+  return fallback
+}
+
+async function sendRequest(path: string, init: RequestInit, fallback: string): Promise<void> {
+  const response = await fetch(`${AUTH_URL}${path}`, init)
+  const responseText = await response.text()
+
   if (!response.ok) {
-    throw new Error(`A solicitação de recuperação falhou (${response.status}).`)
+    throw new Error(getResponseMessage(responseText, fallback))
   }
 }
 
 export const passwordRecoveryService = {
-  /** PATCH /api/v1/user/reset/{email} */
+  /** PATCH /api/v1/auth/reset/{email} */
   async requestCode(email: string): Promise<void> {
-    const response = await fetch(`${USER_URL}/reset/${encodeURIComponent(email)}`, {
-      method: 'PATCH',
-    })
-
-    // O endpoint atual usa 404 para e-mails inexistentes; não diferencie esse caso na interface.
-    if (response.status === 404) return
-
-    await ensureSuccessfulResponse(response)
+    await sendRequest(
+      `/reset/${encodeURIComponent(email)}`,
+      { method: 'PATCH' },
+      'Não foi possível solicitar o código de recuperação.',
+    )
   },
 
-  /**
-   * POST /api/v1/user/reset/validate
-   *
-   * TODO: Conectar à tela quando o endpoint validar o código sem alterar a senha.
-   * Atualmente o handler tenta gravar a senha durante a validação.
-   */
+  /** POST /api/v1/auth/reset/validate */
   async validateCode(email: string, token: string): Promise<void> {
-    const response = await fetch(`${USER_URL}/reset/validate`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
+    await sendRequest(
+      '/reset/validate',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, token }),
       },
-      body: JSON.stringify({ email, token }),
-    })
+      'Não foi possível validar o código informado.',
+    )
+  },
 
-    await ensureSuccessfulResponse(response)
+  /** PATCH /api/v1/auth/newPassword */
+  async updatePassword(email: string, token: string, password: string): Promise<void> {
+    await sendRequest(
+      '/newPassword',
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, token, password }),
+      },
+      'Não foi possível alterar a senha.',
+    )
   },
 }
