@@ -1,6 +1,8 @@
 package com.proofchain.auth.service;
 
+import com.proofchain.auth.Entity.PasswordResetToken;
 import com.proofchain.auth.dtos.NewPasswordDto;
+import com.proofchain.auth.repository.PasswordResetTokenRepository;
 import com.proofchain.shared.exception.InvalidTokenExceptions;
 import com.proofchain.shared.exception.NotFoundException;
 import com.proofchain.shared.exception.PasswordExceptions;
@@ -9,19 +11,14 @@ import com.proofchain.shared.exception.messages.TokenMessages;
 import com.proofchain.shared.exception.messages.UserMessage;
 import com.proofchain.shared.util.EmailService;
 import com.proofchain.user.applications.command.TokenValidationCommand;
-import com.proofchain.auth.Entity.PasswordResetToken;
 import com.proofchain.user.domain.model.User;
-import com.proofchain.auth.repository.PasswordResetTokenRepository;
 import com.proofchain.user.infrastructure.repository.UserRepository;
 import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
-import java.text.ParseException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
@@ -80,7 +77,7 @@ public class ResetPasswordService {
         resetToken.setUser(user);
         resetToken.setPassword(null);
         resetToken.setToken(passwordEncoder.encode(token));
-        resetToken.setExpirationDate(Instant.now().plus(10, ChronoUnit.MINUTES));
+        resetToken.setExpirationDate(Instant.now().plus(3, ChronoUnit.MINUTES));
 
         passwordResetRepository.save(resetToken);
 
@@ -116,30 +113,43 @@ public class ResetPasswordService {
             throw new InvalidTokenExceptions(TokenMessages.TOKEN_EXPIRED);
         }
     }
-
+    @Transactional
     public void newPassword(NewPasswordDto newPassword) {
-        String password = passwordEncoder.encode(newPassword.password());
+        String rawPassword = newPassword.password();
+        String encodedPassword = passwordEncoder.encode(newPassword.password());
+
+        // Pesquisa usuário pelo e-mail informado pelo usuário
         Optional<User> userOptional = userRepository.findByEmail(newPassword.email());
         if(userOptional.isEmpty()) {
             throw new NotFoundException(UserMessage.USER_NOT_FOUND);
         }
-        Optional<PasswordResetToken> passwordResetTokenOptional = passwordResetRepository.findByUser_Id(userOptional.get().getId());
+
+        User user = userOptional.get();
+
+        // Busca o token vinculado ao usuário
+        Optional<PasswordResetToken> passwordResetTokenOptional = passwordResetRepository.findByUser_Id(user.getId());
         if(passwordResetTokenOptional.isEmpty()) {
             throw new NotFoundException(UserMessage.USER_NOT_FOUND);
         }
-        if(!passwordEncoder.matches(newPassword.token(), passwordResetTokenOptional.get().getToken())){
+
+        PasswordResetToken resetToken = passwordResetTokenOptional.get();
+
+        // Valida o token e a data de expiração
+        if(!passwordEncoder.matches(newPassword.token(), resetToken.getToken())){
             throw new InvalidTokenExceptions(TokenMessages.INVALID_TOKEN);
         }
-        if(passwordResetTokenOptional.get().getExpirationDate().isBefore(Instant.now())){
+
+        if(resetToken.getExpirationDate().isBefore(Instant.now())){
             throw new InvalidTokenExceptions(TokenMessages.TOKEN_EXPIRED);
         }
-        if(passwordEncoder.matches(password, userOptional.get().getPassword())){
+
+        // Verifica se a nova senha é igual à senha atual (passando a senha pura primeiro)
+        if(passwordEncoder.matches(rawPassword, user.getPassword())){
             throw new PasswordExceptions(PasswordMessages.PASSWORD_ALREADY_EXIST);
         }
 
-        User user = passwordResetTokenOptional.get().getUser();
-        user.setPassword(password);
-
+        // Atualiza a senha dentro da transação ativa e remove o token utilizado
+        user.setPassword(encodedPassword);
         userRepository.save(user);
         passwordResetRepository.deleteByUser_Id(user.getId());
     }
