@@ -96,7 +96,9 @@ public class ResetPasswordService {
    =======================================
     */
 
-    // TODO: implementar quantidade de tentativas de validação do token
+    // TODO: implementar quantidade de tentativas de validação do token (3)
+    // TODO: inplementar tempo para enviar novamente o token 5 minutos
+
     public void tokenValidation(TokenValidationCommand command){
         Optional<User> userOptional = userRepository.findByEmail(command.getEmail());
         if(userOptional.isEmpty()) {
