@@ -92,7 +92,7 @@ public class UNI_04_ListAllCourseHandlerTest {
             NotFoundException ex = assertThrows(NotFoundException.class,
                     () -> listAllCourseHandler.listAllCourses());
 
-            assertEquals(CourseMessages.COURSE_NOT_FOUND, ex.getMessage());
+            assertEquals(CourseMessages.COURSE_LIST_EMPTY, ex.getMessage());
         }
     }
 
