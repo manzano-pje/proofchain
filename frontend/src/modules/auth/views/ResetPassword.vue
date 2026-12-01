@@ -38,6 +38,7 @@ defineOptions({ name: 'ResetPasswordView' })
 
 const EMAIL_STORAGE_KEY = 'proofchain.password-recovery.email'
 const TOKEN_STORAGE_KEY = 'proofchain.password-recovery.token'
+const RESEND_AVAILABLE_AT_KEY = 'proofchain.password-recovery.resend-available-at'
 const router = useRouter()
 const email = ref(sessionStorage.getItem(EMAIL_STORAGE_KEY) ?? '')
 const token = ref(sessionStorage.getItem(TOKEN_STORAGE_KEY) ?? '')
@@ -97,6 +98,7 @@ async function handleSubmit(): Promise<void> {
     await passwordRecoveryService.updatePassword(email.value, token.value, password.value)
     sessionStorage.removeItem(EMAIL_STORAGE_KEY)
     sessionStorage.removeItem(TOKEN_STORAGE_KEY)
+    sessionStorage.removeItem(RESEND_AVAILABLE_AT_KEY)
     openModal('success', 'Senha alterada', 'Sua senha foi alterada com sucesso.')
   } catch (error) {
     const message =

@@ -37,6 +37,8 @@ import { passwordRecoveryService } from '@/modules/auth/services/PasswordRecover
 defineOptions({ name: 'RequestPasswordRecoveryView' })
 
 const EMAIL_STORAGE_KEY = 'proofchain.password-recovery.email'
+const RESEND_AVAILABLE_AT_KEY = 'proofchain.password-recovery.resend-available-at'
+const RESEND_DELAY_MS = 3 * 60 * 1000
 const router = useRouter()
 const email = ref(sessionStorage.getItem(EMAIL_STORAGE_KEY) ?? '')
 const emailError = ref('')
@@ -78,11 +80,8 @@ async function handleSubmit(): Promise<void> {
     const normalizedEmail = email.value.trim()
     await passwordRecoveryService.requestCode(normalizedEmail)
     sessionStorage.setItem(EMAIL_STORAGE_KEY, normalizedEmail)
-    openModal(
-      'success',
-      'Código enviado',
-      'Confira seu e-mail para obter o código de recuperação.',
-    )
+    sessionStorage.setItem(RESEND_AVAILABLE_AT_KEY, String(Date.now() + RESEND_DELAY_MS))
+    openModal('success', 'Código enviado', 'Confira seu e-mail para obter o código de recuperação.')
   } catch (error) {
     const message =
       error instanceof Error
@@ -130,12 +129,7 @@ function continueToCodeValidation(): void {
             @input="emailError = ''"
           />
         </div>
-        <p
-          v-if="emailError"
-          id="recovery-email-error"
-          class="login__error"
-          aria-live="polite"
-        >
+        <p v-if="emailError" id="recovery-email-error" class="login__error" aria-live="polite">
           {{ emailError }}
         </p>
       </div>
