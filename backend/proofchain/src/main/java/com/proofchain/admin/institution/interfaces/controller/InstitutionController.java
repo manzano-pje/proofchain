@@ -39,7 +39,7 @@ public class InstitutionController {
     private UpdateInstitutionHandler updateInstitution;
 
     @PostMapping("/register")
-    public ResponseEntity<String> createInstitution(@RequestBody CreateInstitutionRequestDto createInstitutionRequestDto){
+    public ResponseEntity<String> createInstitution(@Valid @RequestBody CreateInstitutionRequestDto createInstitutionRequestDto){
         createInstitution.createinstitution(createInstitutionRequestDto);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body("Instituição cadastrada com sucesso.");

@@ -75,6 +75,8 @@ public class ResetPasswordService {
                 Long resentTime = Math.max(1L, Duration.between(now, resendAt).getSeconds());
                 throw new ResendTokenException(TokenMessages.LAST_TIME, resentTime);
             }
+            resetToken.setLastSendAt(null);
+            passwordResetRepository.save(resetToken);
         }
 
         /*
@@ -230,6 +232,8 @@ public class ResetPasswordService {
 
         user.setPassword(encodedPassword);
         userRepository.save(user);
+        resetToken.setLastSendAt(null);
+        passwordResetRepository.save(resetToken);
         passwordResetRepository.deleteByUser_Id(user.getId());
     }
 }
