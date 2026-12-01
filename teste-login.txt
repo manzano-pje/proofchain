@@ -8,6 +8,8 @@ energia@proofchain.com.br
 adm.proof123
 role: admin
 
-52866268000104
 
-https://proofchain.up.railway.app/api/v1
+===========================
+servidor de e-mail
+MAIL-PASSWORD = kcra pfnb rzog tcmj
+MAIL-USERNAME=contato.proofchain@gmail.com
