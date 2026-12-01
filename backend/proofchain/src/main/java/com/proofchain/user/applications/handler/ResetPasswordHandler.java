@@ -7,9 +7,9 @@ import com.proofchain.shared.exception.messages.UserMessage;
 import com.proofchain.shared.util.EmailService;
 import com.proofchain.user.applications.command.NewPasswordCommand;
 import com.proofchain.user.applications.command.TokenValidationCommand;
-import com.proofchain.user.domain.model.PasswordResetToken;
+import com.proofchain.auth.Entity.PasswordResetToken;
 import com.proofchain.user.domain.model.User;
-import com.proofchain.user.infrastructure.repository.PasswordResetTokenRepository;
+import com.proofchain.auth.repository.PasswordResetTokenRepository;
 import com.proofchain.user.infrastructure.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -41,7 +41,7 @@ public class ResetPasswordHandler {
         DELETAR TOKEN ANTERIOR SE EXISTIR
         ==================================
          */
-        passwordResetRepository.deleteByUser_id(userOptional.get().getId());
+        passwordResetRepository.deleteByUser_Id(userOptional.get().getId());
 
         /*
         ==================================
@@ -114,6 +114,6 @@ public class ResetPasswordHandler {
         user.setPassword(passwordResetTokenOptional.get().getPassword());
 
         userRepository.save(user);
-        passwordResetRepository.deleteByUser_id(user.getId());
+        passwordResetRepository.deleteByUser_Id(user.getId());
     }
 }
