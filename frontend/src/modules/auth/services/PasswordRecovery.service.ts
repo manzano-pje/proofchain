@@ -16,29 +16,50 @@ interface ApiError {
   detail?: unknown
   error?: unknown
   description?: unknown
+  resendTime?: unknown
 }
 
-function getResponseMessage(responseText: string, fallback: string): string {
+export class PasswordRecoveryError extends Error {
+  constructor(
+    message: string,
+    readonly resendTimeSeconds?: number,
+  ) {
+    super(message)
+    this.name = 'PasswordRecoveryError'
+  }
+}
+
+function getResponseError(responseText: string, fallback: string): PasswordRecoveryError {
   const trimmedResponse = responseText.trim()
-  if (!trimmedResponse) return fallback
+  if (!trimmedResponse) return new PasswordRecoveryError(fallback)
 
   try {
     const body: unknown = JSON.parse(trimmedResponse)
-
-    if (typeof body === 'string' && body.trim()) return body.trim()
+    if (typeof body === 'string' && body.trim()) return new PasswordRecoveryError(body.trim())
 
     if (typeof body === 'object' && body !== null) {
       const errorBody = body as ApiError
+      const resendTimeSeconds =
+        typeof errorBody.resendTime === 'number' &&
+        Number.isFinite(errorBody.resendTime) &&
+        errorBody.resendTime >= 0
+          ? errorBody.resendTime
+          : undefined
+
       for (const key of ['message', 'detail', 'error', 'description'] as const) {
         const message = errorBody[key]
-        if (typeof message === 'string' && message.trim()) return message.trim()
+        if (typeof message === 'string' && message.trim()) {
+          return new PasswordRecoveryError(message.trim(), resendTimeSeconds)
+        }
       }
+
+      return new PasswordRecoveryError(fallback, resendTimeSeconds)
     }
   } catch {
-    return trimmedResponse
+    return new PasswordRecoveryError(trimmedResponse)
   }
 
-  return fallback
+  return new PasswordRecoveryError(fallback)
 }
 
 async function sendRequest(path: string, init: RequestInit, fallback: string): Promise<void> {
@@ -46,7 +67,7 @@ async function sendRequest(path: string, init: RequestInit, fallback: string): P
   const responseText = await response.text()
 
   if (!response.ok) {
-    throw new Error(getResponseMessage(responseText, fallback))
+    throw getResponseError(responseText, fallback)
   }
 }
 

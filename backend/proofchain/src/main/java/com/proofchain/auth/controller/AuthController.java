@@ -120,4 +120,5 @@ public class AuthController {
         resetPassword.newPassword(newPassword);
         return ResponseEntity.ok("Senha alterada com sucesso.");
     }
+
 }

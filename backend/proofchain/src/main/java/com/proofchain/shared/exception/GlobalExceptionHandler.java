@@ -1,5 +1,6 @@
 package com.proofchain.shared.exception;
 
+import com.proofchain.shared.exception.messages.BaseTokenException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
@@ -16,6 +17,16 @@ public class GlobalExceptionHandler {
                 .body(new ResponseError(
                         ex.getMessage(),
                         ex.getStatusCode()));
+    }
+
+    @ExceptionHandler(BaseTokenException.class)
+    public ResponseEntity<ResponseError> handleBaseTokenException(BaseTokenException ex){
+        return ResponseEntity
+                .status(ex.getStatusCode())
+                .body(new ResponseError(
+                        ex.getMessage(),
+                        ex.getStatusCode(),
+                        ex.getResendTime()));
     }
 
     //  401 - Unauthorized
