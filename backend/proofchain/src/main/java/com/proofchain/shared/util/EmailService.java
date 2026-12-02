@@ -59,7 +59,7 @@ public class EmailService {
                   </div>
     
                   <p style="color: #888888; font-size: 12px; text-align: center; margin-top: 20px;">
-                      Este código é válido por <strong>10 minutos</strong>.<br>
+                      Este código é válido por <strong>5 minutos</strong>.<br>
                       Caso você não tenha solicitado esta alteração, ignore este e-mail com segurança.
                   </p>
               </div>
