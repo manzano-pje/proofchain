@@ -6,6 +6,7 @@ import com.proofchain.auth.repository.PasswordResetTokenRepository;
 import com.proofchain.shared.exception.InvalidTokenExceptions;
 import com.proofchain.shared.exception.NotFoundException;
 import com.proofchain.shared.exception.PasswordExceptions;
+import com.proofchain.shared.exception.ResendTokenException;
 import com.proofchain.shared.exception.messages.PasswordMessages;
 import com.proofchain.shared.exception.messages.TokenMessages;
 import com.proofchain.shared.exception.messages.UserMessage;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
@@ -62,6 +64,22 @@ public class ResetPasswordService {
                 .orElseGet(PasswordResetToken::new);
 
         /*
+        ==============================================
+        VALIDAR O TEMPO FALTANTE PARA REENVIO DE TOKEN
+        ==============================================
+         */
+        if(resetToken.getLastSendAt() != null){
+            Instant now = Instant.now();
+            Instant resendAt = resetToken.getLastSendAt().plusSeconds(180);
+            if (Instant.now().isBefore(resendAt)) {
+                Long resentTime = Math.max(1L, Duration.between(now, resendAt).getSeconds());
+                throw new ResendTokenException(TokenMessages.LAST_TIME, resentTime);
+            }
+            resetToken.setLastSendAt(null);
+            passwordResetRepository.save(resetToken);
+        }
+
+        /*
         ==================================
         GERAR TOKEN ALEATÓRIO DE 6 DÍGITOS
         ==================================
@@ -77,6 +95,7 @@ public class ResetPasswordService {
         resetToken.setPassword(null);
         resetToken.setToken(passwordEncoder.encode(token));
         resetToken.setAttempts(0);
+        resetToken.setLastSendAt(Instant.now());
         resetToken.setExpirationDate(Instant.now().plus(5, ChronoUnit.MINUTES));
 
         passwordResetRepository.save(resetToken);
@@ -88,16 +107,15 @@ public class ResetPasswordService {
          */
          emailService.sendEmail(user.getEmail(), token);
     }
-
-       /*
-       ======================================
-        VALIDAR CÓDIGO ENVIADO
-       =======================================
-        */
-
-    // TODO: inplementar tempo para enviar novamente o token 5 minutos
+    
+   /*
+   ======================================
+    VALIDAR TOKEN ENVIADO
+   =======================================
+    */
 
     public void tokenValidation(TokenValidationCommand command){
+
 
         /*
         ====================================
@@ -215,6 +233,8 @@ public class ResetPasswordService {
 
         user.setPassword(encodedPassword);
         userRepository.save(user);
+        resetToken.setLastSendAt(null);
+        passwordResetRepository.save(resetToken);
         passwordResetRepository.deleteByUser_Id(user.getId());
     }
 }
