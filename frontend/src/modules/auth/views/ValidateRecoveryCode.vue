@@ -165,11 +165,6 @@ async function handleSubmit(): Promise<void> {
   }
 }
 
-function goToRequestPasswordRecovery(): void {
-  closeModal()
-  void router.push({ name: 'requestPasswordRecovery' })
-}
-
 async function requestAnotherCode(): Promise<void> {
   if (remainingSeconds.value > 0 || isRequestingAnotherCode.value) return
 
@@ -240,15 +235,15 @@ async function requestAnotherCode(): Promise<void> {
         {{ isSubmitting ? 'Validando...' : 'Validar código' }}
       </BaseButton>
 
-      <RouterLink
+      <a
+        href="#"
         class="recovery__back-link"
-        :to="{ name: 'requestPasswordRecovery' }"
         :aria-disabled="remainingSeconds > 0 || isRequestingAnotherCode"
         :tabindex="remainingSeconds > 0 || isRequestingAnotherCode ? -1 : 0"
         @click.prevent="requestAnotherCode"
       >
         {{ isRequestingAnotherCode ? 'Solicitando...' : 'Solicitar outro código' }}
-      </RouterLink>
+      </a>
       <p v-if="showCountdown" class="recovery__countdown" aria-live="polite">
         {{
           remainingSeconds > 0
@@ -267,31 +262,12 @@ async function requestAnotherCode(): Promise<void> {
 
       <template #actions>
         <BaseButton
-          v-if="modalType === 'error'"
-          type="button"
-          variant="secondary"
-          class="modal__button modal__button--secondary"
-          @click="closeModal"
-        >
-          Tentar novamente
-        </BaseButton>
-        <BaseButton
-          v-if="modalType === 'error'"
-          type="button"
-          variant="primary"
-          class="modal__button modal__button--primary"
-          @click="goToRequestPasswordRecovery"
-        >
-          Solicitar novo código
-        </BaseButton>
-        <BaseButton
-          v-else
           type="button"
           variant="primary"
           class="modal__button modal__button--primary"
           @click="closeModal"
         >
-          Fechar
+          {{ modalType === 'error' ? 'Fechar' : 'Continuar' }}
         </BaseButton>
       </template>
     </Modal>

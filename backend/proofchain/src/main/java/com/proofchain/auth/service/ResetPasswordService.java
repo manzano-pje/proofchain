@@ -108,13 +108,13 @@ public class ResetPasswordService {
          emailService.sendEmail(user.getEmail(), token);
     }
 
-       /*
-       ======================================
-        VALIDAR CÓDIGO ENVIADO
-       =======================================
-        */
+   /*
+   ======================================
+    VALIDAR TOKEN ENVIADO
+   =======================================
+    */
 
-        public void tokenValidation(TokenValidationCommand command){
+    public void tokenValidation(TokenValidationCommand command){
 
         /*
         ====================================
