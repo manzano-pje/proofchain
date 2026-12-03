@@ -211,6 +211,7 @@ function onSubmit(): void {
   if (!validate()) return
 
   const payload: InstitutionUpdatePayload = {
+    name: props.readonlyData.name,
     postalCode: form.postalCode,
     phone: form.phone,
     address: form.address.trim(),

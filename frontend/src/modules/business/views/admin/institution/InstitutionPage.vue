@@ -11,7 +11,8 @@ const institution = ref<InstitutionRecord | null>(null)
 const isLoading = ref(false)
 const isSubmitting = ref(false)
 const errorMessage = ref('')
-const successMessage = ref('')
+type UpdateFeedback = { message: string; type: 'success' | 'error' }
+const updateFeedback = ref<UpdateFeedback | null>(null)
 
 const readonlyData = computed(() => ({
   name: institution.value?.name ?? '',
@@ -56,13 +57,16 @@ async function saveInstitution(payload: InstitutionUpdatePayload): Promise<void>
 
   const token = authStore.session?.accessToken
   if (!token) {
-    errorMessage.value = 'Sua sessão expirou. Entre novamente para continuar.'
+    updateFeedback.value = {
+      message: 'Sua sessão expirou. Entre novamente para continuar.',
+      type: 'error',
+    }
     return
   }
 
   isSubmitting.value = true
   errorMessage.value = ''
-  successMessage.value = ''
+  updateFeedback.value = null
   try {
     await institutionService.updateCurrent(token, payload)
     if (institution.value) {
@@ -78,14 +82,24 @@ async function saveInstitution(payload: InstitutionUpdatePayload): Promise<void>
         state: payload.state,
       }
     }
-    successMessage.value = 'Dados da instituição atualizados.'
+    updateFeedback.value = {
+      message: 'Dados da instituição atualizados.',
+      type: 'success',
+    }
   } catch (error) {
-    errorMessage.value = error instanceof Error
-      ? error.message
-      : 'Não foi possível atualizar os dados da instituição.'
+    updateFeedback.value = {
+      message: error instanceof Error
+        ? error.message
+        : 'Não foi possível atualizar os dados da instituição.',
+      type: 'error',
+    }
   } finally {
     isSubmitting.value = false
   }
+}
+
+function dismissUpdateFeedback(): void {
+  updateFeedback.value = null
 }
 
 onMounted(loadInstitution)
@@ -98,9 +112,6 @@ onMounted(loadInstitution)
     <p v-if="isLoading" role="status">Carregando dados da instituição...</p>
     <p v-if="errorMessage" class="institution-page__message institution-page__message--error" role="alert">
       {{ errorMessage }}
-    </p>
-    <p v-if="successMessage" class="institution-page__message institution-page__message--success" role="status">
-      {{ successMessage }}
     </p>
 
     <button v-if="errorMessage && !institution" type="button" @click="loadInstitution">
@@ -115,6 +126,29 @@ onMounted(loadInstitution)
       :uploads-enabled="true"
       @submit="saveInstitution"
     />
+
+    <Teleport to="body">
+      <div
+        v-if="updateFeedback"
+        class="institution-page__feedback-backdrop"
+        @click.self="dismissUpdateFeedback"
+      >
+        <section
+          class="institution-page__feedback-modal"
+          :class="`institution-page__feedback-modal--${updateFeedback.type}`"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="institution-feedback-title"
+          aria-describedby="institution-feedback-message"
+        >
+          <h2 id="institution-feedback-title">
+            {{ updateFeedback.type === 'success' ? 'Atualização concluída' : 'Não foi possível atualizar' }}
+          </h2>
+          <p id="institution-feedback-message">{{ updateFeedback.message }}</p>
+          <button type="button" @click="dismissUpdateFeedback">OK</button>
+        </section>
+      </div>
+    </Teleport>
   </section>
 </template>
 
@@ -134,7 +168,64 @@ onMounted(loadInstitution)
   color: var(--status-error, #b42318);
 }
 
-.institution-page__message--success {
-  color: var(--status-success, #067647);
+.institution-page__feedback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  background: var(--overlay-dark);
+}
+
+.institution-page__feedback-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(100%, 420px);
+  padding: var(--space-xl);
+  border: 1px solid var(--border-buttom);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+}
+
+.institution-page__feedback-modal h2,
+.institution-page__feedback-modal p {
+  margin: 0;
+}
+
+.institution-page__feedback-modal h2 {
+  color: var(--text-primary);
+  font-size: var(--font-lg);
+}
+
+.institution-page__feedback-modal p {
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+}
+
+.institution-page__feedback-modal--success {
+  border-color: var(--success);
+}
+
+.institution-page__feedback-modal--error {
+  border-color: var(--danger);
+}
+
+.institution-page__feedback-modal button {
+  align-self: flex-end;
+  min-width: 5rem;
+  padding: var(--space-sm) var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: var(--text-inverse);
+  cursor: pointer;
+}
+
+.institution-page__feedback-modal button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
 }
 </style>
