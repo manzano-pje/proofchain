@@ -88,9 +88,11 @@ BEM
             </button>
           </td>
         </tr>
-        <tr v-if="paginatedCourses.length === 0">
-          <td colspan="4" class="course-page__empty">
-            Nenhum curso encontrado.
+        <tr v-if="paginatedCourses.length === 0" >
+
+          <td colspan="4" class="course-page__empty" >
+            <strong>Nenhum curso encontrado.</strong><br/>
+            <span>Cadastre um curso para começar.</span>
           </td>
         </tr>
       </tbody>
