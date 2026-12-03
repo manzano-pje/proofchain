@@ -150,20 +150,9 @@ BEM
 
 /* Vazio */
 .course-page__empty {
-  /* text-align: center;
-  padding: var(--space-xl);
-  color: var(--text-muted);
-  font-style: italic; */
-
-  display: flex;
-  min-height: 8rem;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  padding: var(--space-xl) var(--space-md);
-  color: var(--text-secondary);
-  text-align: center;
+  padding: var(--space-2xl) var(--space-lg) !important;
+  color: var(--text-muted) !important;
+  text-align: center !important;
 }
 
 /* Paginação */
