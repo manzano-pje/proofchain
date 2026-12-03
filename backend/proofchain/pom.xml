@@ -132,6 +132,13 @@
 			<version>2.25.0</version> <!-- Use a versão estável mais recente -->
 		</dependency>
 
+		<!-- Source: https://mvnrepository.com/artifact/io.swagger.core.v3/swagger-annotations -->
+		<dependency>
+			<groupId>io.swagger.core.v3</groupId>
+			<artifactId>swagger-annotations</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
