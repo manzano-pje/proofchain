@@ -42,6 +42,9 @@ public class UpdateInstitutionHandler {
         Institution institution = institutionRepository.findByCnpjAndDeletedAtIsNull(cnpj)
                 .orElseThrow(() -> new NotFoundException(InstitutionMessages.INSTITUTION_NOT_FOUND));
 
+        if (institution.getId() == null || !institutionId.equals(institution.getId())) {
+            throw new NotFoundException(InstitutionMessages.INSTITUTION_NOT_FOUND);
+        }
         institution.updateFrom(UpdateInstitutionRequest);
         institutionRepository.save(institution);
     }

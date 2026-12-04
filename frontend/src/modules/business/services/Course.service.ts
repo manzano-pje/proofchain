@@ -28,14 +28,11 @@ import { authenticatedFetch } from '@/modules/auth/services/AuthenticatedFetch'
 
 const COURSE_URL = `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/course`
 
-/* ============================================================
-  CONTRATO DE LEITURA
-  Confirmar com o backend se lista vazia retorna [] ou status 404.
-  ============================================================ */
 export const courseService = {
   /**
    * GET /api/v1/course/list
-   * Retorna todos os cursos da instituição do usuário autenticado.
+   * Retorna os cursos da instituição autenticada. O backend responde
+   * 404 quando a instituição ainda não possui cursos.
    */
   async getAll(token: string): Promise<Course[]> {
     const response = await authenticatedFetch(
@@ -50,6 +47,7 @@ export const courseService = {
       token,
     )
 
+    if (response.status === 404 || response.status === 204) return []
     if (!response.ok) {
       throw new Error('Não foi possível carregar os cursos.')
     }

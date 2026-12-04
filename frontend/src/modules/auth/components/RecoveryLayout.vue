@@ -15,7 +15,7 @@ Responsibilities:
 
 Dependencies..:
 - Login.css
-- dashboard.webp
+- resetPassword.webp
 
 Methodology...:
 BEM
@@ -27,8 +27,7 @@ import './RecoveryLayout.css'
 
 import lightLogo from '@/assets/images/logo/logo_horizontal_light.svg'
 import darkLogo from '@/assets/images/logo/logo_horizontal_black.svg'
-// TODO: Substituir futuramente pela imagem específica de recuperação de senha.
-import dashboardImage from '@/modules/auth/images/dashboard.webp'
+import resetPasswordImage from '@/modules/auth/images/resetPassword.webp'
 
 defineOptions({ name: 'PasswordRecoveryLayout' })
 
@@ -44,18 +43,20 @@ defineSlots<{
       <RouterLink to="/">
         <img class="login__logo login__logo--light" :src="darkLogo" alt="ProofChain" />
       </RouterLink>
+      <div class="login__dashboard">
+        <img :src="resetPasswordImage" alt="Recupere seu acesso com segurança" />
+      </div>
       <div class="login__brand-content">
         <h1 id="recovery-brand-title" class="login__brand-title">
-          Segurança e autenticidade<br />
-          <span>para seus certificados.</span>
+          Recupere seu acesso<br />
+          <span>com segurança.</span>
         </h1>
         <p class="login__brand-description">
-          Gestão moderna de certificados digitais com tecnologia blockchain.
+          Valide sua solicitação por e-mail para voltar a emitir, gerenciar e certificados digitais
+          na rede.
         </p>
 
-        <div class="login__dashboard">
-          <img :src="dashboardImage" alt="Painel de gestão de certificados ProofChain" />
-        </div>
+
       </div>
     </section>
 

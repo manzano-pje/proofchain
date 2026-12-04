@@ -4,6 +4,8 @@ import com.proofchain.admin.institution.infrastructure.repository.InstitutionRep
 import com.proofchain.business.course.domain.model.Course;
 import com.proofchain.business.course.infrastructure.repository.CourseRepository;
 import com.proofchain.business.course.interfaces.dto.response.FullCourseResponse;
+import com.proofchain.shared.exception.NotFoundException;
+import com.proofchain.shared.exception.messages.CourseMessages;
 import com.proofchain.shared.security.SecurityUtils;
 import com.proofchain.shared.util.TenantValidation;
 import lombok.AllArgsConstructor;
@@ -71,6 +73,9 @@ public class ListAllCourseHandler {
          */
 
         List<Course> courseList = courseRepository.findAllByInstitutionIdAndDeletedAtIsNull(institutionId);
+        if(courseList.isEmpty()){
+            throw new NotFoundException(CourseMessages.COURSE_LIST_EMPTY);
+        }
 
         /*
          * =========================================================

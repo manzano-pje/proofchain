@@ -27,6 +27,19 @@ de recuperação, reutilizando os estilos da tela de login.
   outline-offset: 2px;
 }
 
+.recovery__back-link[aria-disabled='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.recovery__countdown {
+  align-self: flex-start;
+  margin: calc(-1 * var(--space-sm)) 0 var(--space-md);
+  color: var(--text-disabled);
+  font-size: var(--font-xs);
+}
+
+
 .recovery__description {
   margin: 0;
   color: var(--text-disabled);

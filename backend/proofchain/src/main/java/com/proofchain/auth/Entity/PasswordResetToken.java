@@ -1,18 +1,15 @@
-package com.proofchain.user.domain.model;
+package com.proofchain.auth.Entity;
 
+import com.proofchain.user.domain.model.User;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.Instant;
 
 @Entity
 @Getter
 @Setter
-@RequiredArgsConstructor
-//@NoArgsConstructor
+@AllArgsConstructor
 public class PasswordResetToken {
 
     @Id
@@ -22,10 +19,17 @@ public class PasswordResetToken {
     private String token;
     private String password;
     private Instant expirationDate;
+    private int attempts;
+    private Instant lastSendAt;
+
 
     @OneToOne(targetEntity = User.class, fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
+
+    public PasswordResetToken() {
+
+    }
 
     public boolean isexpirated() {
         return !this.getExpirationDate().isAfter(Instant.now());
