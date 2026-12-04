@@ -24,13 +24,13 @@ import java.util.List;
 public class CourseClass {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
     private Long number;
 
     @OneToOne
-    @MapsId
     @JoinColumn(name = "idInstructor")
     private Instructor instructor;
 

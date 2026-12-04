@@ -17,6 +17,7 @@ public class RequestCourseClassDto {
 
     @Column(nullable = false)
     Long idCourse;
+
 }
 
 // lista de usuários

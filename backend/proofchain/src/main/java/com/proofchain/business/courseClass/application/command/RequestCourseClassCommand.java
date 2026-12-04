@@ -19,6 +19,7 @@ public class RequestCourseClassCommand {
     @Column(nullable = false)
     private Long idCourse;
 
+
     public RequestCourseClassCommand(RequestCourseClassDto dto){
         this.idUser = dto.getIdUser();
         this.idCourse = dto.getIdCourse();

@@ -13,7 +13,7 @@ const participantRoute = () =>
 const courseRoute = () =>
   import('@/modules/business/views/admin/courses/CoursePage.vue')
 const courseClassRoute = () =>
-  import('@/modules/business/views/admin/AdminLayout.vue')
+  import('@/modules/business/views/admin/courseClass/CourseClassPage.vue')
 const instructorRoute = () =>
   import('@/modules/business/views/admin/instructor/InstructorPage.vue')
 const certificatesRoute = () =>
