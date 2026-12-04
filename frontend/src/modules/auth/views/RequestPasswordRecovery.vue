@@ -45,6 +45,7 @@ const emailError = ref('')
 const isSubmitting = ref(false)
 const showModal = ref(false)
 const modalType = ref<'success' | 'error'>('error')
+
 const modalTitle = ref('')
 const modalMessage = ref('')
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/

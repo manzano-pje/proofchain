@@ -19,7 +19,6 @@ Dependencies..:
 - BaseButton
 - Modal
 - PasswordRecovery.service
-
 Methodology...:
 BEM
 =========================================================
@@ -64,6 +63,7 @@ onMounted(() => {
 
 function openModal(type: 'success' | 'error', title: string, message: string): void {
   modalType.value = type
+
   modalTitle.value = title
   modalMessage.value = message
   showModal.value = true
@@ -193,6 +193,7 @@ function returnToLogin(): void {
         :loading="isSubmitting"
       >
         {{ isSubmitting ? 'Alterando...' : 'Alterar senha' }}
+
       </BaseButton>
 
       <RouterLink class="recovery__back-link" :to="{ name: 'validateRecoveryCode' }">

@@ -107,7 +107,7 @@ public class ResetPasswordService {
          */
          emailService.sendEmail(user.getEmail(), token);
     }
-    
+
    /*
    ======================================
     VALIDAR TOKEN ENVIADO
@@ -115,7 +115,6 @@ public class ResetPasswordService {
     */
 
     public void tokenValidation(TokenValidationCommand command){
-
 
         /*
         ====================================

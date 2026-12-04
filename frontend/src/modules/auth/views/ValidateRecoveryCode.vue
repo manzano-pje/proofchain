@@ -55,6 +55,7 @@ const modalType = ref<'success' | 'error'>('error')
 const modalTitle = ref('')
 const modalMessage = ref('')
 let countdownInterval: ReturnType<typeof setInterval> | undefined
+
 const maskedEmail = computed(() => {
   const [name, domain] = email.value.split('@')
   if (!name || !domain) return email.value
@@ -186,6 +187,7 @@ async function requestAnotherCode(): Promise<void> {
   } finally {
     isRequestingAnotherCode.value = false
   }
+
 }
 </script>
 
@@ -196,8 +198,8 @@ async function requestAnotherCode(): Promise<void> {
         <h2 id="recovery-code-title">Confira seu e-mail</h2>
         <p class="recovery__description">
           Informe o código de verificação enviado para
-          <strong class="recovery__email">{{ maskedEmail }}</strong
-          >.
+          <strong class="recovery__email">{{ maskedEmail }}</strong>
+
         </p>
       </header>
     </template>
@@ -252,6 +254,7 @@ async function requestAnotherCode(): Promise<void> {
         }}
         {{ formattedCountdown }}
       </p>
+
       <RouterLink class="recovery__back-link" :to="{ name: 'login' }">
         Voltar para o login
       </RouterLink>
@@ -268,6 +271,7 @@ async function requestAnotherCode(): Promise<void> {
           @click="closeModal"
         >
           {{ modalType === 'error' ? 'Fechar' : 'Continuar' }}
+
         </BaseButton>
       </template>
     </Modal>

@@ -39,6 +39,7 @@ de recuperação, reutilizando os estilos da tela de login.
   font-size: var(--font-xs);
 }
 
+
 .recovery__description {
   margin: 0;
   color: var(--text-disabled);

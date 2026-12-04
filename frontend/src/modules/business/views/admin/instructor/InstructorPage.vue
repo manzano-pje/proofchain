@@ -50,25 +50,6 @@ Observações:
       </BaseButton>
     </header>
 
-    <!-- Feedback -->
-    <div
-      v-if="feedback"
-      class="instructor-page__feedback"
-      :class="`instructor-page__feedback--${feedback.type}`"
-      role="status"
-      aria-live="polite"
-    >
-      <span>{{ feedback.message }}</span>
-      <button
-        type="button"
-        class="instructor-page__feedback-close"
-        aria-label="Fechar mensagem"
-        @click="dismissFeedback"
-      >
-        ×
-      </button>
-    </div>
-
     <!-- Pesquisa -->
     <section class="instructor-page__toolbar">
       <input
@@ -88,16 +69,6 @@ Observações:
     <section class="instructor-page__content" aria-label="Lista de instrutores">
       <div v-if="isLoading" class="instructor-page__state" role="status">
         Carregando instrutores...
-      </div>
-
-      <div v-else-if="filteredInstructors.length === 0" class="instructor-page__state">
-        <strong>Nenhum instrutor encontrado.</strong>
-        <span v-if="searchTerm">
-          Tente alterar o termo informado na busca.
-        </span>
-        <span v-else>
-          Cadastre um instrutor para começar.
-        </span>
       </div>
 
       <div v-else class="instructor-page__table-wrapper">
@@ -157,6 +128,18 @@ Observações:
                 </button>
               </td>
             </tr>
+            <tr v-if="paginatedInstructors.length === 0">
+              <td colspan="3" class="instructor-page__empty">
+                <strong>Nenhum instrutor encontrado.</strong>
+                <br />
+                <span v-if="searchTerm">
+                  Tente alterar o termo informado na busca.
+                </span>
+                <span v-else>
+                  Cadastre um instrutor para começar.
+                </span>
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -189,6 +172,31 @@ Observações:
 
     <!-- Modal de cadastro -->
     <Teleport to="body">
+      <!-- Modal de feedback -->
+      <div
+        v-if="feedback"
+        class="instructor-page__feedback-backdrop"
+      >
+        <section
+          class="instructor-page__feedback-modal"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="instructor-feedback-title"
+        >
+          <h2 id="instructor-feedback-title">
+            {{ feedback.type === 'error' ? 'Não foi possível concluir' : 'Concluído' }}
+          </h2>
+          <p>{{ feedback.message }}</p>
+          <button
+            type="button"
+            class="instructor-page__feedback-ok"
+            @click="dismissFeedback"
+          >
+            OK
+          </button>
+        </section>
+      </div>
+
       <div
         v-if="isFormOpen"
         class="instructor-page__overlay"
@@ -255,7 +263,7 @@ Observações:
                     :key="user.id"
                     :value="user.id"
                   >
-                    {{ user.name }} — {{ user.email }}
+                    {{ user.name }}
                   </option>
                 </select>
                 <small v-if="availableUsers.length === 0">
