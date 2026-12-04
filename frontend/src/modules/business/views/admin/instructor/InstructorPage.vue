@@ -71,16 +71,6 @@ Observações:
         Carregando instrutores...
       </div>
 
-      <div v-else-if="filteredInstructors.length === 0" class="instructor-page__state">
-        <strong>Nenhum instrutor encontrado.</strong>
-        <span v-if="searchTerm">
-          Tente alterar o termo informado na busca.
-        </span>
-        <span v-else>
-          Cadastre um instrutor para começar.
-        </span>
-      </div>
-
       <div v-else class="instructor-page__table-wrapper">
         <table class="instructor-page__table">
           <thead>
@@ -136,6 +126,18 @@ Observações:
                 >
                   <span aria-hidden="true">⌫</span>
                 </button>
+              </td>
+            </tr>
+            <tr v-if="paginatedInstructors.length === 0">
+              <td colspan="3" class="instructor-page__empty">
+                <strong>Nenhum instrutor encontrado.</strong>
+                <br />
+                <span v-if="searchTerm">
+                  Tente alterar o termo informado na busca.
+                </span>
+                <span v-else>
+                  Cadastre um instrutor para começar.
+                </span>
               </td>
             </tr>
           </tbody>
@@ -261,7 +263,7 @@ Observações:
                     :key="user.id"
                     :value="user.id"
                   >
-                    {{ user.name }} — {{ user.email }}
+                    {{ user.name }}
                   </option>
                 </select>
                 <small v-if="availableUsers.length === 0">

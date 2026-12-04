@@ -113,6 +113,12 @@ Descrição.....: Estilos da página de administração de instrutores.
   border-bottom: 0;
 }
 
+.instructor-page__empty {
+  padding: var(--space-2xl) var(--space-lg) !important;
+  color: var(--text-muted) !important;
+  text-align: center !important;
+}
+
 .instructor-page__person-name {
   color: var(--text-primary);
   font-weight: var(--weight-semibold);
