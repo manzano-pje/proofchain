@@ -7,21 +7,12 @@ File..........: ValidateRecoveryCode.vue
 Version.......: 1.0.0
 
 Description...:
-<<<<<<< HEAD
 Valida o código de recuperação recebido pelo usuário.
 
 Responsibilities:
 - Validar e enviar o código ao backend.
 - Manter o e-mail e o código para a etapa de redefinição.
 - Apresentar os resultados pelo Modal global.
-=======
-Apresenta a etapa de entrada do código recebido por e-mail.
-
-Responsibilities:
-- Validar o formato do código informado.
-- Orientar o usuário sobre o estado da integração.
-- Apresentar mensagens pelo Modal global.
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
 
 Dependencies..:
 - RecoveryLayout
@@ -35,17 +26,12 @@ BEM
 -->
 
 <script setup lang="ts">
-<<<<<<< HEAD
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-=======
-import { computed, ref } from 'vue'
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
 import { useRouter } from 'vue-router'
 
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
 import Modal from '@/core/components/ui/Modal/Modal.vue'
 import RecoveryLayout from '@/modules/auth/components/RecoveryLayout.vue'
-<<<<<<< HEAD
 import {
   PasswordRecoveryError,
   passwordRecoveryService,
@@ -69,26 +55,12 @@ const modalType = ref<'success' | 'error'>('error')
 const modalTitle = ref('')
 const modalMessage = ref('')
 let countdownInterval: ReturnType<typeof setInterval> | undefined
-=======
-import { RECOVERY_EMAIL_STORAGE_KEY } from '@/modules/auth/services/PasswordRecovery.service'
 
-defineOptions({ name: 'ValidateRecoveryCodeView' })
-
-const router = useRouter()
-const email = ref(sessionStorage.getItem(RECOVERY_EMAIL_STORAGE_KEY) ?? '')
-const token = ref('')
-const tokenError = ref('')
-const showModal = ref(false)
-const modalType = ref<'success' | 'warning' | 'error'>('warning')
-const modalTitle = ref('')
-const modalMessage = ref('')
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
 const maskedEmail = computed(() => {
   const [name, domain] = email.value.split('@')
   if (!name || !domain) return email.value
   return `${name.slice(0, 2)}***@${domain}`
 })
-<<<<<<< HEAD
 const formattedCountdown = computed(() => {
   const minutes = Math.floor(remainingSeconds.value / 60)
   const seconds = remainingSeconds.value % 60
@@ -153,10 +125,6 @@ function setResendCountdown(seconds: number): void {
 }
 
 function openModal(type: 'success' | 'error', title: string, message: string): void {
-=======
-
-function openModal(type: 'success' | 'warning' | 'error', title: string, message: string): void {
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
   modalType.value = type
   modalTitle.value = title
   modalMessage.value = message
@@ -167,23 +135,18 @@ function closeModal(): void {
   showModal.value = false
 }
 
-<<<<<<< HEAD
 function handleTokenInput(): void {
   token.value = token.value.replace(/\D/g, '').slice(0, 6)
   tokenError.value = ''
 }
 
 async function handleSubmit(): Promise<void> {
-=======
-function handleSubmit(): void {
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
   tokenError.value = ''
 
   if (!/^\d{6}$/.test(token.value)) {
     tokenError.value = 'Informe o código de 6 dígitos recebido por e-mail.'
     return
   }
-<<<<<<< HEAD
   if (isSubmitting.value) return
 
   isSubmitting.value = true
@@ -224,20 +187,7 @@ async function requestAnotherCode(): Promise<void> {
   } finally {
     isRequestingAnotherCode.value = false
   }
-=======
 
-  // TODO: Conectar à validação do backend após ela deixar de alterar a senha.
-  openModal(
-    'warning',
-    'Validação indisponível',
-    'Não foi possível validar o código neste momento. Tente novamente mais tarde.',
-  )
-}
-
-function requestAnotherCode(): void {
-  closeModal()
-  void router.push({ name: 'requestPasswordRecovery' })
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
 }
 </script>
 
@@ -247,14 +197,9 @@ function requestAnotherCode(): void {
       <header class="login__header">
         <h2 id="recovery-code-title">Confira seu e-mail</h2>
         <p class="recovery__description">
-<<<<<<< HEAD
           Informe o código de verificação enviado para
-          <strong class="recovery__email">{{ maskedEmail }}</strong
-          >.
-=======
-          Se houver uma conta associada a <strong class="recovery__email">{{ maskedEmail }}</strong>,
-          enviaremos um código de recuperação.
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
+          <strong class="recovery__email">{{ maskedEmail }}</strong>
+
         </p>
       </header>
     </template>
@@ -273,14 +218,7 @@ function requestAnotherCode(): void {
             placeholder="000000"
             :aria-invalid="Boolean(tokenError)"
             :aria-describedby="tokenError ? 'recovery-code-error' : undefined"
-<<<<<<< HEAD
             @input="handleTokenInput"
-=======
-            @input="
-              token = token.replace(/\D/g, '').slice(0, 6);
-              tokenError = ''
-            "
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
           />
         </div>
         <p v-if="tokenError" id="recovery-code-error" class="login__error" aria-live="polite">
@@ -288,7 +226,6 @@ function requestAnotherCode(): void {
         </p>
       </div>
 
-<<<<<<< HEAD
       <BaseButton
         type="submit"
         variant="primary"
@@ -317,15 +254,7 @@ function requestAnotherCode(): void {
         }}
         {{ formattedCountdown }}
       </p>
-=======
-      <BaseButton type="submit" variant="primary" class="login__buttom" size="lg" full-width>
-        Validar código
-      </BaseButton>
 
-      <RouterLink class="recovery__back-link" :to="{ name: 'requestPasswordRecovery' }">
-        Solicitar outro código
-      </RouterLink>
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
       <RouterLink class="recovery__back-link" :to="{ name: 'login' }">
         Voltar para o login
       </RouterLink>
@@ -339,23 +268,10 @@ function requestAnotherCode(): void {
           type="button"
           variant="primary"
           class="modal__button modal__button--primary"
-<<<<<<< HEAD
           @click="closeModal"
         >
           {{ modalType === 'error' ? 'Fechar' : 'Continuar' }}
-=======
-          @click="requestAnotherCode"
-        >
-          Solicitar novo código
-        </BaseButton>
-        <BaseButton
-          type="button"
-          variant="secondary"
-          class="modal__button modal__button--secondary"
-          @click="closeModal"
-        >
-          Fechar
->>>>>>> 828db4e (feat: criação de interface e regra de negócios para recuperação de dados)
+
         </BaseButton>
       </template>
     </Modal>
