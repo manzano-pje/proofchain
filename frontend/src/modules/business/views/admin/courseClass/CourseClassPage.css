@@ -28,6 +28,13 @@ BEM
   gap: var(--space-md);
 }
 
+.course-class-page__header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
 .course-class-page__title {
   margin: 0;
   font-size: var(--font-2xl);
@@ -67,11 +74,25 @@ BEM
 
 .course-class-page__table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   background: var(--surface);
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+}
+
+.course-class-page__course-column,
+.course-class-page__instructor-column {
+  width: 34%;
+}
+
+.course-class-page__status-column {
+  width: 14%;
+}
+
+.course-class-page__actions-column {
+  width: 18%;
 }
 
 .course-class-page__table th,
@@ -111,6 +132,34 @@ BEM
 .course-class-page__status--inactive {
   background: var(--danger-light);
   color: var(--danger);
+}
+
+.course-class-page__actions-heading {
+  text-align: center !important;
+}
+
+.course-class-page__actions {
+  text-align: center !important;
+}
+
+.course-class-page__action-button {
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--action);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--action);
+  font-size: var(--font-sm);
+  cursor: pointer;
+}
+
+.course-class-page__action-button:hover:not(:disabled) {
+  background: var(--action);
+  color: var(--text-inverse);
+}
+
+.course-class-page__action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .course-class-page__empty {
@@ -157,6 +206,10 @@ BEM
   background: var(--overlay-dark);
 }
 
+.course-class-page__feedback-backdrop {
+  z-index: 1100;
+}
+
 .course-class-page__form-container {
   width: 100%;
   max-width: 560px;
@@ -166,6 +219,72 @@ BEM
   border-radius: var(--radius-lg);
   background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
+}
+
+.course-class-page__enrollment-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  background: var(--overlay-dark);
+}
+
+.course-class-page__enrollment-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--background-card-form);
+  box-shadow: var(--shadow-xl);
+}
+
+.course-class-page__class-selection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.course-class-page__enrollment-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-2xl);
+  font-weight: var(--weight-bold);
+}
+
+.course-class-page__class-selection label {
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.course-class-page__class-select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+}
+
+.course-class-page__class-selection-empty,
+.course-class-page__participant-loading {
+  margin: 0;
+  padding: var(--space-md) 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  text-align: center;
+}
+
+.course-class-page__class-selection-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-sm);
 }
 
 .course-class-page__feedback-modal {

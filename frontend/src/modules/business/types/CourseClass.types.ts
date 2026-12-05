@@ -31,3 +31,7 @@ export interface CourseClassCreatePayload {
   idUser: number
   idCourse: number
 }
+
+export interface CourseClassParticipantPayload {
+  participantId: number
+}

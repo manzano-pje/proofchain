@@ -18,6 +18,7 @@ import { authenticatedFetch } from '@/modules/auth/services/AuthenticatedFetch'
 import type {
   CourseClass,
   CourseClassCreatePayload,
+  CourseClassParticipantPayload,
 } from '../types/CourseClass.types'
 
 const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, '')
@@ -59,6 +60,34 @@ export const courseClassService = {
 
     if (!response.ok) {
       throw new Error('Não foi possível cadastrar a turma.')
+    }
+  },
+
+  /** POST /api/v1/courseClass/{courseClassId}/participants */
+  async addParticipant(
+    token: string,
+    courseClassId: number,
+    payload: CourseClassParticipantPayload,
+  ): Promise<void> {
+    const response = await authenticatedFetch(
+      `${COURSE_CLASS_URL}/${courseClassId}/participants`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(payload),
+      },
+      token,
+    )
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => null) as
+        | { message?: string }
+        | null
+      throw new Error(
+        error?.message
+          ?? `Não foi possível matricular o participante (${response.status}).`,
+      )
     }
   },
 }

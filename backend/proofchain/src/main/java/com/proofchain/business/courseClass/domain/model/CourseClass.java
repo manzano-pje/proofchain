@@ -27,15 +27,15 @@ public class CourseClass {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+//    @Column(nullable = false)
     private Long number;
 
-    @OneToOne
-    @JoinColumn(name = "idInstructor")
+    @ManyToOne
+    @JoinColumn(name = "idInstructor", nullable = false)
     private Instructor instructor;
 
     @ManyToOne
-    @JoinColumn(name = "course_id")
+    @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
     @ManyToMany

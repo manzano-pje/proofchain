@@ -111,6 +111,7 @@ public class CreateCourseClassHandler {
 
         CourseClass courseClass = new CourseClass();
 
+        courseClass.setNumber(1l);
         courseClass.setInstructor(instructor.get());   // instrutor
         courseClass.setCourse(course.get());           // Curso
         courseClass.setCreateAt(Instant.now());        // Criação da turma
