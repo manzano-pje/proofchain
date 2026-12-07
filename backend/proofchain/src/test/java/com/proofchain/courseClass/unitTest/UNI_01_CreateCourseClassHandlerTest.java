@@ -71,7 +71,7 @@ public class UNI_01_CreateCourseClassHandlerTest {
 
     @BeforeEach
     void setUp() {
-        validCommand = new RequestCourseClassCommand(5L, 10L);
+//        validCommand = new RequestCourseClassCommand(5L, 10L);
 
         mockInstitution = new Institution();
         mockInstitution.setId(1L);

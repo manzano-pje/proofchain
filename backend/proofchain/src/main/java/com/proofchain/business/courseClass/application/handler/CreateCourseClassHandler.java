@@ -53,6 +53,14 @@ public class CreateCourseClassHandler {
 
         /*
          * =========================================================
+         * BUSCA DE INSTITUIÇÃO
+         * =========================================================
+         */
+        Optional<Institution> institution = institutionRepository.findByIdAndDeletedAtIsNull(institutionId);
+
+
+        /*
+         * =========================================================
          * BUSCA DE TURMA
          * =========================================================
          */
@@ -66,10 +74,13 @@ public class CreateCourseClassHandler {
 
         /*
          * =========================================================
-         * BUSCA DE INSTITUIÇÃO
+         * BUSCA DE INSTRUTOR
          * =========================================================
          */
-        Optional<Institution> institution = institutionRepository.findByIdAndDeletedAtIsNull(institutionId);
+        Optional<Instructor> instructor = instructorRepository.findByIdInstructorAndInstitution_IdAndInstitutionDeletedAtIsNull(command.getIdUser(), institutionId);
+        if(instructor.isEmpty()){
+            throw new NotFoundException(InstructorMessages.INSTRUCTOR_NOT_FOUND);
+        }
 
         /*
          * =========================================================
@@ -81,15 +92,6 @@ public class CreateCourseClassHandler {
             throw new AlreadyExistsException(InstructorMessages.INSTRUCTOR_ALREAY_EXISTS);
         }
 
-        /*
-         * =========================================================
-         * BUSCA DE INSTRUTOR
-         * =========================================================
-        */
-        Optional<Instructor> instructor = instructorRepository.findByIdInstructorAndInstitution_IdAndInstitutionDeletedAtIsNull(command.getIdUser(), institutionId);
-        if(instructor.isEmpty()){
-            throw new NotFoundException(InstructorMessages.INSTRUCTOR_NOT_FOUND);
-        }
 
         /*
          * =========================================================
@@ -109,6 +111,7 @@ public class CreateCourseClassHandler {
 
         CourseClass courseClass = new CourseClass();
 
+        courseClass.setNumber(1l);
         courseClass.setInstructor(instructor.get());   // instrutor
         courseClass.setCourse(course.get());           // Curso
         courseClass.setCreateAt(Instant.now());        // Criação da turma

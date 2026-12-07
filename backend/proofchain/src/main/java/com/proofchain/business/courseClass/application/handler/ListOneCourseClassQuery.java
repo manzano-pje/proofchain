@@ -1,27 +1,25 @@
 package com.proofchain.business.courseClass.application.handler;
 
-import com.proofchain.business.courseClass.domain.model.CourseClass;
 import com.proofchain.business.courseClass.infrastructure.repository.CourseClassRepository;
 import com.proofchain.business.courseClass.interfaces.dto.response.CourseClassReturn;
+import com.proofchain.business.courseClass.interfaces.dto.response.ListCourseClassReturn;
 import com.proofchain.shared.exception.NotFoundException;
 import com.proofchain.shared.exception.messages.CourseMessages;
 import com.proofchain.shared.security.SecurityUtils;
 import com.proofchain.shared.util.TenantValidation;
-import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-
-@Component
+@Service
 @AllArgsConstructor
-public class ListAllCourseClassHandler {
+public class ListOneCourseClassQuery {
 
     private final CourseClassRepository courseClassRepository;
     private final TenantValidation tenantValidation;
 
     @Transactional
-    public List<CourseClassReturn> listAllcourseClass(){
+    public CourseClassReturn listOneCourclass(Long id){
 
         /*
          * =========================================================
@@ -38,13 +36,11 @@ public class ListAllCourseClassHandler {
          * =========================================================
          */
 
-        List<CourseClass> courseClasses = courseClassRepository.findAllByInstitution_IdAndInstitution_DeletedAtIsNullOrderByUser_NameAscCourse_NameAsc(institutionId);
-        if(courseClasses.isEmpty()){
+        var courseClassOptional = courseClassRepository.findByIdAndInstitution(id, institutionId);
+        if(courseClassOptional.isEmpty()){
             throw new NotFoundException(CourseMessages.COURSE_NOT_FOUND);
         }
 
-        return courseClasses.stream()
-                .map(CourseClassReturn::from)
-                .toList();
+        return  new CourseClassReturn(courseClassOptional.get());
     }
 }

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 
 /**
@@ -34,6 +35,18 @@ import java.util.List;
 
 @Repository
 public interface CourseClassRepository extends JpaRepository<CourseClass, Long> {
+
+    @Query("""
+        SELECT cc
+        FROM CourseClass cc
+        WHERE cc.id = :courseClassId
+          AND cc.institution.id = :institutionId
+          AND cc.institution.deletedAt IS NULL
+        """)
+    Optional<CourseClass> findByIdAndInstitution(
+            @Param("courseClassId") Long courseClassId,
+            @Param("institutionId") Long institutionId
+    );
 
     @Query("""
         SELECT DISTINCT cc

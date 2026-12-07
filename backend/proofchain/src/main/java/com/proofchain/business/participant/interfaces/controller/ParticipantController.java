@@ -9,6 +9,7 @@ import com.proofchain.business.participant.aplication.query.ListAllSumaryPartici
 import com.proofchain.business.participant.aplication.query.ListOneParticipantQuery;
 import com.proofchain.business.participant.interfaces.dto.request.ParticipantRequest;
 import com.proofchain.business.participant.interfaces.dto.request.ParticipantUpdate;
+import com.proofchain.business.participant.interfaces.dto.response.ParticipantOptionResponse;
 import com.proofchain.business.participant.interfaces.dto.response.ParticipantResponse;
 import com.proofchain.business.participant.interfaces.dto.response.ParticipantSumaryResponse;
 import jakarta.validation.Valid;
@@ -18,6 +19,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/participants")
@@ -53,6 +56,12 @@ public class ParticipantController {
     public ResponseEntity<Page<ParticipantSumaryResponse>> ListAllSumaryParticipant(){
         Page<ParticipantSumaryResponse> response = listAllSumaryParticipantQuery.listAll();
         return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")
+    @GetMapping("/listActive")
+    public ResponseEntity<List<ParticipantOptionResponse>> listActiveParticipants(){
+        return ResponseEntity.ok(listAllSumaryParticipantQuery.listActive());
     }
 
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")

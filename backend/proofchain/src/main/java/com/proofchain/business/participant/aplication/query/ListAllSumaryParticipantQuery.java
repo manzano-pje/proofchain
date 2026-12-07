@@ -3,6 +3,7 @@ package com.proofchain.business.participant.aplication.query;
 import com.proofchain.admin.institution.domain.model.Institution;
 import com.proofchain.admin.institution.infrastructure.repository.InstitutionRepository;
 import com.proofchain.business.participant.infrastructure.repository.ParticipantRepository;
+import com.proofchain.business.participant.interfaces.dto.response.ParticipantOptionResponse;
 import com.proofchain.business.participant.interfaces.dto.response.ParticipantSumaryResponse;
 import com.proofchain.shared.exception.NotFoundException;
 import com.proofchain.shared.exception.messages.InstitutionMessages;
@@ -14,6 +15,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -48,6 +51,15 @@ public class ListAllSumaryParticipantQuery {
         );
         Page<ParticipantSumaryResponse> participantSumaryResponse = participantRepository.listParticipantSumary(institutionId, pageable);
         return participantSumaryResponse;
+    }
+
+    public List<ParticipantOptionResponse> listActive(){
+        Long institutionId = SecurityUtils.getInstitutionId();
+        tenantValidation.validateInstitution(institutionId);
+        institutionRepository.findByIdAndDeletedAtIsNull(institutionId)
+                .orElseThrow(() -> new NotFoundException(InstitutionMessages.INSTITUTION_NOT_FOUND));
+
+        return participantRepository.listActiveParticipantsByInstitution(institutionId);
     }
 }
 
