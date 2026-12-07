@@ -83,7 +83,7 @@ public class Course extends BaseEntity {
 
     @ManyToMany
     @JoinTable(
-            name = "course_participant",
+            name = "tb_course_participant",
             joinColumns = @JoinColumn(name = "course_id"),
             inverseJoinColumns = @JoinColumn(name = "participant_id")
     )

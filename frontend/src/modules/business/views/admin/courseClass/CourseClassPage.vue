@@ -11,11 +11,12 @@ Página administrativa para consultar e cadastrar turmas da instituição.
 Responsabilidades:
 - Carregar, filtrar e paginar turmas.
 - Disponibilizar cursos e instrutores no cadastro.
-- Manter a apresentação visual alinhada à página de cursos.
+- Orquestrar visualização, atualização, desativação e exclusões.
+- Manter os modais alinhados ao padrão visual da plataforma.
 
 Observação:
-Os endpoints atuais permitem listar e cadastrar turmas. Atualização
-e exclusão não possuem rotas implementadas no backend.
+Os endpoints de atualização, exclusão e remoção de matrícula ainda não estão
+implementados no backend. Os contratos provisórios estão sinalizados no service.
 =========================================================
 -->
 
@@ -24,7 +25,7 @@ e exclusão não possuem rotas implementadas no backend.
     <header class="course-class-page__header">
       <h1 class="course-class-page__title">Turmas</h1>
       <div class="course-class-page__header-actions">
-        <BaseButton type="button" variant="outline" @click="openEnrollmentForm()">
+        <BaseButton type="button" variant="secondary" @click="openEnrollmentForm()">
           Cadastrar aluno
         </BaseButton>
         <BaseButton type="button" @click="openCreateForm">Nova Turma</BaseButton>
@@ -79,12 +80,36 @@ e exclusão não possuem rotas implementadas no backend.
             <button
               type="button"
               class="course-class-page__action-button"
-              :disabled="!courseClass.isActive"
-              :aria-label="`Cadastrar aluno na turma de ${courseClass.courseName || 'curso'}`"
-              title="Cadastrar aluno"
-              @click="openEnrollmentForm(courseClass)"
+              :aria-label="`Visualizar turma de ${courseClass.courseName || 'curso'}`"
+              title="Visualizar turma"
+              @click="openDetails(courseClass)"
             >
-              Cadastrar aluno
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="course-class-page__action-button"
+              :aria-label="`Atualizar turma de ${courseClass.courseName || 'curso'}`"
+              title="Atualizar turma"
+              @click="openEditForm(courseClass)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="course-class-page__action-button course-class-page__action-button--danger"
+              :aria-label="`Excluir turma de ${courseClass.courseName || 'curso'}`"
+              title="Excluir turma"
+              @click="openDeleteCourseClass(courseClass)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" />
+              </svg>
             </button>
           </td>
         </tr>
@@ -129,31 +154,27 @@ e exclusão não possuem rotas implementadas no backend.
           <FormCourseClass
             :instructors="instructors"
             :courses="courses"
+            :mode="formMode"
+            :initial-data="selectedCourseClass"
             :submitting="isSubmitting"
             @submit="handleFormSubmit"
+            @update="handleFormUpdate"
             @cancel="closeForm"
           />
         </div>
       </div>
 
-      <div
-        v-if="isEnrollmentOpen"
-        class="course-class-page__enrollment-overlay"
-        @click.self="closeEnrollmentModal"
-      >
-        <section
-          class="course-class-page__enrollment-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Cadastro de aluno na turma"
-        >
+      <AppModal :is-open="isEnrollmentOpen" @close="closeEnrollmentModal">
+        <template #header>
+          <h2 class="course-class-page__modal-title">
+            Cadastrar aluno na turma
+          </h2>
+        </template>
+        <div v-if="isEnrollmentOpen">
           <div
             v-if="requiresCourseClassSelection"
             class="course-class-page__class-selection"
           >
-            <h2 class="course-class-page__enrollment-title">
-              Cadastrar aluno na turma
-            </h2>
             <label for="enrollment-course-class">Turma</label>
             <select
               id="enrollment-course-class"
@@ -172,7 +193,7 @@ e exclusão não possuem rotas implementadas no backend.
             <p v-if="activeCourseClasses.length === 0" class="course-class-page__class-selection-empty">
               Não há turmas ativas para cadastrar alunos.
             </p>
-            <div v-if="!selectedCourseClass" class="course-class-page__class-selection-actions">
+            <div v-if="!selectedEnrollmentCourseClass" class="course-class-page__class-selection-actions">
               <BaseButton
                 type="button"
                 variant="secondary"
@@ -183,9 +204,9 @@ e exclusão não possuem rotas implementadas no backend.
             </div>
           </div>
           <FormCourseClassParticipant
-            v-if="selectedCourseClass"
-            :key="selectedCourseClass.id"
-            :course-class="selectedCourseClass"
+            v-if="selectedEnrollmentCourseClass"
+            :key="selectedEnrollmentCourseClass.id"
+            :course-class="selectedEnrollmentCourseClass"
             :participants="activeParticipants"
             :loading="isLoadingParticipants"
             :submitting="isEnrollingParticipant"
@@ -198,6 +219,137 @@ e exclusão não possuem rotas implementadas no backend.
             role="status"
           >
             Carregando participantes ativos...
+          </div>
+        </div>
+      </AppModal>
+
+      <AppModal :is-open="isDetailsOpen" @close="closeDetails">
+        <template #header>
+          <div class="course-class-page__modal-heading">
+            <h2 class="course-class-page__modal-title">Visualizar turma</h2>
+            <p>{{ selectedCourseClass?.courseName || 'Curso não informado' }}</p>
+          </div>
+        </template>
+        <dl v-if="selectedCourseClass" class="course-class-page__details">
+          <div>
+            <dt>Instrutor</dt>
+            <dd>{{ selectedCourseClass.userName || '—' }}</dd>
+          </div>
+          <div>
+            <dt>Situação</dt>
+            <dd>{{ selectedCourseClass.isActive ? 'Ativa' : 'Inativa' }}</dd>
+          </div>
+          <div class="course-class-page__participants">
+            <dt>Alunos matriculados</dt>
+            <dd>
+              <p
+                v-if="isLoadingClassParticipants"
+                class="course-class-page__participant-loading"
+                role="status"
+              >
+                Carregando alunos...
+              </p>
+              <p
+                v-if="classParticipantsError"
+                class="course-class-page__participants-error"
+                role="alert"
+              >
+                {{ classParticipantsError }}
+              </p>
+              <p
+                v-if="
+                  !isLoadingClassParticipants
+                  && selectedCourseClass.participantIds.length === 0
+                "
+                class="course-class-page__participants-empty"
+              >
+                Nenhum aluno matriculado.
+              </p>
+              <ul
+                v-if="
+                  !isLoadingClassParticipants
+                  && selectedCourseClass.participantIds.length > 0
+                "
+                class="course-class-page__participant-list"
+              >
+                <li
+                  v-for="participantId in selectedCourseClass.participantIds"
+                  :key="participantId"
+                >
+                  <span>{{ getParticipantName(participantId) }}</span>
+                  <button
+                    type="button"
+                    class="course-class-page__action-button course-class-page__action-button--danger"
+                    :aria-label="`Remover ${getParticipantName(participantId)} da turma`"
+                    title="Remover aluno da turma"
+                    @click="openRemoveParticipant(selectedCourseClass, participantId)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" />
+                    </svg>
+                  </button>
+                </li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+        <template #footer>
+          <BaseButton type="button" variant="secondary" @click="closeDetails">
+            Fechar
+          </BaseButton>
+          <BaseButton
+            type="button"
+            :disabled="!selectedCourseClass?.isActive"
+            @click="selectedCourseClass && openEnrollmentForm(selectedCourseClass)"
+          >
+            Cadastrar aluno
+          </BaseButton>
+        </template>
+      </AppModal>
+
+      <div
+        v-if="pendingConfirmation"
+        class="course-class-page__confirmation-backdrop"
+        @click.self="closeConfirmation"
+      >
+        <section
+          class="course-class-page__confirmation-modal"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="course-class-confirmation-title"
+          aria-describedby="course-class-confirmation-description"
+        >
+          <h2 id="course-class-confirmation-title">
+            {{ confirmationTitle }}
+          </h2>
+          <p id="course-class-confirmation-description">
+            {{ confirmationDescription }}
+          </p>
+          <p class="course-class-page__confirmation-warning">
+            {{
+              pendingConfirmation.kind === 'courseClass'
+                ? 'Essa ação é permanente e não poderá ser desfeita.'
+                : 'O cadastro do aluno será mantido; somente a matrícula será removida.'
+            }}
+          </p>
+          <div class="course-class-page__confirmation-actions">
+            <BaseButton
+              type="button"
+              variant="secondary"
+              :disabled="isConfirmingDestructiveAction"
+              @click="closeConfirmation"
+            >
+              Cancelar
+            </BaseButton>
+            <BaseButton
+              type="button"
+              variant="danger"
+              :loading="isConfirmingDestructiveAction"
+              :disabled="isConfirmingDestructiveAction"
+              @click="confirmDestructiveAction"
+            >
+              {{ confirmationActionLabel }}
+            </BaseButton>
           </div>
         </section>
       </div>
@@ -229,13 +381,18 @@ e exclusão não possuem rotas implementadas no backend.
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
+import AppModal from '@/core/components/ui/Modal/AppModal.vue'
 import { useAuthStore } from '@/modules/auth/stores/Auth.store'
 import FormCourseClass from './FormCourseClass.vue'
 import { courseClassService } from '@/modules/business/services/CourseClass.service'
 import { courseService } from '@/modules/business/services/Course.service'
 import { instructorService } from '@/modules/business/services/Instructor.service'
 import { participantService } from '@/modules/business/services/Participant.service'
-import type { CourseClass, CourseClassCreatePayload } from '@/modules/business/types/CourseClass.types'
+import type {
+  CourseClass,
+  CourseClassCreatePayload,
+  CourseClassUpdatePayload,
+} from '@/modules/business/types/CourseClass.types'
 import type { Course } from '@/modules/business/types/Course.types'
 import type { InstructorSummary } from '@/modules/business/types/Instructor.types'
 import type { ParticipantOption } from '@/modules/business/types/Participant.types'
@@ -248,12 +405,18 @@ const instructors = ref<InstructorSummary[]>([])
 const activeParticipants = ref<ParticipantOption[]>([])
 const isLoading = ref(false)
 const isSubmitting = ref(false)
+const isConfirmingDestructiveAction = ref(false)
 const isFormOpen = ref(false)
 const isEnrollmentOpen = ref(false)
+const isDetailsOpen = ref(false)
 const requiresCourseClassSelection = ref(false)
 const isLoadingParticipants = ref(false)
+const isLoadingClassParticipants = ref(false)
 const isEnrollingParticipant = ref(false)
 const selectedCourseClassId = ref('')
+const selectedCourseClass = ref<CourseClass | null>(null)
+const formMode = ref<'create' | 'edit'>('create')
+const classParticipantsError = ref('')
 
 const searchTerm = ref('')
 const currentPage = ref(1)
@@ -262,9 +425,37 @@ const pageSize = 10
 type Feedback = { message: string; type: 'success' | 'error' }
 const feedback = ref<Feedback | null>(null)
 
+type PendingConfirmation =
+  | { kind: 'courseClass'; courseClass: CourseClass }
+  | { kind: 'participant'; courseClass: CourseClass; participantId: number }
+const pendingConfirmation = ref<PendingConfirmation | null>(null)
+
 const notify = (message: string, type: Feedback['type'] = 'success') => {
   feedback.value = { message, type }
 }
+
+const confirmationTitle = computed(() =>
+  pendingConfirmation.value?.kind === 'courseClass'
+    ? 'Excluir turma'
+    : 'Remover aluno da turma',
+)
+
+const confirmationDescription = computed(() => {
+  const action = pendingConfirmation.value
+  if (!action) return ''
+
+  if (action.kind === 'courseClass') {
+    return `Tem certeza que deseja excluir a turma "${action.courseClass.courseName || 'sem nome'}"?`
+  }
+
+  return `Tem certeza que deseja remover ${getParticipantName(action.participantId)} da turma "${action.courseClass.courseName || 'sem nome'}"?`
+})
+
+const confirmationActionLabel = computed(() =>
+  pendingConfirmation.value?.kind === 'courseClass'
+    ? 'Confirmar exclusão'
+    : 'Remover aluno',
+)
 
 const requireToken = (): string | null => {
   const token = authStore.session?.accessToken
@@ -289,7 +480,7 @@ const activeCourseClasses = computed(() =>
   courseClasses.value.filter((courseClass) => courseClass.isActive),
 )
 
-const selectedCourseClass = computed(() =>
+const selectedEnrollmentCourseClass = computed(() =>
   selectedCourseClassId.value
     ? courseClasses.value.find((courseClass) => courseClass.id === Number(selectedCourseClassId.value)) ?? null
     : null,
@@ -349,18 +540,69 @@ const loadFormOptions = async (): Promise<void> => {
 }
 
 const openCreateForm = (): void => {
+  formMode.value = 'create'
+  selectedCourseClass.value = null
+  isFormOpen.value = true
+  void loadFormOptions()
+}
+
+const openEditForm = (courseClass: CourseClass): void => {
+  formMode.value = 'edit'
+  selectedCourseClass.value = courseClass
   isFormOpen.value = true
   void loadFormOptions()
 }
 
 const closeForm = (): void => {
   isFormOpen.value = false
+  selectedCourseClass.value = null
 }
+
+const openDetails = async (courseClass: CourseClass): Promise<void> => {
+  selectedCourseClass.value = courseClass
+  isDetailsOpen.value = true
+  classParticipantsError.value = ''
+  activeParticipants.value = []
+
+  if (courseClass.participantIds.length === 0) {
+    isLoadingClassParticipants.value = false
+    return
+  }
+
+  isLoadingClassParticipants.value = true
+
+  const token = requireToken()
+  if (!token) {
+    isLoadingClassParticipants.value = false
+    return
+  }
+
+  try {
+    activeParticipants.value = await participantService.getActive(token)
+  } catch (error) {
+    classParticipantsError.value = error instanceof Error
+      ? error.message
+      : 'Não foi possível carregar os nomes dos alunos.'
+  } finally {
+    isLoadingClassParticipants.value = false
+  }
+}
+
+const closeDetails = (): void => {
+  isDetailsOpen.value = false
+  classParticipantsError.value = ''
+  selectedCourseClass.value = null
+}
+
+const getParticipantName = (participantId: number): string =>
+  activeParticipants.value.find((participant) => participant.id === participantId)?.name
+    ?? `Aluno #${participantId}`
 
 const openEnrollmentForm = async (courseClass?: CourseClass): Promise<void> => {
   const token = requireToken()
   if (!token) return
 
+  if (courseClass) closeDetails()
   requiresCourseClassSelection.value = !courseClass
   selectedCourseClassId.value = courseClass ? String(courseClass.id) : ''
   activeParticipants.value = []
@@ -391,7 +633,7 @@ const closeEnrollmentModal = (): void => {
 
 const handleParticipantSubmit = async (participantId: number): Promise<void> => {
   const token = requireToken()
-  const courseClass = selectedCourseClass.value
+  const courseClass = selectedEnrollmentCourseClass.value
   if (!token || !courseClass) return
 
   isEnrollingParticipant.value = true
@@ -433,6 +675,86 @@ const handleFormSubmit = async (payload: CourseClassCreatePayload): Promise<void
     )
   } finally {
     isSubmitting.value = false
+  }
+}
+
+const handleFormUpdate = async (payload: CourseClassUpdatePayload): Promise<void> => {
+  const token = requireToken()
+  const courseClass = selectedCourseClass.value
+  if (!token || !courseClass) return
+
+  isSubmitting.value = true
+  try {
+    await courseClassService.update(token, courseClass.id, payload)
+    closeForm()
+    await loadCourseClasses()
+    notify('Turma atualizada com sucesso.')
+  } catch (error) {
+    notify(
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível atualizar a turma.',
+      'error',
+    )
+  } finally {
+    isSubmitting.value = false
+  }
+}
+
+const openDeleteCourseClass = (courseClass: CourseClass): void => {
+  pendingConfirmation.value = { kind: 'courseClass', courseClass }
+}
+
+const openRemoveParticipant = (
+  courseClass: CourseClass,
+  participantId: number,
+): void => {
+  pendingConfirmation.value = { kind: 'participant', courseClass, participantId }
+}
+
+const closeConfirmation = (): void => {
+  if (isConfirmingDestructiveAction.value) return
+  pendingConfirmation.value = null
+}
+
+const confirmDestructiveAction = async (): Promise<void> => {
+  const action = pendingConfirmation.value
+  const token = requireToken()
+  if (!token || !action) return
+
+  isConfirmingDestructiveAction.value = true
+  try {
+    if (action.kind === 'courseClass') {
+      await courseClassService.delete(token, action.courseClass.id)
+      courseClasses.value = courseClasses.value.filter(
+        (courseClass) => courseClass.id !== action.courseClass.id,
+      )
+      if (selectedCourseClass.value?.id === action.courseClass.id) {
+        closeDetails()
+      }
+      notify('Turma excluída com sucesso.')
+    } else {
+      await courseClassService.removeParticipant(
+        token,
+        action.courseClass.id,
+        action.participantId,
+      )
+      action.courseClass.participantIds = action.courseClass.participantIds.filter(
+        (participantId) => participantId !== action.participantId,
+      )
+      notify('Aluno removido da turma com sucesso.')
+    }
+
+    pendingConfirmation.value = null
+  } catch (error) {
+    notify(
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível concluir a exclusão.',
+      'error',
+    )
+  } finally {
+    isConfirmingDestructiveAction.value = false
   }
 }
 

@@ -18,6 +18,7 @@ import { authenticatedFetch } from '@/modules/auth/services/AuthenticatedFetch'
 import type {
   CourseClass,
   CourseClassCreatePayload,
+  CourseClassUpdatePayload,
   CourseClassParticipantPayload,
 } from '../types/CourseClass.types'
 
@@ -63,6 +64,51 @@ export const courseClassService = {
     }
   },
 
+  /**
+   * TODO: Confirmar com o backend o método, a rota e o DTO assim que a
+   * operação de atualização/desativação for implementada.
+   * Contrato provisório para integração: PATCH /courseClass/{id}.
+   */
+  async update(
+    token: string,
+    courseClassId: number,
+    payload: CourseClassUpdatePayload,
+  ): Promise<void> {
+    const response = await authenticatedFetch(
+      `${COURSE_CLASS_URL}/${courseClassId}`,
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(payload),
+      },
+      token,
+    )
+
+    if (!response.ok) {
+      throw new Error('Não foi possível atualizar a turma.')
+    }
+  },
+
+  /**
+   * TODO: Confirmar a rota com o backend quando a exclusão de turma estiver
+   * disponível. Contrato provisório: DELETE /courseClass/{id}.
+   */
+  async delete(token: string, courseClassId: number): Promise<void> {
+    const response = await authenticatedFetch(
+      `${COURSE_CLASS_URL}/${courseClassId}`,
+      {
+        method: 'DELETE',
+        credentials: 'include',
+      },
+      token,
+    )
+
+    if (!response.ok) {
+      throw new Error('Não foi possível excluir a turma.')
+    }
+  },
+
   /** POST /api/v1/courseClass/{courseClassId}/participants */
   async addParticipant(
     token: string,
@@ -88,6 +134,29 @@ export const courseClassService = {
         error?.message
           ?? `Não foi possível matricular o participante (${response.status}).`,
       )
+    }
+  },
+
+  /**
+   * TODO: Confirmar a rota com o backend quando a remoção de matrícula estiver
+   * disponível. Contrato provisório: DELETE /courseClass/{id}/participants/{participantId}.
+   */
+  async removeParticipant(
+    token: string,
+    courseClassId: number,
+    participantId: number,
+  ): Promise<void> {
+    const response = await authenticatedFetch(
+      `${COURSE_CLASS_URL}/${courseClassId}/participants/${participantId}`,
+      {
+        method: 'DELETE',
+        credentials: 'include',
+      },
+      token,
+    )
+
+    if (!response.ok) {
+      throw new Error('Não foi possível remover o aluno da turma.')
     }
   },
 }

@@ -32,6 +32,10 @@ export interface CourseClassCreatePayload {
   idCourse: number
 }
 
+export interface CourseClassUpdatePayload extends CourseClassCreatePayload {
+  isActive: boolean
+}
+
 export interface CourseClassParticipantPayload {
   participantId: number
 }

@@ -40,7 +40,7 @@ public class CourseClass {
 
     @ManyToMany
     @JoinTable(
-            name = "Course_Class_participant",
+            name = "tb_course_class_participant",
             joinColumns = @JoinColumn(name = "course_Class_id"),
             inverseJoinColumns = @JoinColumn(name = "participant_id")
     )

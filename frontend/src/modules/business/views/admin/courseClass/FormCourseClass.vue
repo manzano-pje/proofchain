@@ -6,18 +6,21 @@ Arquivo.......: FormCourseClass.vue
 Versão........: 1.0.0
 
 Descrição:
-Formulário reutilizável para cadastrar turmas.
+Formulário reutilizável para cadastrar e atualizar turmas.
 
 Responsabilidades:
 - Selecionar instrutor e curso disponíveis.
+- Permitir ativar ou desativar uma turma durante a atualização.
 - Validar os campos obrigatórios.
-- Emitir o payload de criação para a página pai.
+- Emitir o payload correspondente à operação para a página pai.
 =========================================================
 -->
 
 <template>
   <div class="form-course-class">
-    <h2 class="form-course-class__title">Nova Turma</h2>
+    <h2 class="form-course-class__title">
+      {{ mode === 'edit' ? 'Atualizar Turma' : 'Nova Turma' }}
+    </h2>
 
     <form class="form-course-class__body" @submit.prevent="handleSubmit">
       <div class="form-course-class__field">
@@ -68,6 +71,17 @@ Responsabilidades:
         </span>
       </div>
 
+      <div v-if="mode === 'edit'" class="form-course-class__field">
+        <label class="form-course-class__checkbox-label">
+          <input
+            v-model="form.isActive"
+            type="checkbox"
+            :disabled="submitting"
+          />
+          Turma ativa
+        </label>
+      </div>
+
       <div class="form-course-class__actions">
         <BaseButton
           type="button"
@@ -78,7 +92,7 @@ Responsabilidades:
           Cancelar
         </BaseButton>
         <BaseButton type="submit" :loading="submitting" :disabled="submitting">
-          Salvar
+          {{ mode === 'edit' ? 'Confirmar atualização' : 'Salvar' }}
         </BaseButton>
       </div>
     </form>
@@ -86,26 +100,38 @@ Responsabilidades:
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, watch } from 'vue'
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
 import type { Course } from '@/modules/business/types/Course.types'
 import type { InstructorSummary } from '@/modules/business/types/Instructor.types'
-import type { CourseClassCreatePayload } from '@/modules/business/types/CourseClass.types'
+import type {
+  CourseClass,
+  CourseClassCreatePayload,
+  CourseClassUpdatePayload,
+} from '@/modules/business/types/CourseClass.types'
 
-const { instructors, courses, submitting } = defineProps<{
+const props = withDefaults(defineProps<{
   instructors: InstructorSummary[]
   courses: Course[]
+  mode?: 'create' | 'edit'
+  initialData?: CourseClass | null
   submitting?: boolean
-}>()
+}>(), {
+  mode: 'create',
+  initialData: null,
+  submitting: false,
+})
 
 const emit = defineEmits<{
   (e: 'submit', payload: CourseClassCreatePayload): void
+  (e: 'update', payload: CourseClassUpdatePayload): void
   (e: 'cancel'): void
 }>()
 
 const form = reactive({
   idUser: null as number | null,
   idCourse: null as number | null,
+  isActive: true,
 })
 
 const errors = reactive({
@@ -119,13 +145,32 @@ const validate = (): boolean => {
   return !errors.idUser && !errors.idCourse
 }
 
+watch(
+  () => [props.mode, props.initialData] as const,
+  ([mode, initialData]) => {
+    form.idUser = mode === 'edit' ? initialData?.userId ?? null : null
+    form.idCourse = mode === 'edit' ? initialData?.courseId ?? null : null
+    form.isActive = mode === 'edit' ? initialData?.isActive ?? true : true
+    errors.idUser = ''
+    errors.idCourse = ''
+  },
+  { immediate: true },
+)
+
 const handleSubmit = () => {
   if (!validate() || form.idUser === null || form.idCourse === null) return
 
-  emit('submit', {
+  const payload = {
     idUser: form.idUser,
     idCourse: form.idCourse,
-  })
+  }
+
+  if (props.mode === 'edit') {
+    emit('update', { ...payload, isActive: form.isActive })
+    return
+  }
+
+  emit('submit', payload)
 }
 </script>
 
@@ -150,6 +195,15 @@ const handleSubmit = () => {
 }
 
 .form-course-class__label {
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.form-course-class__checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
   color: var(--text-primary);
   font-size: var(--font-sm);
   font-weight: var(--weight-semibold);

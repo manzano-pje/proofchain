@@ -12,9 +12,6 @@ Formulário para matricular um participante ativo em uma turma.
 
 <template>
   <div class="course-class-participant-form">
-    <h2 id="course-class-participant-title" class="course-class-participant-form__title">
-      Cadastrar aluno na turma
-    </h2>
     <p class="course-class-participant-form__class">
       <strong>Curso:</strong> {{ courseClass.courseName || '—' }}
       <span aria-hidden="true"> · </span>
@@ -77,7 +74,7 @@ Formulário para matricular um participante ativo em uma turma.
           :loading="submitting"
           :disabled="loading || submitting || selectedParticipantId === null"
         >
-          Matricular aluno
+          Confirmar matrícula
         </BaseButton>
       </div>
     </form>
@@ -114,13 +111,6 @@ const handleSubmit = () => {
 </script>
 
 <style scoped>
-.course-class-participant-form__title {
-  margin: 0 0 var(--space-sm);
-  color: var(--text-primary);
-  font-size: var(--font-2xl);
-  font-weight: var(--weight-bold);
-}
-
 .course-class-participant-form__class {
   margin: 0 0 var(--space-lg);
   color: var(--text-secondary);
