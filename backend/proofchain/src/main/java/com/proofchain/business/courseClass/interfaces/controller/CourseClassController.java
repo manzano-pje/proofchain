@@ -3,10 +3,12 @@ package com.proofchain.business.courseClass.interfaces.controller;
 import com.proofchain.business.courseClass.application.command.RequestCourseClassCommand;
 import com.proofchain.business.courseClass.application.handler.AddParticipantToCourseClassHandler;
 import com.proofchain.business.courseClass.application.handler.CreateCourseClassHandler;
-import com.proofchain.business.courseClass.application.handler.ListAllCourseClassHandler;
+import com.proofchain.business.courseClass.application.handler.ListAllCourseClassQuery;
+import com.proofchain.business.courseClass.application.handler.ListOneCourseClassQuery;
 import com.proofchain.business.courseClass.interfaces.dto.request.AddParticipantToCourseClassRequest;
 import com.proofchain.business.courseClass.interfaces.dto.request.RequestCourseClassDto;
 import com.proofchain.business.courseClass.interfaces.dto.response.CourseClassReturn;
+import com.proofchain.business.courseClass.interfaces.dto.response.ListCourseClassReturn;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -52,11 +54,11 @@ public class CourseClassController {
      * =========================================================
      */
     private final CreateCourseClassHandler create;
-    private final ListAllCourseClassHandler listAll;
-    private final AddParticipantToCourseClassHandler addParticipant;
-//    private final ListOneCourseClassHandler listOne;
+    private final ListAllCourseClassQuery listAll;
+    private final ListOneCourseClassQuery listOne;
 //    private final UpdateCourseClassHandler update;
 //    private final DeleteCourseClassHandler delete;
+    private final AddParticipantToCourseClassHandler addParticipant;
 
     /*
      * =========================================================
@@ -78,20 +80,24 @@ public class CourseClassController {
      */
     @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
     @GetMapping("/list")
-    public List<CourseClassReturn> listAllcourseClass(){
+    public List<ListCourseClassReturn> listAllcourseClass(){
+
         return listAll.listAllcourseClass();
     }
 
-    /** Matricula um participante ativo na turma indicada, dentro da instituição autenticada. */
+    /*
+     * =========================================================
+     * ENDPOINT: LIST ONE COURSECLASS
+     * =========================================================
+     */
     @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
-    @PostMapping("/{courseClassId}/participants")
-    public ResponseEntity<Void> addParticipant(
-            @PathVariable Long courseClassId,
-            @Valid @RequestBody AddParticipantToCourseClassRequest request
-    ){
-        addParticipant.addParticipant(courseClassId, request.participantId());
-        return ResponseEntity.noContent().build();
+    @GetMapping("/list/courseClasss/{id}")
+    public CourseClassReturn listOneCourclass(@Valid @PathVariable  Long id){
+        return listOne.listOneCourclass(id);
     }
+
+
+
 
     /*
      * =========================================================
@@ -105,4 +111,14 @@ public class CourseClassController {
      * =========================================================
      */
 
+    /** Matricula um participante ativo na turma indicada, dentro da instituição autenticada. */
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
+    @PostMapping("/{courseClassId}/participants")
+    public ResponseEntity<Void> addParticipant(
+            @PathVariable Long courseClassId,
+            @Valid @RequestBody AddParticipantToCourseClassRequest request
+    ){
+        addParticipant.addParticipant(courseClassId, request.participantId());
+        return ResponseEntity.noContent().build();
+    }
 }

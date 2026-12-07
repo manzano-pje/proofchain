@@ -60,4 +60,5 @@ public class CourseClass {
     @ManyToOne
     @JoinColumn(name = "institution_id")
     private Institution institution;
+
 }

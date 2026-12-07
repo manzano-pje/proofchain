@@ -316,7 +316,7 @@ a aplicação inicia. Registrar o resultado real do teste automatizado.
 -   [ ] Verificar vínculos corretos entre turma, curso e instituição.
 -   [ ] Verificar que falhas não persistem turma parcialmente válida.
 
-### `ListAllCourseClassHandler`
+### `ListAllCourseClassQuery`
 
 -   [ ] Listar turmas da instituição autenticada.
 -   [ ] Retornar lista vazia quando não houver turmas.
