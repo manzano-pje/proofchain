@@ -44,7 +44,7 @@ public class ListAllCourseClassQuery {
         }
 
         return courseClasses.stream()
-                .map(ListCourseClassReturn::new)
+                .map(ListCourseClassReturn::from)
                 .toList();
     }
 }

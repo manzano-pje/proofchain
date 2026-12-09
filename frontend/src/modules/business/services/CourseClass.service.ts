@@ -25,6 +25,34 @@ import type {
 const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, '')
 const COURSE_CLASS_URL = `${API_URL}/courseClass`
 
+async function getErrorMessage(
+  response: Response,
+  defaultMessage: string,
+): Promise<string> {
+  const body = await response.json().catch(() => null) as
+    | { message?: string; detail?: string }
+    | null
+
+  if (body?.message) return body.message
+  if (body?.detail) return body.detail
+
+  const statusMessages: Record<number, string> = {
+    400: 'Os dados enviados são inválidos.',
+    401: 'Sua sessão expirou. Entre novamente.',
+    403: 'Você não tem permissão para realizar esta operação.',
+    404: 'O recurso solicitado não foi encontrado.',
+    409: 'Conflito: verifique se já existe um cadastro com os dados informados.',
+    422: 'Os dados informados não puderam ser processados.',
+    500: 'Ocorreu um erro interno no servidor.',
+    502: 'O servidor está temporariamente indisponível.',
+    503: 'O serviço está temporariamente indisponível.',
+    504: 'O servidor demorou para responder. Tente novamente.',
+  }
+
+  return statusMessages[response.status]
+    ?? `${defaultMessage} (${response.status}).`
+}
+
 export const courseClassService = {
   /** GET /api/v1/courseClass/list */
   async getAll(token: string): Promise<CourseClass[]> {
@@ -40,7 +68,9 @@ export const courseClassService = {
 
     if (response.status === 404 || response.status === 204) return []
     if (!response.ok) {
-      throw new Error('Não foi possível carregar as turmas.')
+      throw new Error(
+        await getErrorMessage(response, 'Não foi possível carregar as turmas'),
+      )
     }
 
     return response.json() as Promise<CourseClass[]>
@@ -60,7 +90,9 @@ export const courseClassService = {
     )
 
     if (!response.ok) {
-      throw new Error('Não foi possível cadastrar a turma.')
+      throw new Error(
+        await getErrorMessage(response, 'Não foi possível cadastrar a turma'),
+      )
     }
   },
 
@@ -86,7 +118,9 @@ export const courseClassService = {
     )
 
     if (!response.ok) {
-      throw new Error('Não foi possível atualizar a turma.')
+      throw new Error(
+        await getErrorMessage(response, 'Não foi possível atualizar a turma'),
+      )
     }
   },
 
@@ -105,7 +139,9 @@ export const courseClassService = {
     )
 
     if (!response.ok) {
-      throw new Error('Não foi possível excluir a turma.')
+      throw new Error(
+        await getErrorMessage(response, 'Não foi possível excluir a turma'),
+      )
     }
   },
 
@@ -127,12 +163,11 @@ export const courseClassService = {
     )
 
     if (!response.ok) {
-      const error = await response.json().catch(() => null) as
-        | { message?: string }
-        | null
       throw new Error(
-        error?.message
-          ?? `Não foi possível matricular o participante (${response.status}).`,
+        await getErrorMessage(
+          response,
+          'Não foi possível matricular o participante',
+        ),
       )
     }
   },
@@ -156,7 +191,9 @@ export const courseClassService = {
     )
 
     if (!response.ok) {
-      throw new Error('Não foi possível remover o aluno da turma.')
+      throw new Error(
+        await getErrorMessage(response, 'Não foi possível remover o aluno da turma'),
+      )
     }
   },
 }

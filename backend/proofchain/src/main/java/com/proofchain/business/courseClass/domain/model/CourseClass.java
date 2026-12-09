@@ -28,7 +28,7 @@ public class CourseClass {
     private Long id;
 
 //    @Column(nullable = false)
-    private Long number;
+//    private Long number;
 
     @ManyToOne
     @JoinColumn(name = "idInstructor", nullable = false)

@@ -1,0 +1,82 @@
+/*
+=========================================================
+Projeto.......: ProofChain
+Módulo........: Business / Turmas
+Arquivo.......: FormCourseClass.css
+Versão........: 1.1.0
+
+Descrição:
+Estilos do formulário de criação e atualização de turmas.
+
+Metodologia:
+BEM (Bloco__Elemento--Modificador)
+=========================================================
+*/
+
+.form-course-class__title {
+  margin: 0 0 var(--space-lg);
+  color: var(--text-primary);
+  font-size: var(--font-2xl);
+  font-weight: var(--weight-bold);
+}
+
+.form-course-class__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-course-class__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-course-class__label {
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.form-course-class__checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.form-course-class__select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--brand-card);
+  color: var(--text-primary);
+  font-size: var(--font-md);
+}
+
+.form-course-class__select:focus {
+  outline: none;
+  border-color: var(--action);
+  box-shadow: var(--shadow-focus);
+}
+
+.form-course-class__select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-course-class__error {
+  color: var(--danger);
+  font-size: var(--font-sm);
+}
+
+.form-course-class__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}

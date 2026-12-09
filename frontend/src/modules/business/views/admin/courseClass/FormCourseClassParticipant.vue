@@ -3,10 +3,15 @@
 Projeto.......: ProofChain
 Módulo........: Business / Turmas
 Arquivo.......: FormCourseClassParticipant.vue
-Versão........: 1.0.0
+Versão........: 1.1.0
 
 Descrição:
 Formulário para matricular um participante ativo em uma turma.
+
+Responsabilidades:
+- Exibir o resumo da turma selecionada (curso e instrutor).
+- Listar participantes ativos indicando os já matriculados.
+- Validar seleção e emitir o identificador do participante para matrícula.
 =========================================================
 -->
 
@@ -20,7 +25,9 @@ Formulário para matricular um participante ativo em uma turma.
 
     <form @submit.prevent="handleSubmit">
       <fieldset class="course-class-participant-form__fieldset">
-        <legend>Selecione um participante ativo</legend>
+        <legend class="course-class-participant-form__legend">
+          Selecione um participante ativo
+        </legend>
 
         <p v-if="loading" class="course-class-participant-form__state" role="status">
           Carregando participantes ativos...
@@ -52,7 +59,10 @@ Formulário para matricular um participante ativo em uma turma.
                 :disabled="isAlreadyEnrolled(participant.id) || submitting"
               />
               <span>{{ participant.name }}</span>
-              <small v-if="isAlreadyEnrolled(participant.id)">
+              <small
+                v-if="isAlreadyEnrolled(participant.id)"
+                class="course-class-participant-form__badge"
+              >
                 Já cadastrado nesta turma
               </small>
             </label>
@@ -74,7 +84,7 @@ Formulário para matricular um participante ativo em uma turma.
           :loading="submitting"
           :disabled="loading || submitting || selectedParticipantId === null"
         >
-          Confirmar matrícula
+          Cadastrar aluno
         </BaseButton>
       </div>
     </form>
@@ -82,7 +92,8 @@ Formulário para matricular um participante ativo em uma turma.
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import './FormCourseClassParticipant.css'
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
 import type { CourseClass } from '@/modules/business/types/CourseClass.types'
 import type { ParticipantOption } from '@/modules/business/types/Participant.types'
@@ -101,6 +112,13 @@ const emit = defineEmits<{
 
 const selectedParticipantId = ref<number | null>(null)
 
+watch(
+  () => props.courseClass.id,
+  () => {
+    selectedParticipantId.value = null
+  },
+)
+
 const isAlreadyEnrolled = (participantId: number): boolean =>
   props.courseClass.participantIds.includes(participantId)
 
@@ -109,71 +127,3 @@ const handleSubmit = () => {
   emit('submit', selectedParticipantId.value)
 }
 </script>
-
-<style scoped>
-.course-class-participant-form__class {
-  margin: 0 0 var(--space-lg);
-  color: var(--text-secondary);
-  font-size: var(--font-sm);
-}
-
-.course-class-participant-form__fieldset {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.course-class-participant-form__fieldset legend {
-  margin-bottom: var(--space-sm);
-  color: var(--text-primary);
-  font-size: var(--font-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.course-class-participant-form__list {
-  max-height: 48vh;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-  border: var(--border-width-thin) solid var(--border);
-  border-radius: var(--radius-md);
-}
-
-.course-class-participant-form__item + .course-class-participant-form__item {
-  border-top: var(--border-width-thin) solid var(--border);
-}
-
-.course-class-participant-form__option {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 2.75rem;
-  padding: var(--space-sm) var(--space-md);
-  color: var(--text-primary);
-  cursor: pointer;
-}
-
-.course-class-participant-form__option--disabled {
-  color: var(--text-muted);
-  cursor: not-allowed;
-}
-
-.course-class-participant-form__option small {
-  margin-left: auto;
-}
-
-.course-class-participant-form__state {
-  padding: var(--space-lg);
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.course-class-participant-form__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-sm);
-  margin-top: var(--space-lg);
-}
-</style>

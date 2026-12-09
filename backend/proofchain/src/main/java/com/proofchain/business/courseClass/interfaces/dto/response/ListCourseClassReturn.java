@@ -8,7 +8,7 @@ import java.util.List;
 
 public record ListCourseClassReturn(
         Long id,
-        Long userId,
+        Long idInstructor,
         String userName,
         Long courseId,
         String courseName,
@@ -26,11 +26,11 @@ public record ListCourseClassReturn(
                     .toList();
         }
 
-        Long userId = null;
+        Long idInstructor = null;
         String userName = null;
         if (listCourseClass.getInstructor() != null
                 && listCourseClass.getInstructor().getUser() != null) {
-            userId = listCourseClass.getInstructor().getUser().getId();
+            idInstructor = listCourseClass.getInstructor().getUser().getId();
             userName = listCourseClass.getInstructor().getUser().getName();
         }
 
@@ -43,7 +43,7 @@ public record ListCourseClassReturn(
 
         return new ListCourseClassReturn(
                 listCourseClass.getId(),
-                userId,
+                idInstructor,
                 userName,
                 courseId,
                 courseName,

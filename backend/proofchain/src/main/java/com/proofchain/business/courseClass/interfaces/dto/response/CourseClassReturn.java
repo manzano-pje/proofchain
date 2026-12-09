@@ -7,7 +7,7 @@ import java.util.List;
 
 public record CourseClassReturn(
             Long id,
-            Long userId,
+            Long idInstructor,
             String userName,
             Long courseId,
             String courseName,
@@ -34,6 +34,3 @@ public record CourseClassReturn(
         );
     }
 }
-/*
-
- */
