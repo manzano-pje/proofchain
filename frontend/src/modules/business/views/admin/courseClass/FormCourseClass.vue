@@ -3,7 +3,7 @@
 Projeto.......: ProofChain
 Módulo........: Business / Turmas
 Arquivo.......: FormCourseClass.vue
-Versão........: 1.0.0
+Versão........: 1.1.0
 
 Descrição:
 Formulário reutilizável para cadastrar e atualizar turmas.
@@ -101,6 +101,7 @@ Responsabilidades:
 
 <script setup lang="ts">
 import { reactive, watch } from 'vue'
+import './FormCourseClass.css'
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
 import type { Course } from '@/modules/business/types/Course.types'
 import type { InstructorSummary } from '@/modules/business/types/Instructor.types'
@@ -173,67 +174,3 @@ const handleSubmit = () => {
   emit('submit', payload)
 }
 </script>
-
-<style scoped>
-.form-course-class__title {
-  margin: 0 0 var(--space-lg);
-  color: var(--text-primary);
-  font-size: var(--font-2xl);
-  font-weight: var(--weight-bold);
-}
-
-.form-course-class__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.form-course-class__field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.form-course-class__label {
-  color: var(--text-primary);
-  font-size: var(--font-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.form-course-class__checkbox-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  color: var(--text-primary);
-  font-size: var(--font-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.form-course-class__select {
-  width: 100%;
-  padding: var(--space-sm) var(--space-md);
-  border: var(--border-width-thin) solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--brand-card);
-  color: var(--text-primary);
-  font-size: var(--font-md);
-}
-
-.form-course-class__select:focus {
-  outline: none;
-  border-color: var(--action);
-  box-shadow: var(--shadow-focus);
-}
-
-.form-course-class__error {
-  color: var(--danger);
-  font-size: var(--font-sm);
-}
-
-.form-course-class__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
-}
-</style>

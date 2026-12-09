@@ -3,15 +3,19 @@
 Projeto.......: ProofChain
 Módulo........: Business / Turmas
 Arquivo.......: CourseClassPage.css
-Versão........: 1.0.0
+Versão........: 1.1.0
 
 Descrição:
-Estilos da listagem e dos modais da página de turmas.
+Estilos da listagem, paginação e modais da página de turmas.
 
 Metodologia:
-BEM
+BEM (Bloco__Elemento--Modificador)
 =========================================================
 */
+
+/* ======================================================
+   LAYOUT & HEADER
+====================================================== */
 
 .course-class-page {
   display: flex;
@@ -42,6 +46,10 @@ BEM
   color: var(--text-inverse);
 }
 
+/* ======================================================
+   FILTROS & LOADING
+====================================================== */
+
 .course-class-page__filters {
   display: flex;
   gap: var(--space-md);
@@ -66,11 +74,15 @@ BEM
 }
 
 .course-class-page__loading {
-  text-align: center;
   padding: var(--space-xl);
+  text-align: center;
   color: var(--text-muted);
   font-size: var(--font-md);
 }
+
+/* ======================================================
+   TABELA DE TURMAS
+====================================================== */
 
 .course-class-page__table {
   width: 100%;
@@ -95,27 +107,41 @@ BEM
   width: 22%;
 }
 
-.course-class-page__table th,
-.course-class-page__table td {
+.course-class-page__table-head,
+.course-class-page__table-cell {
   padding: var(--space-md);
   text-align: left;
   border-bottom: var(--border-width-thin) solid var(--border);
   font-size: var(--font-sm);
 }
 
-.course-class-page__table th {
+.course-class-page__table-head {
   background: var(--brand-card);
   font-weight: var(--weight-semibold);
   color: var(--text-secondary);
 }
 
-.course-class-page__table td {
+.course-class-page__table-head--centered {
+  text-align: center;
+}
+
+.course-class-page__table-cell {
   color: var(--text-secondary);
 }
 
-.course-class-page__table tr:last-child td {
+.course-class-page__table-row:last-child .course-class-page__table-cell {
   border-bottom: none;
 }
+
+.course-class-page__table-cell--empty {
+  padding: var(--space-2xl) var(--space-lg);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ======================================================
+   BADGES & BOTÕES DE AÇÃO
+====================================================== */
 
 .course-class-page__status {
   display: inline-flex;
@@ -132,10 +158,6 @@ BEM
 .course-class-page__status--inactive {
   background: var(--danger-light);
   color: var(--danger);
-}
-
-.course-class-page__actions-heading {
-  text-align: center !important;
 }
 
 .course-class-page__actions {
@@ -163,7 +185,7 @@ BEM
     border-color var(--transition-fast);
 }
 
-.course-class-page__action-button svg {
+.course-class-page__action-icon {
   width: 1.15rem;
   height: 1.15rem;
   fill: none;
@@ -194,11 +216,9 @@ BEM
   color: var(--text-inverse);
 }
 
-.course-class-page__empty {
-  padding: var(--space-2xl) var(--space-lg) !important;
-  color: var(--text-muted) !important;
-  text-align: center !important;
-}
+/* ======================================================
+   PAGINAÇÃO
+====================================================== */
 
 .course-class-page__pagination {
   display: flex;
@@ -208,10 +228,10 @@ BEM
 }
 
 .course-class-page__page-btn {
+  padding: var(--space-xs) var(--space-sm);
   background: var(--background);
   border: var(--border-width-thin) solid var(--border);
   border-radius: var(--radius-sm);
-  padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
   font-size: var(--font-md);
   color: var(--text-inverse);
@@ -226,6 +246,10 @@ BEM
   font-size: var(--font-sm);
   color: var(--text-muted);
 }
+
+/* ======================================================
+   OVERLAYS & MODAIS DE FORMULÁRIO
+====================================================== */
 
 .course-class-page__form-overlay,
 .course-class-page__feedback-backdrop {
@@ -259,7 +283,7 @@ BEM
   gap: var(--space-xs);
 }
 
-.course-class-page__modal-heading p {
+.course-class-page__modal-subtitle {
   margin: 0;
   color: var(--text-muted);
   font-size: var(--font-sm);
@@ -272,6 +296,10 @@ BEM
   font-weight: var(--weight-bold);
 }
 
+/* ======================================================
+   SELEÇÃO DE TURMA NO MODAL DE MATRÍCULA
+====================================================== */
+
 .course-class-page__class-selection {
   display: flex;
   flex-direction: column;
@@ -279,7 +307,7 @@ BEM
   margin-bottom: var(--space-lg);
 }
 
-.course-class-page__class-selection label {
+.course-class-page__class-label {
   color: var(--text-primary);
   font-size: var(--font-sm);
   font-weight: var(--weight-semibold);
@@ -310,6 +338,10 @@ BEM
   margin-top: var(--space-sm);
 }
 
+/* ======================================================
+   DETALHES DA TURMA & ALUNOS MATRICULADOS
+====================================================== */
+
 .course-class-page__details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -317,14 +349,14 @@ BEM
   margin: 0;
 }
 
-.course-class-page__details dt {
+.course-class-page__detail-term {
   margin-bottom: var(--space-xs);
   color: var(--text-muted);
   font-size: var(--font-xs);
   font-weight: var(--weight-semibold);
 }
 
-.course-class-page__details dd {
+.course-class-page__detail-value {
   margin: 0;
   color: var(--text-primary);
   font-size: var(--font-sm);
@@ -345,7 +377,7 @@ BEM
   list-style: none;
 }
 
-.course-class-page__participant-list li {
+.course-class-page__participant-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -359,11 +391,16 @@ BEM
 .course-class-page__participants-error {
   margin: var(--space-sm) 0 0;
   color: var(--text-muted);
+  font-size: var(--font-sm);
 }
 
 .course-class-page__participants-error {
   color: var(--danger);
 }
+
+/* ======================================================
+   MODAIS DE CONFIRMAÇÃO E FEEDBACK
+====================================================== */
 
 .course-class-page__confirmation-backdrop {
   position: fixed;
@@ -387,16 +424,19 @@ BEM
   color: var(--text-primary);
 }
 
-.course-class-page__confirmation-modal h2,
-.course-class-page__confirmation-modal p {
+.course-class-page__confirmation-title {
   margin: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--weight-bold);
 }
 
-.course-class-page__confirmation-modal h2 {
-  font-size: var(--font-lg);
+.course-class-page__confirmation-description {
+  margin: 0;
+  font-size: var(--font-sm);
 }
 
 .course-class-page__confirmation-warning {
+  margin: 0;
   color: var(--text-muted);
   font-size: var(--font-sm);
 }
@@ -409,10 +449,10 @@ BEM
 }
 
 .course-class-page__feedback-modal {
-  width: min(420px, calc(100% - var(--space-xl)));
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  width: min(420px, calc(100% - var(--space-xl)));
   padding: var(--space-xl);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -420,29 +460,33 @@ BEM
   color: var(--text-primary);
 }
 
-.course-class-page__feedback-modal h2,
-.course-class-page__feedback-modal p {
+.course-class-page__feedback-title {
   margin: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--weight-bold);
 }
 
-.course-class-page__feedback-ok {
-  align-self: flex-end;
-  min-width: 80px;
-  padding: var(--space-sm) var(--space-md);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--action);
-  color: var(--text-inverse);
-  cursor: pointer;
+.course-class-page__feedback-message {
+  margin: 0;
+  font-size: var(--font-sm);
 }
+
+.course-class-page__feedback-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ======================================================
+   RESPONSIVIDADE
+====================================================== */
 
 @media (max-width: 768px) {
   .course-class-page {
     padding: var(--space-md);
   }
 
-  .course-class-page__table th,
-  .course-class-page__table td {
+  .course-class-page__table-head,
+  .course-class-page__table-cell {
     padding: var(--space-sm);
     font-size: var(--font-xs);
   }

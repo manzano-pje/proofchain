@@ -58,10 +58,12 @@ public class ParticipantController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
+    // lista de alunos ativos para cadastro em turmas
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")
     @GetMapping("/listActive")
     public ResponseEntity<List<ParticipantOptionResponse>> listActiveParticipants(){
-        return ResponseEntity.ok(listAllSumaryParticipantQuery.listActive());
+        List<ParticipantOptionResponse> response = listAllSumaryParticipantQuery.listActive();
+        return ResponseEntity.ok(response);
     }
 
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")

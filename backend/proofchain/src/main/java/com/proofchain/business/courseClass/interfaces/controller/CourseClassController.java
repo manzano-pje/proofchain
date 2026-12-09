@@ -81,7 +81,6 @@ public class CourseClassController {
     @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
     @GetMapping("/list")
     public List<ListCourseClassReturn> listAllcourseClass(){
-
         return listAll.listAllcourseClass();
     }
 
@@ -93,17 +92,22 @@ public class CourseClassController {
     @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
     @GetMapping("/list/courseClasss/{id}")
     public CourseClassReturn listOneCourclass(@Valid @PathVariable  Long id){
+
         return listOne.listOneCourclass(id);
     }
-
-
-
 
     /*
      * =========================================================
      * ENDPOINT: UPDATE COURSECLASS
      * =========================================================
      */
+
+//    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
+//    @GetMapping("/update/courseClasss")
+//    public ResponseEntity<String> UpdateOneCourclass(@Valid @RequestBody  ){
+//        return listOne.listOneCourclass(id);
+//    }
+
 
     /*
      * =========================================================
@@ -116,9 +120,9 @@ public class CourseClassController {
     @PostMapping("/{courseClassId}/participants")
     public ResponseEntity<Void> addParticipant(
             @PathVariable Long courseClassId,
-            @Valid @RequestBody AddParticipantToCourseClassRequest request
+            @Valid @RequestBody AddParticipantToCourseClassRequest participant
     ){
-        addParticipant.addParticipant(courseClassId, request.participantId());
+        addParticipant.addParticipant(courseClassId, participant.participantId());
         return ResponseEntity.noContent().build();
     }
 }

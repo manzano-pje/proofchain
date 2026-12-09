@@ -3,7 +3,7 @@
 Projeto.......: ProofChain
 Módulo........: Business / Turmas
 Arquivo.......: CourseClassPage.vue
-Versão........: 1.0.0
+Versão........: 1.1.0
 
 Descrição:
 Página administrativa para consultar e cadastrar turmas da instituição.
@@ -11,7 +11,7 @@ Página administrativa para consultar e cadastrar turmas da instituição.
 Responsabilidades:
 - Carregar, filtrar e paginar turmas.
 - Disponibilizar cursos e instrutores no cadastro.
-- Orquestrar visualização, atualização, desativação e exclusões.
+- Orquestrar visualização, atualização, matrícula de alunos e exclusões.
 - Manter os modais alinhados ao padrão visual da plataforma.
 
 Observação:
@@ -54,18 +54,24 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
         <col class="course-class-page__actions-column" />
       </colgroup>
       <thead>
-        <tr>
-          <th>Curso</th>
-          <th>Instrutor</th>
-          <th>Situação</th>
-          <th class="course-class-page__actions-heading">Ações</th>
+        <tr class="course-class-page__table-row">
+          <th class="course-class-page__table-head">Curso</th>
+          <th class="course-class-page__table-head">Instrutor</th>
+          <th class="course-class-page__table-head">Situação</th>
+          <th class="course-class-page__table-head course-class-page__table-head--centered">
+            Ações
+          </th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="courseClass in paginatedCourseClasses" :key="courseClass.id">
-          <td>{{ courseClass.courseName || '—' }}</td>
-          <td>{{ courseClass.userName || '—' }}</td>
-          <td>
+        <tr
+          v-for="courseClass in paginatedCourseClasses"
+          :key="courseClass.id"
+          class="course-class-page__table-row"
+        >
+          <td class="course-class-page__table-cell">{{ courseClass.courseName || '—' }}</td>
+          <td class="course-class-page__table-cell">{{ courseClass.userName || '—' }}</td>
+          <td class="course-class-page__table-cell">
             <span
               class="course-class-page__status"
               :class="{
@@ -76,7 +82,7 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
               {{ courseClass.isActive ? 'Ativa' : 'Inativa' }}
             </span>
           </td>
-          <td class="course-class-page__actions">
+          <td class="course-class-page__table-cell course-class-page__actions">
             <button
               type="button"
               class="course-class-page__action-button"
@@ -84,7 +90,7 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
               title="Visualizar turma"
               @click="openDetails(courseClass)"
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="course-class-page__action-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
@@ -96,7 +102,7 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
               title="Atualizar turma"
               @click="openEditForm(courseClass)"
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="course-class-page__action-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z" />
               </svg>
             </button>
@@ -107,14 +113,14 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
               title="Excluir turma"
               @click="openDeleteCourseClass(courseClass)"
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="course-class-page__action-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" />
               </svg>
             </button>
           </td>
         </tr>
-        <tr v-if="paginatedCourseClasses.length === 0">
-          <td colspan="4" class="course-class-page__empty">
+        <tr v-if="paginatedCourseClasses.length === 0" class="course-class-page__table-row">
+          <td colspan="4" class="course-class-page__table-cell course-class-page__table-cell--empty">
             <strong>Nenhuma turma encontrada.</strong><br />
             <span>Cadastre uma turma para começar.</span>
           </td>
@@ -175,7 +181,9 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
             v-if="requiresCourseClassSelection"
             class="course-class-page__class-selection"
           >
-            <label for="enrollment-course-class">Turma</label>
+            <label for="enrollment-course-class" class="course-class-page__class-label">
+              Turma
+            </label>
             <select
               id="enrollment-course-class"
               v-model="selectedCourseClassId"
@@ -190,10 +198,16 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
                 {{ courseClass.courseName || 'Curso sem nome' }} — {{ courseClass.userName || 'Instrutor não informado' }}
               </option>
             </select>
-            <p v-if="activeCourseClasses.length === 0" class="course-class-page__class-selection-empty">
+            <p
+              v-if="activeCourseClasses.length === 0"
+              class="course-class-page__class-selection-empty"
+            >
               Não há turmas ativas para cadastrar alunos.
             </p>
-            <div v-if="!selectedEnrollmentCourseClass" class="course-class-page__class-selection-actions">
+            <div
+              v-if="!selectedEnrollmentCourseClass"
+              class="course-class-page__class-selection-actions"
+            >
               <BaseButton
                 type="button"
                 variant="secondary"
@@ -203,6 +217,7 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
               </BaseButton>
             </div>
           </div>
+
           <FormCourseClassParticipant
             v-if="selectedEnrollmentCourseClass"
             :key="selectedEnrollmentCourseClass.id"
@@ -213,6 +228,7 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
             @submit="handleParticipantSubmit"
             @cancel="closeEnrollmentModal"
           />
+
           <div
             v-else-if="requiresCourseClassSelection && isLoadingParticipants"
             class="course-class-page__participant-loading"
@@ -227,21 +243,27 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
         <template #header>
           <div class="course-class-page__modal-heading">
             <h2 class="course-class-page__modal-title">Visualizar turma</h2>
-            <p>{{ selectedCourseClass?.courseName || 'Curso não informado' }}</p>
+            <p class="course-class-page__modal-subtitle">
+              {{ selectedCourseClass?.courseName || 'Curso não informado' }}
+            </p>
           </div>
         </template>
         <dl v-if="selectedCourseClass" class="course-class-page__details">
           <div>
-            <dt>Instrutor</dt>
-            <dd>{{ selectedCourseClass.userName || '—' }}</dd>
+            <dt class="course-class-page__detail-term">Instrutor</dt>
+            <dd class="course-class-page__detail-value">
+              {{ selectedCourseClass.userName || '—' }}
+            </dd>
           </div>
           <div>
-            <dt>Situação</dt>
-            <dd>{{ selectedCourseClass.isActive ? 'Ativa' : 'Inativa' }}</dd>
+            <dt class="course-class-page__detail-term">Situação</dt>
+            <dd class="course-class-page__detail-value">
+              {{ selectedCourseClass.isActive ? 'Ativa' : 'Inativa' }}
+            </dd>
           </div>
           <div class="course-class-page__participants">
-            <dt>Alunos matriculados</dt>
-            <dd>
+            <dt class="course-class-page__detail-term">Alunos matriculados</dt>
+            <dd class="course-class-page__detail-value">
               <p
                 v-if="isLoadingClassParticipants"
                 class="course-class-page__participant-loading"
@@ -275,6 +297,7 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
                 <li
                   v-for="participantId in selectedCourseClass.participantIds"
                   :key="participantId"
+                  class="course-class-page__participant-item"
                 >
                   <span>{{ getParticipantName(participantId) }}</span>
                   <button
@@ -284,7 +307,7 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
                     title="Remover aluno da turma"
                     @click="openRemoveParticipant(selectedCourseClass, participantId)"
                   >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <svg class="course-class-page__action-icon" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" />
                     </svg>
                   </button>
@@ -319,10 +342,13 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
           aria-labelledby="course-class-confirmation-title"
           aria-describedby="course-class-confirmation-description"
         >
-          <h2 id="course-class-confirmation-title">
+          <h2 id="course-class-confirmation-title" class="course-class-page__confirmation-title">
             {{ confirmationTitle }}
           </h2>
-          <p id="course-class-confirmation-description">
+          <p
+            id="course-class-confirmation-description"
+            class="course-class-page__confirmation-description"
+          >
             {{ confirmationDescription }}
           </p>
           <p class="course-class-page__confirmation-warning">
@@ -361,17 +387,15 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
           aria-modal="true"
           aria-labelledby="course-class-feedback-title"
         >
-          <h2 id="course-class-feedback-title">
+          <h2 id="course-class-feedback-title" class="course-class-page__feedback-title">
             {{ feedback.type === 'error' ? 'Não foi possível concluir' : 'Concluído' }}
           </h2>
-          <p>{{ feedback.message }}</p>
-          <button
-            type="button"
-            class="course-class-page__feedback-ok"
-            @click="feedback = null"
-          >
-            OK
-          </button>
+          <p class="course-class-page__feedback-message">{{ feedback.message }}</p>
+          <div class="course-class-page__feedback-actions">
+            <BaseButton type="button" @click="feedback = null">
+              OK
+            </BaseButton>
+          </div>
         </section>
       </div>
     </Teleport>
@@ -380,10 +404,12 @@ implementados no backend. Os contratos provisórios estão sinalizados no servic
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import './CourseClassPage.css'
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
 import AppModal from '@/core/components/ui/Modal/AppModal.vue'
 import { useAuthStore } from '@/modules/auth/stores/Auth.store'
 import FormCourseClass from './FormCourseClass.vue'
+import FormCourseClassParticipant from './FormCourseClassParticipant.vue'
 import { courseClassService } from '@/modules/business/services/CourseClass.service'
 import { courseService } from '@/modules/business/services/Course.service'
 import { instructorService } from '@/modules/business/services/Instructor.service'
@@ -403,6 +429,7 @@ const courseClasses = ref<CourseClass[]>([])
 const courses = ref<Course[]>([])
 const instructors = ref<InstructorSummary[]>([])
 const activeParticipants = ref<ParticipantOption[]>([])
+const detailsParticipants = ref<ParticipantOption[]>([])
 const isLoading = ref(false)
 const isSubmitting = ref(false)
 const isConfirmingDestructiveAction = ref(false)
@@ -499,6 +526,12 @@ watch(searchTerm, () => {
   currentPage.value = 1
 })
 
+watch(totalPages, (newTotal) => {
+  if (currentPage.value > newTotal) {
+    currentPage.value = newTotal
+  }
+})
+
 const loadCourseClasses = async (): Promise<void> => {
   const token = requireToken()
   if (!token) return
@@ -562,7 +595,7 @@ const openDetails = async (courseClass: CourseClass): Promise<void> => {
   selectedCourseClass.value = courseClass
   isDetailsOpen.value = true
   classParticipantsError.value = ''
-  activeParticipants.value = []
+  detailsParticipants.value = []
 
   if (courseClass.participantIds.length === 0) {
     isLoadingClassParticipants.value = false
@@ -578,7 +611,7 @@ const openDetails = async (courseClass: CourseClass): Promise<void> => {
   }
 
   try {
-    activeParticipants.value = await participantService.getActive(token)
+    detailsParticipants.value = await participantService.getActive(token)
   } catch (error) {
     classParticipantsError.value = error instanceof Error
       ? error.message
@@ -591,11 +624,13 @@ const openDetails = async (courseClass: CourseClass): Promise<void> => {
 const closeDetails = (): void => {
   isDetailsOpen.value = false
   classParticipantsError.value = ''
+  detailsParticipants.value = []
   selectedCourseClass.value = null
 }
 
 const getParticipantName = (participantId: number): string =>
-  activeParticipants.value.find((participant) => participant.id === participantId)?.name
+  detailsParticipants.value.find((participant) => participant.id === participantId)?.name
+    ?? activeParticipants.value.find((participant) => participant.id === participantId)?.name
     ?? `Aluno #${participantId}`
 
 const openEnrollmentForm = async (courseClass?: CourseClass): Promise<void> => {
@@ -639,7 +674,11 @@ const handleParticipantSubmit = async (participantId: number): Promise<void> => 
   isEnrollingParticipant.value = true
   try {
     await courseClassService.addParticipant(token, courseClass.id, { participantId })
-    courseClass.participantIds = [...courseClass.participantIds, participantId]
+    courseClasses.value = courseClasses.value.map((item) =>
+      item.id === courseClass.id
+        ? { ...item, participantIds: [...item.participantIds, participantId] }
+        : item,
+    )
     closeEnrollmentModal()
     notify('Aluno matriculado na turma com sucesso.')
   } catch (error) {
@@ -739,9 +778,20 @@ const confirmDestructiveAction = async (): Promise<void> => {
         action.courseClass.id,
         action.participantId,
       )
-      action.courseClass.participantIds = action.courseClass.participantIds.filter(
+      const updatedParticipantIds = action.courseClass.participantIds.filter(
         (participantId) => participantId !== action.participantId,
       )
+      courseClasses.value = courseClasses.value.map((item) =>
+        item.id === action.courseClass.id
+          ? { ...item, participantIds: updatedParticipantIds }
+          : item,
+      )
+      if (selectedCourseClass.value?.id === action.courseClass.id) {
+        selectedCourseClass.value = {
+          ...selectedCourseClass.value,
+          participantIds: updatedParticipantIds,
+        }
+      }
       notify('Aluno removido da turma com sucesso.')
     }
 
@@ -760,7 +810,3 @@ const confirmDestructiveAction = async (): Promise<void> => {
 
 onMounted(loadCourseClasses)
 </script>
-
-<style scoped>
-@import './CourseClassPage.css';
-</style>

@@ -14,14 +14,14 @@ import lombok.Setter;
 public class RequestCourseClassCommand {
 
     @Column(nullable = false)
-    private Long idUser;
+    private Long idInstructor;
 
     @Column(nullable = false)
     private Long idCourse;
 
 
     public RequestCourseClassCommand(RequestCourseClassDto dto){
-        this.idUser = dto.getIdUser();
+        this.idInstructor = dto.getIdInstructor();
         this.idCourse = dto.getIdCourse();
     }
 

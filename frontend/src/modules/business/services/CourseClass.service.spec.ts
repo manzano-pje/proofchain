@@ -57,6 +57,38 @@ describe('courseClassService pending endpoint contracts', () => {
     )
 
     await expect(courseClassService.delete('test-token', 12))
-      .rejects.toThrow('Não foi possível excluir a turma.')
+      .rejects.toThrow('O recurso solicitado não foi encontrado.')
+  })
+
+  it('reports a conflict when class registration returns status 409', async () => {
+    vi.mocked(authenticatedFetch).mockResolvedValue(
+      new Response(null, { status: 409 }),
+    )
+
+    await expect(
+      courseClassService.create('test-token', {
+        idUser: 3,
+        idCourse: 8
+
+      }),
+    ).rejects.toThrow(
+      'Conflito: verifique se já existe um cadastro com os dados informados.',
+    )
+  })
+
+  it('prefers the API error message over the status fallback', async () => {
+    vi.mocked(authenticatedFetch).mockResolvedValue(
+      new Response(JSON.stringify({ message: 'A turma já está cadastrada.' }), {
+        status: 409,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    )
+
+    await expect(
+      courseClassService.create('test-token', {
+        idUser: 3,
+        idCourse: 8,
+      }),
+    ).rejects.toThrow('A turma já está cadastrada.')
   })
 })

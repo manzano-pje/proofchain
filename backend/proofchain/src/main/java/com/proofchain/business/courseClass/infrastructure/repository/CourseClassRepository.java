@@ -59,7 +59,8 @@ public interface CourseClassRepository extends JpaRepository<CourseClass, Long> 
           AND cc.institution.deletedAt IS NULL
         ORDER BY u.name ASC, c.name ASC
         """)
-    List<CourseClass> findAllByInstitution_IdAndInstitution_DeletedAtIsNullOrderByUser_NameAscCourse_NameAsc(@Param("institutionId") Long institutionId);
+    List<CourseClass> findAllByInstitution_IdAndInstitution_DeletedAtIsNullOrderByUser_NameAscCourse_NameAsc(
+            @Param("institutionId") Long institutionId);
 
     boolean existsByCourse_idAndInstitution_IdAndInstitution_DeletedAtIsNullAndIsActiveTrue(
             Long courseId,
