@@ -72,4 +72,6 @@ public interface CourseClassRepository extends JpaRepository<CourseClass, Long> 
             Long instructorId,
             Long institutionId
     );
+
+
 }

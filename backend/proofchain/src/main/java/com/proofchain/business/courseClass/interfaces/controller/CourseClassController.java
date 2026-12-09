@@ -1,10 +1,7 @@
 package com.proofchain.business.courseClass.interfaces.controller;
 
 import com.proofchain.business.courseClass.application.command.RequestCourseClassCommand;
-import com.proofchain.business.courseClass.application.handler.AddParticipantToCourseClassHandler;
-import com.proofchain.business.courseClass.application.handler.CreateCourseClassHandler;
-import com.proofchain.business.courseClass.application.handler.ListAllCourseClassQuery;
-import com.proofchain.business.courseClass.application.handler.ListOneCourseClassQuery;
+import com.proofchain.business.courseClass.application.handler.*;
 import com.proofchain.business.courseClass.interfaces.dto.request.AddParticipantToCourseClassRequest;
 import com.proofchain.business.courseClass.interfaces.dto.request.RequestCourseClassDto;
 import com.proofchain.business.courseClass.interfaces.dto.response.CourseClassReturn;
@@ -59,6 +56,7 @@ public class CourseClassController {
 //    private final UpdateCourseClassHandler update;
 //    private final DeleteCourseClassHandler delete;
     private final AddParticipantToCourseClassHandler addParticipant;
+    private final DeleteParticipantToCourseClass deleteParticipant;
 
     /*
      * =========================================================
@@ -111,7 +109,7 @@ public class CourseClassController {
 
     /*
      * =========================================================
-     * ENDPOINT: DELETE COURSECLASS
+     * ENDPOINT: INSERT PARTICIPANT IN COURSECLASS
      * =========================================================
      */
 
@@ -125,4 +123,22 @@ public class CourseClassController {
         addParticipant.addParticipant(courseClassId, participant.participantId());
         return ResponseEntity.noContent().build();
     }
+
+    /*
+     * =========================================================
+     * ENDPOINT: DELETE PARTICIPANT IN COURSECLASS
+     * =========================================================
+     */
+
+    /** Matricula um participante ativo na turma indicada, dentro da instituição autenticada. */
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
+    @DeleteMapping("/{courseClassId}/participants/{participantId}")
+    public ResponseEntity<Void> deleteParticipant(
+            @PathVariable Long courseClassId,
+            @PathVariable Long participantId
+    ){
+        deleteParticipant.deleteParticipant(courseClassId, participantId);
+        return ResponseEntity.ok().build();
+    }
+
 }

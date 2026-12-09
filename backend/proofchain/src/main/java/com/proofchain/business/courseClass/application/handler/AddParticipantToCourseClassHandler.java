@@ -46,7 +46,8 @@ public class AddParticipantToCourseClassHandler {
             courseClass.setParticipants(new ArrayList<>());
         }
 
-        boolean alreadyEnrolled = courseClass.getParticipants().stream()
+        boolean alreadyEnrolled = courseClass.getParticipants() != null
+                                  && courseClass.getParticipants().stream()
                 .anyMatch(existing -> existing.getId().equals(participantId));
         if (alreadyEnrolled) {
             throw new AlreadyExistsException(CouseClassMessages.PARTICIPANT_ALREADY_ENROLLED);
