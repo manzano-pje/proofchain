@@ -1,109 +1,80 @@
 /*
 =========================================================
-Project.......: ProofChain
-Component.....: BaseIcon
-File..........: BaseIcon.css
-Version.......: 1.0.0
+Projeto.......: ProofChain
+Módulo........: Core / Components / Base
+Arquivo.......: BaseIcon.css
+Versão........: 1.1.0
 
-Description...:
-Styles for BaseIcon component.
+Descrição:
+Estilos de dimensionamento e variantes cromáticas do
+componente BaseIcon utilizando tokens do Design System.
 
-Responsibility:
-Provide standardized icon sizing and alignment.
-
-Dependencies..:
-- styles/tokens/*
-
-Methodology...:
-BEM
-
+Metodologia:
+BEM (Bloco__Elemento--Modificador)
 =========================================================
 */
 
-
-/* =====================================================
-   Block
-===================================================== */
-
-.icon {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    line-height: 1;
-
-    vertical-align: middle;
-
+.base-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: currentColor;
+  transition: color var(--transition-fast);
 }
 
+/* ======================================================
+   TAMANHOS
+====================================================== */
 
-
-/* =====================================================
-   Modifiers
-===================================================== */
-
-
-.icon--sm {
-
-    width: 1rem;
-
-    height: 1rem;
-
-    font-size: 1rem;
-
+.base-icon--xs {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
-
-.icon--md {
-
-    width: 1.5rem;
-
-    height: 1.5rem;
-
-    font-size: 1.5rem;
-
+.base-icon--sm {
+  width: 1rem;
+  height: 1rem;
 }
 
-
-.icon--lg {
-
-    width: 2rem;
-
-    height: 2rem;
-
-    font-size: 2rem;
-
+.base-icon--md {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
-
-
-/* =====================================================
-   States
-===================================================== */
-
-
-.icon svg {
-
-    width: 100%;
-
-    height: 100%;
-
-    display: block;
-
+.base-icon--lg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
+.base-icon--xl {
+  width: 2rem;
+  height: 2rem;
+}
 
-.icon img {
+/* ======================================================
+   VARIANTES CROMÁTICAS (OPCIONAIS)
+====================================================== */
 
-    width: 100%;
+.base-icon--primary {
+  color: var(--action);
+}
 
-    height: 100%;
+.base-icon--secondary {
+  color: var(--text-secondary);
+}
 
-    object-fit: contain;
+.base-icon--warning {
+  color: var(--warning);
+}
 
+.base-icon--danger {
+  color: var(--danger);
+}
+
+.base-icon--success {
+  color: var(--success);
+}
+
+.base-icon--inverse {
+  color: var(--text-inverse);
 }

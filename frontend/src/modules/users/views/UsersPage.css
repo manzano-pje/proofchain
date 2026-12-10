@@ -224,6 +224,26 @@ BEM (Bloco__Elemento--Modificador)
   color: var(--text-inverse);
 }
 
+.users-page__action-button--warning {
+  color: var(--warning-dark, var(--warning));
+}
+
+.users-page__action-button--warning:hover:not(:disabled) {
+  border-color: var(--warning);
+  background: var(--warning);
+  color: var(--text-primary);
+}
+
+.users-page__action-button--success {
+  color: var(--success-dark, var(--success));
+}
+
+.users-page__action-button--success:hover:not(:disabled) {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--text-inverse);
+}
+
 /* ======================================================
    PAGINAÇÃO
 ====================================================== */

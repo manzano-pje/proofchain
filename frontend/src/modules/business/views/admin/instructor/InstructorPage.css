@@ -126,24 +126,38 @@ Descrição.....: Estilos da página de administração de instrutores.
 
 .instructor-page__actions-heading,
 .instructor-page__actions {
-  text-align: right;
+  text-align: center;
   white-space: nowrap;
 }
 
 .instructor-page__icon-button {
-  min-width: 2rem;
-  min-height: 2rem;
-  margin-left: var(--space-xs);
-  border: 1px solid var(--border-buttom);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: 0;
+  padding: var(--space-xs);
+  border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--text-primary);
+  color: var(--action);
   cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .instructor-page__icon-button:hover {
   border-color: var(--action);
-  color: var(--action-light);
+  background: var(--action);
+  color: var(--text-inverse);
+}
+
+.instructor-page__icon-button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
 }
 
 .instructor-page__icon-button:disabled {
@@ -151,8 +165,24 @@ Descrição.....: Estilos da página de administração de instrutores.
   cursor: not-allowed;
 }
 
-.instructor-page__icon-button--danger {
-  color: var(--danger);
+.instructor-page__icon-button--warning {
+  color: var(--warning-dark, var(--warning));
+}
+
+.instructor-page__icon-button--warning:hover:not(:disabled) {
+  border-color: var(--warning);
+  background: var(--warning);
+  color: var(--text-primary);
+}
+
+.instructor-page__checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
 }
 
 .instructor-page__state {

@@ -11,6 +11,7 @@ import com.proofchain.user.domain.model.User;
 import com.proofchain.user.infrastructure.repository.UserRepository;
 import com.proofchain.user.interfaces.dto.response.UserReturn;
 import lombok.AllArgsConstructor;
+import lombok.NonNull;
 import org.springframework.stereotype.Component;
 
 /**
@@ -74,7 +75,7 @@ public class UpdateUserHandler {
      * @throws .InstitutionNotFoundException quando a instituição não existir
      * @throws UserNotFoundException quando o usuário não for encontrado
      */
-    public UserReturn updateUser(Long id, UpdateUserCommand command) {
+    public UserReturn updateUser(Long id, @NonNull UpdateUserCommand command) {
 
         /*
          * =========================================================

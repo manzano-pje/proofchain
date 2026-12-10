@@ -124,7 +124,7 @@ export const userService = {
     token: string,
     userId: number,
     payload: UserUpdatePayload,
-  ): Promise<User> {
+  ): Promise<User | null> {
     const response = await authenticatedFetch(
       `${USER_URL}/update/${userId}`,
       {
@@ -142,7 +142,10 @@ export const userService = {
       )
     }
 
-    return response.json() as Promise<User>
+    if (response.status === 204) return null
+
+    const text = await response.text()
+    return text ? (JSON.parse(text) as User) : null
   },
 
   /** DELETE /api/v1/user/delete/{id} */
