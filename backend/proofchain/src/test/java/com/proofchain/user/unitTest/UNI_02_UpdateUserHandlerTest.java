@@ -24,7 +24,9 @@ import com.proofchain.user.applications.handler.UpdateUserHandler;
 import com.proofchain.user.domain.model.User;
 import com.proofchain.user.domain.model.UserRole;
 import com.proofchain.user.infrastructure.repository.UserRepository;
+import com.proofchain.user.interfaces.dto.request.UserUpdateDto;
 import com.proofchain.user.interfaces.dto.response.UserReturn;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -47,6 +49,28 @@ class UNI_02_UpdateUserHandlerTest {
     @Mock private InstitutionRepository institutionRepository;
     @Mock private TenantValidation tenantValidation;
     @InjectMocks private UpdateUserHandler updateUserHandler;
+
+    @Test
+    @DisplayName("UNI_02.00 - Deve deserializar isActive enviado pelo formulário")
+    void shouldDeserializeIsActiveFromUpdateRequest() throws Exception {
+        ObjectMapper objectMapper = new ObjectMapper();
+
+        UserUpdateDto dto = objectMapper.readValue(
+                """
+                {
+                  "name": "Paulo Manzano",
+                  "role": "ADMIN",
+                  "isActive": true
+                }
+                """,
+                UserUpdateDto.class
+        );
+
+        UpdateUserCommand command = new UpdateUserCommand(dto);
+
+        assertTrue(dto.isActive());
+        assertTrue(command.isActive());
+    }
 
     @Test
     @DisplayName("UNI_02.01 - Should update authenticated user data")
