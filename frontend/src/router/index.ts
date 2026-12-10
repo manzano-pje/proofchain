@@ -23,8 +23,7 @@ const generateCertificatesRoute = () =>
 const institutionRoute = () =>
   import('@/modules/business/views/admin/institution/InstitutionPage.vue')
 const usersRoute = () =>
-  import('@/modules/business/views/admin/AdminLayout.vue')
-
+  import('@/modules/users/views/UsersPage.vue')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -157,6 +156,7 @@ const router = createRouter({
           name: 'admin-users',
           component: usersRoute,
           meta: { allowedRoles: ['Admin'] },
+
         },
       ],
     },
