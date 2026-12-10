@@ -161,7 +161,7 @@ export const userService = {
 
     if (!response.ok) {
       throw new Error(
-        await getErrorMessage(response, 'Não foi possível desabilitar o usuário'),
+        await getErrorMessage(response, 'Não foi possível excluir o usuário'),
       )
     }
   },
