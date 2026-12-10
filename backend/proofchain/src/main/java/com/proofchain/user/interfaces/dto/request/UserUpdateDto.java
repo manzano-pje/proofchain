@@ -1,5 +1,6 @@
 package com.proofchain.user.interfaces.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.proofchain.user.domain.model.UserRole;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
@@ -78,5 +79,6 @@ public class UserUpdateDto {
             description = "Indica se o usuário está ativo na plataforma.",
             example = "true"
     )
+    @JsonProperty("isActive")
     private boolean isActive;
 }
