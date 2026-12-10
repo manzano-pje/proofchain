@@ -110,8 +110,8 @@ Responsabilidades:
             <button
               type="button"
               class="users-page__action-button users-page__action-button--danger"
-              :aria-label="`Excluir usuário ${user.name}`"
-              title="Excluir usuário"
+              :aria-label="`Desabilitar usuário ${user.name}`"
+              title="Desabilitar usuário"
               @click="openDeleteConfirmation(user)"
             >
               <svg class="users-page__action-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -186,19 +186,17 @@ Responsabilidades:
           aria-describedby="users-confirmation-description"
         >
           <h2 id="users-confirmation-title" class="users-page__confirmation-title">
-            Excluir usuário
+            Desabilitar usuário
           </h2>
           <p
             id="users-confirmation-description"
             class="users-page__confirmation-description"
           >
-            Tem certeza que deseja excluir o usuário
+            Tem certeza que deseja desabilitar o usuário
             <strong>{{ pendingDeletion.name }}</strong>
             ({{ pendingDeletion.email }})?
           </p>
-          <p class="users-page__confirmation-warning">
-            Essa ação é permanente e não poderá ser desfeita.
-          </p>
+
           <div class="users-page__confirmation-actions">
             <BaseButton
               type="button"
@@ -432,14 +430,16 @@ const confirmDeleteUser = async (): Promise<void> => {
   isDeleting.value = true
   try {
     await userService.delete(token, targetUser.id)
-    users.value = users.value.filter((item) => item.id !== targetUser.id)
+    users.value = users.value.map((item) =>
+      item.id === targetUser.id ? { ...item, active: false } : item,
+    )
     pendingDeletion.value = null
-    notify('Usuário excluído com sucesso.')
+    notify('Usuário desativado com sucesso.')
   } catch (error) {
     notify(
       error instanceof Error
         ? error.message
-        : 'Não foi possível excluir o usuário.',
+        : 'Não foi possível desativar o usuário.',
       'error',
     )
   } finally {
