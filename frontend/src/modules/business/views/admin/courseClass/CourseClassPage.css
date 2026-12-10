@@ -1,0 +1,510 @@
+/*
+=========================================================
+Projeto.......: ProofChain
+Módulo........: Business / Turmas
+Arquivo.......: CourseClassPage.css
+Versão........: 1.1.0
+
+Descrição:
+Estilos da listagem, paginação e modais da página de turmas.
+
+Metodologia:
+BEM (Bloco__Elemento--Modificador)
+=========================================================
+*/
+
+/* ======================================================
+   LAYOUT & HEADER
+====================================================== */
+
+.course-class-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+}
+
+.course-class-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.course-class-page__header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.course-class-page__title {
+  margin: 0;
+  font-size: var(--font-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-inverse);
+}
+
+/* ======================================================
+   FILTROS & LOADING
+====================================================== */
+
+.course-class-page__filters {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.course-class-page__search {
+  flex: 1;
+  min-width: 240px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  background: var(--brand-card);
+  color: var(--text-primary);
+}
+
+.course-class-page__search:focus {
+  outline: none;
+  border-color: var(--action);
+  box-shadow: var(--shadow-focus);
+}
+
+.course-class-page__loading {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-md);
+}
+
+/* ======================================================
+   TABELA DE TURMAS
+====================================================== */
+
+.course-class-page__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.course-class-page__course-column,
+.course-class-page__instructor-column {
+  width: 32%;
+}
+
+.course-class-page__status-column {
+  width: 14%;
+}
+
+.course-class-page__actions-column {
+  width: 22%;
+}
+
+.course-class-page__table-head,
+.course-class-page__table-cell {
+  padding: var(--space-md);
+  text-align: left;
+  border-bottom: var(--border-width-thin) solid var(--border);
+  font-size: var(--font-sm);
+}
+
+.course-class-page__table-head {
+  background: var(--brand-card);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+}
+
+.course-class-page__table-head--centered {
+  text-align: center;
+}
+
+.course-class-page__table-cell {
+  color: var(--text-secondary);
+}
+
+.course-class-page__table-row:last-child .course-class-page__table-cell {
+  border-bottom: none;
+}
+
+.course-class-page__table-cell--empty {
+  padding: var(--space-2xl) var(--space-lg);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ======================================================
+   BADGES & BOTÕES DE AÇÃO
+====================================================== */
+
+.course-class-page__status {
+  display: inline-flex;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.course-class-page__status--active {
+  background: var(--success-light);
+  color: var(--success-dark);
+}
+
+.course-class-page__status--inactive {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.course-class-page__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.course-class-page__action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: var(--space-xs);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--action);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.course-class-page__action-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.course-class-page__action-button:hover {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--text-inverse);
+}
+
+.course-class-page__action-button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.course-class-page__action-button--danger {
+  color: var(--danger);
+}
+
+.course-class-page__action-button--danger:hover {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--text-inverse);
+}
+
+/* ======================================================
+   PAGINAÇÃO
+====================================================== */
+
+.course-class-page__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.course-class-page__page-btn {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-md);
+  color: var(--text-inverse);
+}
+
+.course-class-page__page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.course-class-page__page-info {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+/* ======================================================
+   OVERLAYS & MODAIS DE FORMULÁRIO
+====================================================== */
+
+.course-class-page__form-overlay,
+.course-class-page__feedback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-dark);
+}
+
+.course-class-page__feedback-backdrop {
+  z-index: 1100;
+}
+
+.course-class-page__form-container {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--background-card-form);
+  box-shadow: var(--shadow-xl);
+}
+
+.course-class-page__modal-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.course-class-page__modal-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.course-class-page__modal-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-xl);
+  font-weight: var(--weight-bold);
+}
+
+/* ======================================================
+   SELEÇÃO DE TURMA NO MODAL DE MATRÍCULA
+====================================================== */
+
+.course-class-page__class-selection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.course-class-page__class-label {
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.course-class-page__class-select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+}
+
+.course-class-page__class-selection-empty,
+.course-class-page__participant-loading {
+  margin: 0;
+  padding: var(--space-md) 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  text-align: center;
+}
+
+.course-class-page__class-selection-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-sm);
+}
+
+/* ======================================================
+   DETALHES DA TURMA & ALUNOS MATRICULADOS
+====================================================== */
+
+.course-class-page__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+}
+
+.course-class-page__detail-term {
+  margin-bottom: var(--space-xs);
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.course-class-page__detail-value {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+}
+
+.course-class-page__participants {
+  grid-column: 1 / -1;
+}
+
+.course-class-page__participant-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-height: 40vh;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.course-class-page__participant-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.course-class-page__participants-empty,
+.course-class-page__participants-error {
+  margin: var(--space-sm) 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.course-class-page__participants-error {
+  color: var(--danger);
+}
+
+/* ======================================================
+   MODAIS DE CONFIRMAÇÃO E FEEDBACK
+====================================================== */
+
+.course-class-page__confirmation-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  background: var(--overlay-dark);
+}
+
+.course-class-page__confirmation-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(100%, 440px);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+  color: var(--text-primary);
+}
+
+.course-class-page__confirmation-title {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--weight-bold);
+}
+
+.course-class-page__confirmation-description {
+  margin: 0;
+  font-size: var(--font-sm);
+}
+
+.course-class-page__confirmation-warning {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.course-class-page__confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.course-class-page__feedback-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(420px, calc(100% - var(--space-xl)));
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+  color: var(--text-primary);
+}
+
+.course-class-page__feedback-title {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--weight-bold);
+}
+
+.course-class-page__feedback-message {
+  margin: 0;
+  font-size: var(--font-sm);
+}
+
+.course-class-page__feedback-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ======================================================
+   RESPONSIVIDADE
+====================================================== */
+
+@media (max-width: 768px) {
+  .course-class-page {
+    padding: var(--space-md);
+  }
+
+  .course-class-page__table-head,
+  .course-class-page__table-cell {
+    padding: var(--space-sm);
+    font-size: var(--font-xs);
+  }
+
+  .course-class-page__actions {
+    gap: 0;
+  }
+
+  .course-class-page__action-button {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .course-class-page__details {
+    grid-template-columns: 1fr;
+  }
+
+  .course-class-page__participants {
+    grid-column: auto;
+  }
+}

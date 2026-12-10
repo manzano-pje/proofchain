@@ -13,10 +13,11 @@ import lombok.Setter;
 public class RequestCourseClassDto {
 
     @Column(nullable = false)
-    Long idUser;
+    Long idInstructor;
 
     @Column(nullable = false)
     Long idCourse;
+
 }
 
 // lista de usuários

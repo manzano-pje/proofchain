@@ -2,7 +2,7 @@ package com.proofchain.business.courseClass.application.handler;
 
 import com.proofchain.business.courseClass.domain.model.CourseClass;
 import com.proofchain.business.courseClass.infrastructure.repository.CourseClassRepository;
-import com.proofchain.business.courseClass.interfaces.dto.response.CourseClassReturn;
+import com.proofchain.business.courseClass.interfaces.dto.response.ListCourseClassReturn;
 import com.proofchain.shared.exception.NotFoundException;
 import com.proofchain.shared.exception.messages.CourseMessages;
 import com.proofchain.shared.security.SecurityUtils;
@@ -15,13 +15,13 @@ import java.util.List;
 
 @Component
 @AllArgsConstructor
-public class ListAllCourseClassHandler {
+public class ListAllCourseClassQuery {
 
     private final CourseClassRepository courseClassRepository;
     private final TenantValidation tenantValidation;
 
     @Transactional
-    public List<CourseClassReturn> listAllcourseClass(){
+    public List<ListCourseClassReturn> listAllcourseClass(){
 
         /*
          * =========================================================
@@ -44,7 +44,7 @@ public class ListAllCourseClassHandler {
         }
 
         return courseClasses.stream()
-                .map(CourseClassReturn::from)
+                .map(ListCourseClassReturn::from)
                 .toList();
     }
 }

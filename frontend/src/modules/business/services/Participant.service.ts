@@ -18,6 +18,7 @@ Responsibilities:
 
 import type {
   CourseClassAssignment,
+  ParticipantOption,
   ParticipantRequest,
   ParticipantResponse,
   ParticipantSummary,
@@ -50,6 +51,21 @@ export const participantService = {
       throw new Error(`Não foi possível carregar participantes (${response.status}).`)
     }
     return readArrayResponse<ParticipantSummary>(response)
+  },
+
+  /** GET /api/v1/participants/listActive */
+  async getActive(token: string): Promise<ParticipantOption[]> {
+    const response = await authenticatedFetch(
+      `${API_URL}/participants/listActive`,
+      {},
+      token,
+    )
+
+    if (response.status === 204) return []
+    if (!response.ok) {
+      throw new Error(`Não foi possível carregar participantes ativos (${response.status}).`)
+    }
+    return readArrayResponse<ParticipantOption>(response)
   },
 
   /** GET /api/v1/participantslistOne/{id} */

@@ -24,23 +24,23 @@ import java.util.List;
 public class CourseClass {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private Long number;
+//    @Column(nullable = false)
+//    private Long number;
 
-    @OneToOne
-    @MapsId
-    @JoinColumn(name = "idInstructor")
+    @ManyToOne
+    @JoinColumn(name = "idInstructor", nullable = false)
     private Instructor instructor;
 
     @ManyToOne
-    @JoinColumn(name = "course_id")
+    @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
     @ManyToMany
     @JoinTable(
-            name = "Course_Class_participant",
+            name = "tb_course_class_participant",
             joinColumns = @JoinColumn(name = "course_Class_id"),
             inverseJoinColumns = @JoinColumn(name = "participant_id")
     )
@@ -60,4 +60,5 @@ public class CourseClass {
     @ManyToOne
     @JoinColumn(name = "institution_id")
     private Institution institution;
+
 }

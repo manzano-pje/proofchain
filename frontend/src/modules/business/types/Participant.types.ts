@@ -48,6 +48,12 @@ export interface ParticipantSummary {
   latestCourseName?: string | null;
 }
 
+/** Opção mínima do endpoint de participantes ativos. */
+export interface ParticipantOption {
+  id: number
+  name: string
+}
+
 /** Resposta do endpoint de detalhe; o ID é interno e não é apresentado como campo. */
 export interface ParticipantResponse extends ParticipantRequest {
   id: number;

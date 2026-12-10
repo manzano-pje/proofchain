@@ -80,7 +80,10 @@ public class SecurityConfig {
                                 "/api/v1/institution/register",
                                 "/api/v1/auth/reset/*",
                                 "/api/v1/auth/reset/validate",
-                                "/api/v1/auth/newPassword"
+                                "/api/v1/auth/newPassword",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
 
                         ).permitAll()
                         .requestMatchers("/api/v1/institution/me").hasAnyRole("ADMIN", "SUPER_ADMIN")
