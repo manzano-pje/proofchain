@@ -1,0 +1,386 @@
+/*
+=========================================================
+Projeto.......: ProofChain
+Módulo........: Users / Usuários
+Arquivo.......: UsersPage.css
+Versão........: 1.0.0
+
+Descrição:
+Estilos da listagem, paginação e modais da página de usuários.
+
+Metodologia:
+BEM (Bloco__Elemento--Modificador)
+=========================================================
+*/
+
+/* ======================================================
+   LAYOUT & HEADER
+====================================================== */
+
+.users-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+}
+
+.users-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.users-page__header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.users-page__title {
+  margin: 0;
+  font-size: var(--font-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-inverse);
+}
+
+/* ======================================================
+   FILTROS & LOADING
+====================================================== */
+
+.users-page__filters {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.users-page__search {
+  flex: 1;
+  min-width: 240px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  background: var(--brand-card);
+  color: var(--text-primary);
+}
+
+.users-page__search:focus {
+  outline: none;
+  border-color: var(--action);
+  box-shadow: var(--shadow-focus);
+}
+
+.users-page__loading {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-md);
+}
+
+/* ======================================================
+   TABELA DE USUÁRIOS
+====================================================== */
+
+.users-page__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.users-page__name-column {
+  width: 26%;
+}
+
+.users-page__email-column {
+  width: 28%;
+}
+
+.users-page__role-column {
+  width: 16%;
+}
+
+.users-page__status-column {
+  width: 12%;
+}
+
+.users-page__actions-column {
+  width: 18%;
+}
+
+.users-page__table-head,
+.users-page__table-cell {
+  padding: var(--space-md);
+  text-align: left;
+  border-bottom: var(--border-width-thin) solid var(--border);
+  font-size: var(--font-sm);
+  overflow-wrap: break-word;
+}
+
+.users-page__table-head {
+  background: var(--brand-card);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+}
+
+.users-page__table-head--centered {
+  text-align: center;
+}
+
+.users-page__table-cell {
+  color: var(--text-secondary);
+}
+
+.users-page__table-row:last-child .users-page__table-cell {
+  border-bottom: none;
+}
+
+.users-page__table-cell--empty {
+  padding: var(--space-2xl) var(--space-lg);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ======================================================
+   BADGES & BOTÕES DE AÇÃO
+====================================================== */
+
+.users-page__status {
+  display: inline-flex;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.users-page__status--active {
+  background: var(--success-light);
+  color: var(--success-dark);
+}
+
+.users-page__status--inactive {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.users-page__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.users-page__action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: var(--space-xs);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--action);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.users-page__action-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.users-page__action-button:hover {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--text-inverse);
+}
+
+.users-page__action-button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.users-page__action-button--danger {
+  color: var(--danger);
+}
+
+.users-page__action-button--danger:hover {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--text-inverse);
+}
+
+/* ======================================================
+   PAGINAÇÃO
+====================================================== */
+
+.users-page__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.users-page__page-btn {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-md);
+  color: var(--text-inverse);
+}
+
+.users-page__page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.users-page__page-info {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+/* ======================================================
+   OVERLAYS & MODAIS DE FORMULÁRIO, CONFIRMAÇÃO E FEEDBACK
+====================================================== */
+
+.users-page__form-overlay,
+.users-page__feedback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  background: var(--overlay-dark);
+}
+
+.users-page__feedback-backdrop {
+  z-index: 1100;
+}
+
+.users-page__form-container {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--background-card-form);
+  box-shadow: var(--shadow-xl);
+}
+
+.users-page__confirmation-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  background: var(--overlay-dark);
+}
+
+.users-page__confirmation-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(100%, 440px);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+  color: var(--text-primary);
+}
+
+.users-page__confirmation-title {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--weight-bold);
+}
+
+.users-page__confirmation-description {
+  margin: 0;
+  font-size: var(--font-sm);
+}
+
+.users-page__confirmation-warning {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.users-page__confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.users-page__feedback-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: min(420px, calc(100% - var(--space-xl)));
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+  color: var(--text-primary);
+}
+
+.users-page__feedback-title {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: var(--weight-bold);
+}
+
+.users-page__feedback-message {
+  margin: 0;
+  font-size: var(--font-sm);
+}
+
+.users-page__feedback-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ======================================================
+   RESPONSIVIDADE
+====================================================== */
+
+@media (max-width: 768px) {
+  .users-page {
+    padding: var(--space-md);
+  }
+
+  .users-page__table-head,
+  .users-page__table-cell {
+    padding: var(--space-sm);
+    font-size: var(--font-xs);
+  }
+
+  .users-page__actions {
+    gap: 0;
+  }
+
+  .users-page__action-button {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+}

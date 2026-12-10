@@ -1,0 +1,137 @@
+/*
+=========================================================
+Projeto.......: ProofChain
+Módulo........: Users / Usuários
+Arquivo.......: FormUser.css
+Versão........: 1.0.0
+
+Descrição:
+Estilos do formulário de criação, atualização e visualização
+de usuários.
+
+Metodologia:
+BEM (Bloco__Elemento--Modificador)
+=========================================================
+*/
+
+.form-user__title {
+  margin: 0 0 var(--space-lg);
+  color: var(--text-primary);
+  font-size: var(--font-2xl);
+  font-weight: var(--weight-bold);
+}
+
+.form-user__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-user__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-user__label {
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.form-user__checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.form-user__input,
+.form-user__select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--brand-card);
+  color: var(--text-primary);
+  font-size: var(--font-md);
+}
+
+.form-user__input--password {
+  padding-right: 2.75rem;
+}
+
+.form-user__input:focus,
+.form-user__select:focus {
+  outline: none;
+  border-color: var(--action);
+  box-shadow: var(--shadow-focus);
+}
+
+.form-user__input:disabled,
+.form-user__select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.form-user__password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-user__password-toggle {
+  position: absolute;
+  right: var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.form-user__password-toggle:hover:not(:disabled) {
+  color: var(--action);
+}
+
+.form-user__password-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.form-user__password-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-user__toggle-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.form-user__error {
+  color: var(--danger);
+  font-size: var(--font-sm);
+}
+
+.form-user__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
