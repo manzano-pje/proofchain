@@ -39,11 +39,13 @@ public class UpdateCourseCommand {
     private String name;
     private String description;
     private int hours;
+    private boolean isActive;
 
     public UpdateCourseCommand(CourseRequestDto dto) {
         this.id = dto.id();
         this.name = dto.name();
         this.description = dto.description();
         this.hours = dto.hours();
+        this.isActive = dto.isActive();
     }
 }

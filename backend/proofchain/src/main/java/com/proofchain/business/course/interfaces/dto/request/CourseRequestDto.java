@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.Instant;
+
 /**
  * CourseRequestDto
  *
@@ -40,5 +42,7 @@ public record CourseRequestDto(
     @Size(max = 200)
     String description,
 
-    int hours
+    int hours,
+
+    boolean isActive
 ) {}

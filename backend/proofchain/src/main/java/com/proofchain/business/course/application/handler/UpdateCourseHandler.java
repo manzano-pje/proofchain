@@ -101,7 +101,8 @@ public class UpdateCourseHandler {
         course.updateCourse(
                 command.getName(),
                 command.getDescription(),
-                command.getHours()
+                command.getHours(),
+                command.isActive()
         );
 
         /*
