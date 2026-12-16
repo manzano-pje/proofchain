@@ -3,6 +3,9 @@ package com.proofchain.business.course.interfaces.controller;
 import com.proofchain.business.course.application.command.CreateCourseCommand;
 import com.proofchain.business.course.application.command.UpdateCourseCommand;
 import com.proofchain.business.course.application.handler.*;
+import com.proofchain.business.course.application.query.LengthCoursesQuery;
+import com.proofchain.business.course.application.query.ListAllCourseQuery;
+import com.proofchain.business.course.application.query.ListOneCourseQuery;
 import com.proofchain.business.course.domain.model.Course;
 import com.proofchain.business.course.interfaces.dto.request.CourseRequestDto;
 import com.proofchain.business.course.interfaces.dto.response.CourseResponse;
@@ -51,9 +54,10 @@ public class CourseController {
      */
     private final UpdateCourseHandler updateCourseHandler;
     private final CreateCourseHandler createCourseHandler;
-    private final ListAllCourseHandler listAllCourses;
-    private final ListOneCourseHandler listOneCourse;
+    private final ListAllCourseQuery listAllCourses;
+    private final ListOneCourseQuery listOneCourse;
     private final DeleteCourseHandler deleteCourseHandler;
+    private final LengthCoursesQuery lengthCourses;
 
     /*
      * =========================================================
@@ -95,6 +99,23 @@ public class CourseController {
 
         return listOneCourse.listOneCourse(id);
     }
+
+    /*
+     * =========================================================
+     * ENDPOINT: LENGTH COURSE
+     * =========================================================
+     */
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    @GetMapping("/lENGTH")
+    public ResponseEntity<Long> lengthCourses() {
+
+        Long response = lengthCourses.lengthCourses();
+        return ResponseEntity.ok(response);
+    }
+
+
+
 
     /*
      * =========================================================

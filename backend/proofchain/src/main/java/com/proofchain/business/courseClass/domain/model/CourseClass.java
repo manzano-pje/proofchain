@@ -49,6 +49,8 @@ public class CourseClass {
     @CreationTimestamp
     private Instant createAt;
 
+    private Instant finishAt;
+
     @UpdateTimestamp
     private Instant updateAt;
 

@@ -94,6 +94,7 @@ public class CreateCourseHandler {
                 command.getName(),
                 command.getDescription(),
                 command.getHours(),
+                command.isActive(),
                 institution.get()
         );
 

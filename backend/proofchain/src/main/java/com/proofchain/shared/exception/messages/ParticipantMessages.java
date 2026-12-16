@@ -5,5 +5,4 @@ public class ParticipantMessages {
 
     public static final String PARTICIPANT_NOT_FOUND = "Participante não cadastrado.";
     public static final String PARTICIPANT_ALREAY_EXISTS = "Participante já cadastrado.";
-
 }

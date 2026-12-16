@@ -5,6 +5,7 @@ import com.proofchain.business.participant.aplication.command.UpdateParticipantC
 import com.proofchain.business.participant.aplication.handler.CreateParticipantHandler;
 import com.proofchain.business.participant.aplication.handler.DeleteParticipantHandler;
 import com.proofchain.business.participant.aplication.handler.UpdateParticipantHandler;
+import com.proofchain.business.participant.aplication.query.LengthParticipantQuery;
 import com.proofchain.business.participant.aplication.query.ListAllSumaryParticipantQuery;
 import com.proofchain.business.participant.aplication.query.ListOneParticipantQuery;
 import com.proofchain.business.participant.interfaces.dto.request.ParticipantRequest;
@@ -37,6 +38,7 @@ public class ParticipantController {
     private final ListAllSumaryParticipantQuery listAllSumaryParticipantQuery;
     private final UpdateParticipantHandler updateParticipantHandler;
     private final DeleteParticipantHandler deleteParticipantHandler;
+    private final LengthParticipantQuery lengthParticipantQuery;
 
     /*
      * =========================================================
@@ -51,6 +53,11 @@ public class ParticipantController {
         return ResponseEntity.ok().build();
     }
 
+    /*
+     * =========================================================
+     * ENDPOINT: LIST ALL PARTICIPANT
+     * =========================================================
+     */
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")
     @GetMapping("/listSumary")
     public ResponseEntity<Page<ParticipantSumaryResponse>> ListAllSumaryParticipant(){
@@ -58,6 +65,11 @@ public class ParticipantController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
+    /*
+     * =========================================================
+     * ENDPOINT: LIST ACTIVE PARTICIPANT
+     * =========================================================
+     */
     // lista de alunos ativos para cadastro em turmas
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")
     @GetMapping("/listActive")
@@ -66,12 +78,36 @@ public class ParticipantController {
         return ResponseEntity.ok(response);
     }
 
+    /*
+     * =========================================================
+     * ENDPOINT: LIST ONE PARTICIPANT
+     * =========================================================
+     */
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")
     @GetMapping("/listOne/{id}")
     public ResponseEntity<ParticipantResponse> listOneParticipant(@PathVariable Long id){
         ParticipantResponse response = listOneParticipantQuery.listOneParticipant(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
+
+    /*
+     * =========================================================
+     * ENDPOINT: LENGTH PARTICIPANT
+     * =========================================================
+     */
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")
+    @GetMapping("/length")
+    public ResponseEntity<Long> lengthParticipant() {
+        Long response = lengthParticipantQuery.lengthParticipantQuery();
+        return ResponseEntity.ok(response);
+
+    }
+
+    /*
+     * =========================================================
+     * ENDPOINT: UPDATE PARTICIPANT
+     * =========================================================
+     */
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")
     @PatchMapping("/update/{id}")
     public ResponseEntity<ParticipantResponse> updateParticipant(@PathVariable Long id,
@@ -81,6 +117,11 @@ public class ParticipantController {
         return ResponseEntity.ok().build();
     }
 
+    /*
+     * =========================================================
+     * ENDPOINT: DELETE PARTICIPANT
+     * =========================================================
+     */
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN', 'USER')")
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteParticipant(@PathVariable Long id){

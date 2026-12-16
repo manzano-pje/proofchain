@@ -33,6 +33,7 @@ public record FullCourseResponse (
         String name,
         String description,
         int hours,
+        boolean isActive,
         Instant createdAt,
         Instant updatedAt
 ){
@@ -42,6 +43,7 @@ public record FullCourseResponse (
                 course.getName(),
                 course.getDescription(),
                 course.getHours(),
+                course.isActive(),
                 course.getCreatedAt(),
                 course.getUpdatedAt()
         );

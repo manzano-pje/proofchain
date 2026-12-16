@@ -1,9 +1,6 @@
 package com.proofchain.business.course.domain.model;
 
 import com.proofchain.admin.institution.domain.model.Institution;
-import com.proofchain.business.courseClass.domain.model.CourseClass;
-import com.proofchain.business.certificate.Certificate;
-import com.proofchain.business.participant.domain.model.Participant;
 import com.proofchain.shared.domain.model.BaseEntity;
 import com.proofchain.shared.exception.BusinessException;
 import com.proofchain.shared.util.textNormalize;
@@ -13,8 +10,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
-import java.util.List;
+import java.time.Instant;
 
 /**
  * Course
@@ -68,26 +67,18 @@ public class Course extends BaseEntity {
     @Column(nullable = false)
     private int hours;
 
+    private boolean isActive;
+
+    @CreationTimestamp
+    private Instant createdAt;
+
+    @UpdateTimestamp
+    private Instant updateAt;
+
+
     @ManyToOne
     @JoinColumn(name = "institution_id", nullable = false)
     private Institution institution;
-
-    // Instrutor
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "instructor_id")
-    private CourseClass courseClass;
-
-    // Certificates
-    @OneToMany(mappedBy = "course")
-    private List<Certificate> certificates;
-
-    @ManyToMany
-    @JoinTable(
-            name = "tb_course_participant",
-            joinColumns = @JoinColumn(name = "course_id"),
-            inverseJoinColumns = @JoinColumn(name = "participant_id")
-    )
-    private List<Participant> participants;
 
     /*
      * =========================================================
@@ -98,15 +89,17 @@ public class Course extends BaseEntity {
     public static Course create(String name,
                                 String description,
                                 int hours,
-                                Institution institution) {
+                                Institution institution,
+                                boolean isActive) {
 
-        validateCoreFields(name, description, hours);
+        validateCoreFields(name, description, hours, isActive);
         validateInstitution(institution);
 
         Course course = new Course();
         course.name = textNormalize.normalize(name);
         course.description = textNormalize.normalize(description);
         course.hours = hours;
+        course.isActive = isActive;
         course.institution = institution;
 
         return course;
@@ -118,13 +111,14 @@ public class Course extends BaseEntity {
      * =========================================================
      */
 
-    public void updateCourse(String name, String description, int hours) {
+    public void updateCourse(String name, String description, int hours, boolean isActive) {
 
-        validateCoreFields(name, description, hours);
+        validateCoreFields(name, description, hours, isActive);
 
         this.name = textNormalize.normalize(name);
         this.description = textNormalize.normalize(description);
         this.hours = hours;
+        this.isActive = isActive;
     }
 
     /*
@@ -133,7 +127,7 @@ public class Course extends BaseEntity {
      * =========================================================
      */
 
-    private static void validateCoreFields(String name, String description, int hours) {
+    private static void validateCoreFields(String name, String description, int hours, boolean isActive) {
 
         if (name == null || name.isBlank()) {
             throw new BusinessException("Nome do curso é obrigatório");

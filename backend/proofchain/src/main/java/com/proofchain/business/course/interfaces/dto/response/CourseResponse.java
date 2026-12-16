@@ -27,7 +27,8 @@ public record CourseResponse(
         Long id,
         String name,
         String description,
-        int hours
+        int hours,
+        boolean isActive
 ){
 
     public CourseResponse(Course course) {
@@ -35,7 +36,8 @@ public record CourseResponse(
                 course.getId(),
                 course.getName(),
                 course.getDescription(),
-                course.getHours()
+                course.getHours(),
+                course.isActive()
         );
     }
 }

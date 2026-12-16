@@ -88,6 +88,8 @@ public class Participant {
     @ManyToMany(mappedBy = "participants")
     private List<CourseClass> courseClasses;
 
+
+    ////// CRIAÇÃO DE PARTICIPANTE ////////////
     public static Participant createParticipant(
             String name,
             String email,
