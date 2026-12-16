@@ -73,8 +73,5 @@ public interface CourseClassRepository extends JpaRepository<CourseClass, Long> 
             Long institutionId
     );
 
-    @Query("SELECT COUNT(*) FROM tb_course_class WHERE institution_Id = :institutionId AND isActive = true")
-    Long lengthCourseClass(@Param("institutionId") Long institutionId);
-
 
 }

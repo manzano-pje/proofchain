@@ -1,24 +1,27 @@
-package com.proofchain.business.courseClass.application.Query;
+package com.proofchain.business.courseClass.application.handler;
 
+import com.proofchain.business.courseClass.domain.model.CourseClass;
 import com.proofchain.business.courseClass.infrastructure.repository.CourseClassRepository;
-import com.proofchain.business.courseClass.interfaces.dto.response.CourseClassReturn;
+import com.proofchain.business.courseClass.interfaces.dto.response.ListCourseClassReturn;
 import com.proofchain.shared.exception.NotFoundException;
 import com.proofchain.shared.exception.messages.CourseMessages;
 import com.proofchain.shared.security.SecurityUtils;
 import com.proofchain.shared.util.TenantValidation;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.stereotype.Component;
 
-@Service
+import java.util.List;
+
+@Component
 @AllArgsConstructor
-public class ListOneCourseClassQuery {
+public class ListAllCourseClassQuery {
 
     private final CourseClassRepository courseClassRepository;
     private final TenantValidation tenantValidation;
 
     @Transactional
-    public CourseClassReturn listOneCourclass(Long id){
+    public List<ListCourseClassReturn> listAllcourseClass(){
 
         /*
          * =========================================================
@@ -35,11 +38,13 @@ public class ListOneCourseClassQuery {
          * =========================================================
          */
 
-        var courseClassOptional = courseClassRepository.findByIdAndInstitution(id, institutionId);
-        if(courseClassOptional.isEmpty()){
+        List<CourseClass> courseClasses = courseClassRepository.findAllByInstitution_IdAndInstitution_DeletedAtIsNullOrderByUser_NameAscCourse_NameAsc(institutionId);
+        if(courseClasses.isEmpty()){
             throw new NotFoundException(CourseMessages.COURSE_NOT_FOUND);
         }
 
-        return  new CourseClassReturn(courseClassOptional.get());
+        return courseClasses.stream()
+                .map(ListCourseClassReturn::from)
+                .toList();
     }
 }
