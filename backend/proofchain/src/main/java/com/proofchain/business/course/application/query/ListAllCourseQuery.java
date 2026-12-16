@@ -1,4 +1,4 @@
-package com.proofchain.business.course.application.handler;
+package com.proofchain.business.course.application.query;
 
 import com.proofchain.admin.institution.infrastructure.repository.InstitutionRepository;
 import com.proofchain.business.course.domain.model.Course;
@@ -38,7 +38,7 @@ import java.util.stream.Collectors;
  */
 @Component
 @AllArgsConstructor
-public class ListAllCourseHandler {
+public class ListAllCourseQuery {
 
     /*
      * =========================================================

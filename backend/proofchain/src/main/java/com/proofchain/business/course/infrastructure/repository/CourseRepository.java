@@ -2,6 +2,8 @@ package com.proofchain.business.course.infrastructure.repository;
 
 import com.proofchain.business.course.domain.model.Course;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -34,4 +36,7 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     List<Course> findAllByInstitutionIdAndDeletedAtIsNull(Long institutionId);
     boolean existsByNameAndInstitutionId(String name, Long institutionId);
     boolean existsByIdAndInstitutionId(Long id, Long institutionId);
+
+    @Query("SELECT COUNT(*) FROM tb_courses WHERE institution_id = :institutionId AND deletedAs IS null")
+    Long lengthCourses(@Param("institutionId" ) Long institutionId );
 }

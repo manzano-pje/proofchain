@@ -17,7 +17,7 @@
 package com.proofchain.course.unitTest;
 
 import com.proofchain.admin.institution.infrastructure.repository.InstitutionRepository;
-import com.proofchain.business.course.application.handler.ListOneCourseHandler;
+import com.proofchain.business.course.application.query.ListOneCourseQuery;
 import com.proofchain.business.course.domain.model.Course;
 import com.proofchain.business.course.infrastructure.repository.CourseRepository;
 import com.proofchain.business.course.interfaces.dto.response.CourseResponse;
@@ -45,12 +45,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class UNI_05_ListOneCourseHandlerTest {
+class UNI_05_ListOneCourseQueryTest {
 
     @Mock private InstitutionRepository institutionRepository;
     @Mock private CourseRepository courseRepository;
     @Mock private TenantValidation tenantValidation;
-    @InjectMocks private ListOneCourseHandler listOneCourseHandler;
+    @InjectMocks private ListOneCourseQuery listOneCourseQuery;
 
     private Course buildCourse(Long id, String name, String description, int hours) {
         Course course = new Course();
@@ -73,7 +73,7 @@ class UNI_05_ListOneCourseHandlerTest {
             when(courseRepository.findByIdAndInstitutionId(courseId, institutionId))
                     .thenReturn(Optional.of(course));
 
-            CourseResponse result = listOneCourseHandler.listOneCourse(courseId);
+            CourseResponse result = listOneCourseQuery.listOneCourse(courseId);
 
             assertAll(
                     () -> assertEquals(courseId, result.id()),
@@ -98,7 +98,7 @@ class UNI_05_ListOneCourseHandlerTest {
                     .thenReturn(Optional.empty());
 
             NotFoundException ex = assertThrows(NotFoundException.class,
-                    () -> listOneCourseHandler.listOneCourse(courseId));
+                    () -> listOneCourseQuery.listOneCourse(courseId));
 
             assertEquals(CourseMessages.COURSE_NOT_FOUND, ex.getMessage());
         }
@@ -119,7 +119,7 @@ class UNI_05_ListOneCourseHandlerTest {
                     .thenReturn(Optional.empty());
 
             assertThrows(NotFoundException.class,
-                    () -> listOneCourseHandler.listOneCourse(courseId));
+                    () -> listOneCourseQuery.listOneCourse(courseId));
 
             verify(courseRepository).findByIdAndInstitutionId(courseId, currentInstitutionId);
             verify(courseRepository, never()).findByIdAndInstitutionId(courseId, otherInstitutionId);
@@ -138,7 +138,7 @@ class UNI_05_ListOneCourseHandlerTest {
                     .when(tenantValidation).validateInstitution(institutionId);
 
             assertThrows(NotFoundException.class,
-                    () -> listOneCourseHandler.listOneCourse(courseId));
+                    () -> listOneCourseQuery.listOneCourse(courseId));
 
             verify(courseRepository, never()).findByIdAndInstitutionId(courseId, institutionId);
         }
@@ -156,7 +156,7 @@ class UNI_05_ListOneCourseHandlerTest {
             when(courseRepository.findByIdAndInstitutionId(courseId, institutionId))
                     .thenReturn(Optional.of(course));
 
-            CourseResponse result = listOneCourseHandler.listOneCourse(courseId);
+            CourseResponse result = listOneCourseQuery.listOneCourse(courseId);
 
             assertAll(
                     () -> assertEquals(7L, result.id()),

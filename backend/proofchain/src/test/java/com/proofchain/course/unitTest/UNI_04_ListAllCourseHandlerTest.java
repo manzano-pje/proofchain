@@ -17,7 +17,7 @@
 package com.proofchain.course.unitTest;
 
 import com.proofchain.admin.institution.infrastructure.repository.InstitutionRepository;
-import com.proofchain.business.course.application.handler.ListAllCourseHandler;
+import com.proofchain.business.course.application.query.ListAllCourseQuery;
 import com.proofchain.business.course.domain.model.Course;
 import com.proofchain.business.course.infrastructure.repository.CourseRepository;
 import com.proofchain.business.course.interfaces.dto.response.FullCourseResponse;
@@ -48,7 +48,7 @@ public class UNI_04_ListAllCourseHandlerTest {
     @Mock private CourseRepository courseRepository;
     @Mock private InstitutionRepository institutionRepository;
     @Mock private TenantValidation tenantValidation;
-    @InjectMocks private ListAllCourseHandler listAllCourseHandler;
+    @InjectMocks private ListAllCourseQuery listAllCourseQuery;
 
     @Test
     @DisplayName("UNI_04.01 - Deve listar cursos da instituição autenticada")
@@ -70,7 +70,7 @@ public class UNI_04_ListAllCourseHandlerTest {
             when(courseRepository.findAllByInstitutionIdAndDeletedAtIsNull(institutionId))
                     .thenReturn(List.of(course1, course2));
 
-            List<FullCourseResponse> result = listAllCourseHandler.listAllCourses();
+            List<FullCourseResponse> result = listAllCourseQuery.listAllCourses();
 
             assertEquals(2, result.size());
             assertEquals("Curso A", result.get(0).name());
@@ -90,7 +90,7 @@ public class UNI_04_ListAllCourseHandlerTest {
                     .thenReturn(List.of());
 
             NotFoundException ex = assertThrows(NotFoundException.class,
-                    () -> listAllCourseHandler.listAllCourses());
+                    () -> listAllCourseQuery.listAllCourses());
 
             assertEquals(CourseMessages.COURSE_LIST_EMPTY, ex.getMessage());
         }
@@ -107,7 +107,7 @@ public class UNI_04_ListAllCourseHandlerTest {
                     .thenReturn(List.of());
 
             assertThrows(NotFoundException.class,
-                    () -> listAllCourseHandler.listAllCourses());
+                    () -> listAllCourseQuery.listAllCourses());
         }
     }
 
@@ -122,7 +122,7 @@ public class UNI_04_ListAllCourseHandlerTest {
                     .when(tenantValidation).validateInstitution(institutionId);
 
             assertThrows(NotFoundException.class,
-                    () -> listAllCourseHandler.listAllCourses());
+                    () -> listAllCourseQuery.listAllCourses());
         }
     }
 }
