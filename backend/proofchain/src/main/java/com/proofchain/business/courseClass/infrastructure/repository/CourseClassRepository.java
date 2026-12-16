@@ -73,5 +73,13 @@ public interface CourseClassRepository extends JpaRepository<CourseClass, Long> 
             Long institutionId
     );
 
+    @Query("""
+            SELECT COUNT(*) cc
+            FROM CourseClass c
+            WHERE c.institution_Id = :institutionId 
+            AND c.isActive = true
+            """)
+    Long lengthCourseClass(@Param("institutionId") Long institutionId);
+
 
 }

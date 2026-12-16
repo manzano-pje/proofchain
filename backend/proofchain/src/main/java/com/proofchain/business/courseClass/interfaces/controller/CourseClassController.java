@@ -1,5 +1,8 @@
 package com.proofchain.business.courseClass.interfaces.controller;
 
+import com.proofchain.business.courseClass.application.Query.LengthCourseClassQuery;
+import com.proofchain.business.courseClass.application.Query.ListAllCourseClassQuery;
+import com.proofchain.business.courseClass.application.Query.ListOneCourseClassQuery;
 import com.proofchain.business.courseClass.application.command.RequestCourseClassCommand;
 import com.proofchain.business.courseClass.application.handler.*;
 import com.proofchain.business.courseClass.interfaces.dto.request.AddParticipantToCourseClassRequest;
@@ -57,6 +60,7 @@ public class CourseClassController {
 //    private final DeleteCourseClassHandler delete;
     private final AddParticipantToCourseClassHandler addParticipant;
     private final DeleteParticipantToCourseClass deleteParticipant;
+    private final LengthCourseClassQuery lengthCourseClass;
 
     /*
      * =========================================================
@@ -80,6 +84,18 @@ public class CourseClassController {
     @GetMapping("/list")
     public List<ListCourseClassReturn> listAllcourseClass(){
         return listAll.listAllcourseClass();
+    }
+
+    /*
+     * =========================================================
+     * ENDPOINT: LENGTH COURSECLASS
+     * =========================================================
+     */
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
+    @GetMapping("/length")
+    public ResponseEntity<Long> lengthCourseClass(){
+        Long response = lengthCourseClass.LengthCourseClassQuery();
+        return ResponseEntity.ok(response);
     }
 
     /*
