@@ -54,6 +54,7 @@ public class CourseController {
     private final ListAllCourseHandler listAllCourses;
     private final ListOneCourseHandler listOneCourse;
     private final DeleteCourseHandler deleteCourseHandler;
+    private final LengthCourses lengthCourses;
 
     /*
      * =========================================================

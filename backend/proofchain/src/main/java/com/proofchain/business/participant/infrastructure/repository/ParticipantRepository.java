@@ -66,4 +66,7 @@ public interface ParticipantRepository extends JpaRepository<Participant, Long> 
           AND p.institution.id = :institutionId
         """)
     Page<ParticipantSumaryResponse> listParticipantSumary(@Param("institutionId") Long institutionId, Pageable pageable);
+
+    @Query("SELECT COUNT(*) FROM tb_participants WHERE institution_Id = institution and deletedAs IS null")
+    Long lengthParticipant(Long institution);
 }
