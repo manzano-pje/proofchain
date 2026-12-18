@@ -67,7 +67,6 @@ public class ListAllSumaryParticipantQuery {
         if (listParticipant.isEmpty()) {
             throw new NotFoundException(ParticipantMessages.PARTICIPANT_NOT_FOUND);
         }
-        System.out.println("\n\n\n" + listParticipant + "\n\n\n");
         return listParticipant;
     }
 }

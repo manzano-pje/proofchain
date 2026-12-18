@@ -102,29 +102,40 @@ Observações:
                   :aria-label="`Visualizar ${instructor.name}`"
                   @click="openDetails(instructor)"
                 >
-                  <span aria-hidden="true">◉</span>
+                  <BaseIcon name="view" size="md" />
                 </button>
 
                 <button
                   type="button"
                   class="instructor-page__icon-button"
+                  title="Alterar instrutor"
+                  :aria-label="`Alterar ${instructor.name}`"
+                  :disabled="isSubmitting"
+                  @click="openEdit(instructor)"
+                >
+                  <BaseIcon name="edit" size="md" />
+                </button>
+
+                <button
+                  type="button"
+                  class="instructor-page__icon-button instructor-page__icon-button--warning"
                   title="Desativar instrutor"
                   :aria-label="`Desativar ${instructor.name}`"
                   :disabled="isSubmitting"
                   @click="changeStatus(instructor, false)"
                 >
-                  <span aria-hidden="true">⏸</span>
+                  <BaseIcon name="disable" size="md" />
                 </button>
 
-                <button
+                  <button
                   type="button"
-                  class="instructor-page__icon-button instructor-page__icon-button--danger"
+                  class="instructor-page__icon-button instructor-page__icon-button--warning"
                   title="Excluir instrutor"
                   :aria-label="`Excluir ${instructor.name}`"
                   :disabled="isSubmitting"
                   @click="openDeleteConfirmation(instructor)"
                 >
-                  <span aria-hidden="true">⌫</span>
+                  <BaseIcon name="delete" size="md" />
                 </button>
               </td>
             </tr>
@@ -392,7 +403,76 @@ Observações:
         </section>
       </div>
 
-      <!-- Modal de confirmação de exclusão -->
+      <!-- Modal de alteração da situação -->
+      <div
+        v-if="isEditOpen"
+        class="instructor-page__overlay"
+        @click.self="closeEdit"
+      >
+        <section
+          class="instructor-page__modal instructor-page__modal--compact"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="instructor-edit-title"
+        >
+          <header class="instructor-page__modal-header">
+            <div>
+              <h2 id="instructor-edit-title">Alterar Instrutor</h2>
+              <p>{{ selectedInstructor?.name || 'Informações do instrutor' }}</p>
+            </div>
+            <button
+              type="button"
+              class="instructor-page__modal-close"
+              aria-label="Fechar formulário"
+              :disabled="isSubmitting"
+              @click="closeEdit"
+            >
+              ×
+            </button>
+          </header>
+
+          <div v-if="isEditLoading" class="instructor-page__state">
+            Carregando dados...
+          </div>
+
+          <div v-else class="instructor-page__field">
+            <label for="instructor-active">
+              Situação
+            </label>
+            <label class="instructor-page__checkbox-label">
+              <input
+                id="instructor-active"
+                v-model="editActive"
+                type="checkbox"
+                :disabled="isSubmitting"
+              />
+              Instrutor ativo
+            </label>
+          </div>
+
+          <footer class="instructor-page__form-actions">
+            <BaseButton
+              type="button"
+              variant="secondary"
+              :disabled="isSubmitting"
+              @click="closeEdit"
+            >
+              Cancelar
+            </BaseButton>
+
+            <BaseButton
+              type="button"
+              :loading="isSubmitting"
+              :disabled="isSubmitting || isEditLoading"
+              @click="confirmEdit"
+            >
+              Confirmar atualização
+            </BaseButton>
+          </footer>
+        </section>
+      </div>
+
+      <!-- Confirmação de exclusão -->
       <div
         v-if="isDeleteOpen"
         class="instructor-page__overlay"
@@ -405,15 +485,25 @@ Observações:
           aria-labelledby="instructor-delete-title"
           aria-describedby="instructor-delete-description"
         >
-          <h2 id="instructor-delete-title">Excluir instrutor</h2>
+          <header class="instructor-page__modal-header">
+            <div>
+              <h2 id="instructor-delete-title">Excluir instrutor</h2>
+            </div>
+            <button
+              type="button"
+              class="instructor-page__modal-close"
+              aria-label="Fechar confirmação"
+              :disabled="isSubmitting"
+              @click="closeDeleteConfirmation"
+            >
+              ×
+            </button>
+          </header>
 
           <p id="instructor-delete-description">
-            Confirma a exclusão de
+            Tem certeza que deseja excluir
             <strong>{{ instructorToDelete?.name }}</strong>?
-          </p>
-
-          <p class="instructor-page__warning">
-            A operação será enviada ao backend.
+            Essa ação não poderá ser desfeita.
           </p>
 
           <footer class="instructor-page__form-actions">
@@ -425,14 +515,14 @@ Observações:
             >
               Cancelar
             </BaseButton>
-
             <BaseButton
               type="button"
+              variant="danger"
               :loading="isSubmitting"
               :disabled="isSubmitting"
               @click="confirmDelete"
             >
-              Confirmar exclusão
+              Excluir
             </BaseButton>
           </footer>
         </section>
@@ -444,6 +534,7 @@ Observações:
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
+import BaseIcon from '@/core/components/base/BaseIcon/BaseIcon.vue'
 import { useAuthStore } from '@/modules/auth/stores/Auth.store'
 import { courseService } from '@/modules/business/services/Course.service'
 import { instructorService } from '@/modules/business/services/Instructor.service'
@@ -479,6 +570,9 @@ const pageSize = 10
 const isFormOpen = ref(false)
 const isDetailsOpen = ref(false)
 const isDetailsLoading = ref(false)
+const isEditOpen = ref(false)
+const isEditLoading = ref(false)
+const editActive = ref(true)
 const isDeleteOpen = ref(false)
 
 const selectedInstructor = ref<Instructor | null>(null)
@@ -723,6 +817,74 @@ const openDetails = async (
 const closeDetails = (): void => {
   isDetailsOpen.value = false
   selectedInstructor.value = null
+}
+
+/* ============================================================
+   Alteração
+   ============================================================ */
+
+/** Abre o formulário de alteração da situação do instrutor. */
+const openEdit = async (
+  instructor: InstructorSummary,
+): Promise<void> => {
+  const token = getAccessToken()
+  if (!token) return
+
+  selectedInstructor.value = null
+  editActive.value = true
+  isEditOpen.value = true
+  isEditLoading.value = true
+
+  try {
+    selectedInstructor.value = await instructorService.getById(instructor.id, token)
+    editActive.value = selectedInstructor.value.isActive
+  } catch (error) {
+    isEditOpen.value = false
+    notify(
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível carregar o instrutor.',
+      'error',
+    )
+  } finally {
+    isEditLoading.value = false
+  }
+}
+
+/** Fecha o formulário de alteração. */
+const closeEdit = (): void => {
+  if (isSubmitting.value) return
+  isEditOpen.value = false
+  selectedInstructor.value = null
+}
+
+/** Confirma a alteração da situação do instrutor. */
+const confirmEdit = async (): Promise<void> => {
+  const token = getAccessToken()
+  const instructor = selectedInstructor.value
+  if (!token || !instructor) return
+
+  isSubmitting.value = true
+
+  try {
+    await instructorService.update(
+      instructor.idInstructor,
+      { active: editActive.value },
+      token,
+    )
+    closeEdit()
+    await loadInstructors()
+    notify('Instrutor atualizado com sucesso.')
+  } catch (error) {
+    notify(
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível atualizar o instrutor.',
+      'error',
+    )
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 /* ============================================================

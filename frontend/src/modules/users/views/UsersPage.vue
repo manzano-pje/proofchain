@@ -3,19 +3,11 @@
 Projeto.......: ProofChain
 Módulo........: Users / Usuários
 Arquivo.......: UsersPage.vue
-Versão........: 1.0.0
+Versão........: 1.1.0
 
 Descrição:
-Página administrativa para consultar, cadastrar, atualizar
-e excluir usuários da instituição.
-
-Responsabilidades:
-- Carregar, filtrar e paginar usuários via GET /api/v1/user/list.
-- Orquestrar criação (POST /register), atualização (PATCH /update/{id})
-  e exclusão (DELETE /delete/{id}).
-- Exibir modal de visualização/edição com nome, e-mail (somente leitura),
-  perfil, status e data de criação.
-- Exibir modais de confirmação e feedback no padrão visual da plataforma.
+Página administrativa para consultar, cadastrar, atualizar,
+habilitar e desabilitar usuários da instituição.
 =========================================================
 -->
 
@@ -87,36 +79,36 @@ Responsabilidades:
             <button
               type="button"
               class="users-page__action-button"
-              :aria-label="`Visualizar usuário ${user.name}`"
               title="Visualizar usuário"
+              :aria-label="`Visualizar usuário ${user.name}`"
               @click="openViewForm(user)"
             >
-              <svg class="users-page__action-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
+              <BaseIcon name="view" size="md" />
             </button>
+
             <button
               type="button"
               class="users-page__action-button"
-              :aria-label="`Editar usuário ${user.name}`"
               title="Editar usuário"
+              :aria-label="`Editar usuário ${user.name}`"
               @click="openEditForm(user)"
             >
-              <svg class="users-page__action-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z" />
-              </svg>
+              <BaseIcon name="edit" size="md" />
             </button>
+
             <button
               type="button"
-              class="users-page__action-button users-page__action-button--danger"
-              :aria-label="`Excluir usuário ${user.name}`"
-              title="Excluir usuário"
-              @click="openDeleteConfirmation(user)"
+              class="users-page__action-button"
+              :class="
+                user.active
+                  ? 'users-page__action-button--warning'
+                  : 'users-page__action-button--success'
+              "
+              :title="user.active ? 'Desabilitar usuário' : 'Habilitar usuário'"
+              :aria-label="`${user.active ? 'Desabilitar' : 'Habilitar'} usuário ${user.name}`"
+              @click="openStatusConfirmation(user)"
             >
-              <svg class="users-page__action-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" />
-              </svg>
+              <BaseIcon :name="user.active ? 'disable' : 'enable'" size="md" />
             </button>
           </td>
         </tr>
@@ -174,7 +166,7 @@ Responsabilidades:
       </div>
 
       <div
-        v-if="pendingDeletion"
+        v-if="pendingStatusChange"
         class="users-page__confirmation-backdrop"
         @click.self="closeConfirmation"
       >
@@ -186,36 +178,41 @@ Responsabilidades:
           aria-describedby="users-confirmation-description"
         >
           <h2 id="users-confirmation-title" class="users-page__confirmation-title">
-            Excluir usuário
+            {{ pendingStatusChange.active ? 'Desabilitar usuário' : 'Habilitar usuário' }}
           </h2>
           <p
             id="users-confirmation-description"
             class="users-page__confirmation-description"
           >
-            Tem certeza que deseja excluir o usuário
-            <strong>{{ pendingDeletion.name }}</strong>
-            ({{ pendingDeletion.email }})?
+            Tem certeza que deseja
+            <strong>{{ pendingStatusChange.active ? 'desabilitar' : 'habilitar' }}</strong>
+            o usuário <strong>{{ pendingStatusChange.name }}</strong>
+            ({{ pendingStatusChange.email }})?
           </p>
           <p class="users-page__confirmation-warning">
-            Essa ação é permanente e não poderá ser desfeita.
+            {{
+              pendingStatusChange.active
+                ? 'O usuário perderá o acesso à plataforma até ser habilitado novamente.'
+                : 'O usuário voltará a ter acesso à plataforma com seu perfil atual.'
+            }}
           </p>
           <div class="users-page__confirmation-actions">
             <BaseButton
               type="button"
               variant="secondary"
-              :disabled="isDeleting"
+              :disabled="isTogglingStatus"
               @click="closeConfirmation"
             >
               Cancelar
             </BaseButton>
             <BaseButton
               type="button"
-              variant="danger"
-              :loading="isDeleting"
-              :disabled="isDeleting"
-              @click="confirmDeleteUser"
+              :variant="pendingStatusChange.active ? 'danger' : 'primary'"
+              :loading="isTogglingStatus"
+              :disabled="isTogglingStatus"
+              @click="confirmToggleUserStatus"
             >
-              Confirmar exclusão
+              {{ pendingStatusChange.active ? 'Desabilitar' : 'Habilitar' }}
             </BaseButton>
           </div>
         </section>
@@ -247,9 +244,10 @@ Responsabilidades:
 import { computed, onMounted, ref, watch } from 'vue'
 import './UsersPage.css'
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue'
+import BaseIcon from '@/core/components/base/BaseIcon/BaseIcon.vue'
 import { useAuthStore } from '@/modules/auth/stores/Auth.store'
 import FormUser from './FormUser.vue'
-import { userService } from '../services/User.service.ts'
+import { userService } from '../services/User.service'
 import {
   USER_ROLE_LABELS,
   type User,
@@ -262,11 +260,11 @@ const authStore = useAuthStore()
 const users = ref<User[]>([])
 const isLoading = ref(false)
 const isSubmitting = ref(false)
-const isDeleting = ref(false)
+const isTogglingStatus = ref(false)
 const isFormOpen = ref(false)
 const selectedUser = ref<User | null>(null)
 const formMode = ref<'create' | 'edit' | 'view'>('create')
-const pendingDeletion = ref<User | null>(null)
+const pendingStatusChange = ref<User | null>(null)
 
 const searchTerm = ref('')
 const currentPage = ref(1)
@@ -396,12 +394,10 @@ const handleFormUpdate = async (payload: UserUpdatePayload): Promise<void> => {
 
   isSubmitting.value = true
   try {
-    const updatedUser = await userService.update(token, targetUser.id, payload)
-    users.value = users.value.map((item) =>
-      item.id === updatedUser.id ? updatedUser : item,
-    )
+    await userService.update(token, targetUser.id, payload)
     isFormOpen.value = false
     selectedUser.value = null
+    await loadUsers()
     notify('Usuário atualizado com sucesso.')
   } catch (error) {
     notify(
@@ -415,35 +411,58 @@ const handleFormUpdate = async (payload: UserUpdatePayload): Promise<void> => {
   }
 }
 
-const openDeleteConfirmation = (user: User): void => {
-  pendingDeletion.value = user
+const openStatusConfirmation = (user: User): void => {
+  if (user.role === 'SUPER_ADMIN') {
+    notify('Não é permitido alterar o status de um Super Administrador.', 'error')
+    return
+  }
+  pendingStatusChange.value = { ...user }
 }
 
 const closeConfirmation = (): void => {
-  if (isDeleting.value) return
-  pendingDeletion.value = null
+  if (isTogglingStatus.value) return
+  pendingStatusChange.value = null
 }
 
-const confirmDeleteUser = async (): Promise<void> => {
-  const targetUser = pendingDeletion.value
+const confirmToggleUserStatus = async (): Promise<void> => {
+  const targetUser = pendingStatusChange.value
   const token = requireToken()
   if (!token || !targetUser) return
 
-  isDeleting.value = true
+  if (targetUser.role === 'SUPER_ADMIN') {
+    notify('Não é permitido alterar o status de um Super Administrador.', 'error')
+    return
+  }
+
+  const nextActiveState = !targetUser.active
+  isTogglingStatus.value = true
+
   try {
-    await userService.delete(token, targetUser.id)
-    users.value = users.value.filter((item) => item.id !== targetUser.id)
-    pendingDeletion.value = null
-    notify('Usuário excluído com sucesso.')
+    await userService.update(token, targetUser.id, {
+      name: targetUser.name,
+      role: targetUser.role,
+      isActive: nextActiveState,
+    })
+
+    users.value = users.value.map((item) =>
+      item.id === targetUser.id ? { ...item, active: nextActiveState } : item,
+    )
+
+    pendingStatusChange.value = null
+    notify(
+      nextActiveState
+        ? 'Usuário habilitado com sucesso.'
+        : 'Usuário desabilitado com sucesso.',
+    )
   } catch (error) {
     notify(
       error instanceof Error
         ? error.message
-        : 'Não foi possível excluir o usuário.',
+        : 'Não foi possível alterar o status do usuário.',
       'error',
     )
   } finally {
-    isDeleting.value = false
+    isTogglingStatus.value = false
   }
 }
 
