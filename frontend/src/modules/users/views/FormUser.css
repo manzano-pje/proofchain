@@ -150,7 +150,7 @@ BEM (Bloco__Elemento--Modificador)
     flex-direction: column-reverse;
   }
 
-  .form-user__actions > :deep(.button) {
+  .form-user__actions > .button {
     width: 100%;
   }
 }

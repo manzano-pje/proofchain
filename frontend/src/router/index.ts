@@ -7,7 +7,7 @@ import { canAccessAdminRoute } from '@/modules/business/types/Entity.types'
 
 
 const adminDashboardRoute = () =>
-  import('@/modules/business/views/admin/AdminLayout.vue')
+  import('@/modules/dashboard/views/Dashboard/DashboardView.vue')
 const participantRoute = () =>
   import('@/modules/business/views/admin/prticipant/ParticipantPage.vue')
 const courseRoute = () =>
@@ -67,6 +67,16 @@ const router = createRouter({
       meta: { requiresAuth: true, allowedRoles: ['Admin', 'Super_admin'] },
       children: [
         {
+          path: '',
+          redirect: { name: 'platform-dashboard' },
+        },
+        {
+          path: 'dashboard',
+          name: 'platform-dashboard',
+          component: adminDashboardRoute,
+          meta: { allowedRoles: ['Admin', 'Super_admin'] },
+        },
+        {
           path: 'instituicao',
           name: 'institution',
           component: institutionRoute,
@@ -98,6 +108,10 @@ const router = createRouter({
       component: () => import('@/modules/business/views/admin/AdminLayout.vue'),
       meta: { requiresAuth: true, allowedRoles: ['Admin'] },
       children: [
+        {
+          path: '',
+          redirect: { name: 'admin-dashboard' },
+        },
         {
           path: 'instituicao',
           name: 'institutionAdmin-institution',
