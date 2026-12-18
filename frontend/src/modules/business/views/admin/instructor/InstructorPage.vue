@@ -135,7 +135,7 @@ Observações:
                   :disabled="isSubmitting"
                   @click="openDeleteConfirmation(instructor)"
                 >
-                  <BaseIcon name="disable" size="md" />
+                  <BaseIcon name="delete" size="md" />
                 </button>
               </td>
             </tr>
@@ -471,6 +471,62 @@ Observações:
           </footer>
         </section>
       </div>
+
+      <!-- Confirmação de exclusão -->
+      <div
+        v-if="isDeleteOpen"
+        class="instructor-page__overlay"
+        @click.self="closeDeleteConfirmation"
+      >
+        <section
+          class="instructor-page__modal instructor-page__modal--compact"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="instructor-delete-title"
+          aria-describedby="instructor-delete-description"
+        >
+          <header class="instructor-page__modal-header">
+            <div>
+              <h2 id="instructor-delete-title">Excluir instrutor</h2>
+            </div>
+            <button
+              type="button"
+              class="instructor-page__modal-close"
+              aria-label="Fechar confirmação"
+              :disabled="isSubmitting"
+              @click="closeDeleteConfirmation"
+            >
+              ×
+            </button>
+          </header>
+
+          <p id="instructor-delete-description">
+            Tem certeza que deseja excluir
+            <strong>{{ instructorToDelete?.name }}</strong>?
+            Essa ação não poderá ser desfeita.
+          </p>
+
+          <footer class="instructor-page__form-actions">
+            <BaseButton
+              type="button"
+              variant="secondary"
+              :disabled="isSubmitting"
+              @click="closeDeleteConfirmation"
+            >
+              Cancelar
+            </BaseButton>
+            <BaseButton
+              type="button"
+              variant="danger"
+              :loading="isSubmitting"
+              :disabled="isSubmitting"
+              @click="confirmDelete"
+            >
+              Excluir
+            </BaseButton>
+          </footer>
+        </section>
+      </div>
     </Teleport>
   </main>
 </template>
@@ -517,8 +573,10 @@ const isDetailsLoading = ref(false)
 const isEditOpen = ref(false)
 const isEditLoading = ref(false)
 const editActive = ref(true)
+const isDeleteOpen = ref(false)
 
 const selectedInstructor = ref<Instructor | null>(null)
+const instructorToDelete = ref<InstructorSummary | null>(null)
 
 const form = ref({
   id_User: null as number | null,
