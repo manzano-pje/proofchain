@@ -16,6 +16,9 @@ public class DeleteParticipantToCourseClass {
     private final CourseClassRepository courseClassRepository;
     private final TenantValidation tenantValidation;
 
+
+    // TODO: inserir campo startIn
+
     @Transactional
     public void deleteParticipant(Long courseId, Long idParticipant){
 

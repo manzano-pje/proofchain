@@ -74,9 +74,9 @@ public interface CourseClassRepository extends JpaRepository<CourseClass, Long> 
     );
 
     @Query("""
-            SELECT COUNT(*) cc
+            SELECT COUNT(c) 
             FROM CourseClass c
-            WHERE c.institution_Id = :institutionId 
+            WHERE c.institution.id = :institutionId 
             AND c.isActive = true
             """)
     Long lengthCourseClass(@Param("institutionId") Long institutionId);

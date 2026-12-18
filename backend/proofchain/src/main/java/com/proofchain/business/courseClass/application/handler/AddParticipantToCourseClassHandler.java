@@ -25,6 +25,8 @@ public class AddParticipantToCourseClassHandler {
     private final ParticipantRepository participantRepository;
     private final TenantValidation tenantValidation;
 
+    // TODO: inserir campo startIn
+
     @Transactional
     public void addParticipant(Long courseClassId, Long participantId) {
         Long institutionId = SecurityUtils.getInstitutionId();

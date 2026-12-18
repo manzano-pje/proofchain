@@ -9,6 +9,7 @@ import com.proofchain.business.courseClass.interfaces.dto.request.AddParticipant
 import com.proofchain.business.courseClass.interfaces.dto.request.RequestCourseClassDto;
 import com.proofchain.business.courseClass.interfaces.dto.response.CourseClassReturn;
 import com.proofchain.business.courseClass.interfaces.dto.response.ListCourseClassReturn;
+import com.proofchain.business.courseClass.interfaces.dto.response.RecentCourseClassReturn;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -88,6 +89,30 @@ public class CourseClassController {
 
     /*
      * =========================================================
+     * ENDPOINT: LIST ONE COURSECLASS
+     * =========================================================
+     */
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
+    @GetMapping("/list/courseClasss/{id}")
+    public CourseClassReturn listOneCourclass(@Valid @PathVariable  Long id){
+
+        return listOne.listOneCourclass(id);
+    }
+
+    /*
+     * =========================================================
+     * ENDPOINT: LIST 4 RECENT COURSECLASS
+     * =========================================================
+     */
+//    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
+//    @GetMapping("/recentClasses")
+//    public List<RecentCourseClassReturn> recentClasses(){
+//        List response = recentClassesQuery.recentClasses();
+//        return response;
+//    }
+
+    /*
+     * =========================================================
      * ENDPOINT: LENGTH COURSECLASS
      * =========================================================
      */
@@ -98,17 +123,7 @@ public class CourseClassController {
         return ResponseEntity.ok(response);
     }
 
-    /*
-     * =========================================================
-     * ENDPOINT: LIST ONE COURSECLASS
-     * =========================================================
-     */
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
-    @GetMapping("/list/courseClasss/{id}")
-    public CourseClassReturn listOneCourclass(@Valid @PathVariable  Long id){
 
-        return listOne.listOneCourclass(id);
-    }
 
     /*
      * =========================================================

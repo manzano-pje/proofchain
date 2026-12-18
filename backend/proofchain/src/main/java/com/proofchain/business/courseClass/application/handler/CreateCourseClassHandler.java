@@ -34,6 +34,8 @@ public class CreateCourseClassHandler {
      * =========================================================
      */
 
+    // TODO: inserir campo startIn
+
     private final CourseClassRepository courseClassRepository;
     private final InstitutionRepository institutionRepository;
     private final CourseRepository courseRepository;

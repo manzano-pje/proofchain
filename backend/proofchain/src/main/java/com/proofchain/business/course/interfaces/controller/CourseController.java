@@ -137,7 +137,8 @@ public class CourseController {
                         updated.getId(),
                         updated.getName(),
                         updated.getDescription(),
-                        updated.getHours()
+                        updated.getHours(),
+                        updated.isActive()
                 )
         );
     }

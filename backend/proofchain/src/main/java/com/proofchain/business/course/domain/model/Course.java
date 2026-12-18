@@ -77,7 +77,7 @@ public class Course extends BaseEntity {
 
 
     @ManyToOne
-    @JoinColumn(name = "institution_id", nullable = false)
+    @JoinColumn(name = "institution_id")
     private Institution institution;
 
     /*
