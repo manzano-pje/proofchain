@@ -29,7 +29,7 @@ Responsabilidades:
         </label>
         <select
           id="course-class-instructor"
-          v-model.number="form.idUser"
+          v-model.number="form.idInstructor"
           class="form-course-class__select"
           :disabled="submitting"
         >
@@ -42,8 +42,8 @@ Responsabilidades:
             {{ instructor.name }}
           </option>
         </select>
-        <span v-if="errors.idUser" class="form-course-class__error">
-          {{ errors.idUser }}
+        <span v-if="errors.idInstructor" class="form-course-class__error">
+          {{ errors.idInstructor }}
         </span>
       </div>
 
@@ -130,39 +130,39 @@ const emit = defineEmits<{
 }>()
 
 const form = reactive({
-  idUser: null as number | null,
+  idInstructor: null as number | null,
   idCourse: null as number | null,
   isActive: true,
 })
 
 const errors = reactive({
-  idUser: '',
+  idInstructor: '',
   idCourse: '',
 })
 
 const validate = (): boolean => {
-  errors.idUser = form.idUser ? '' : 'Selecione um instrutor'
+  errors.idInstructor = form.idInstructor ? '' : 'Selecione um instrutor'
   errors.idCourse = form.idCourse ? '' : 'Selecione um curso'
-  return !errors.idUser && !errors.idCourse
+  return !errors.idInstructor && !errors.idCourse
 }
 
 watch(
   () => [props.mode, props.initialData] as const,
   ([mode, initialData]) => {
-    form.idUser = mode === 'edit' ? initialData?.userId ?? null : null
+    form.idInstructor = mode === 'edit' ? initialData?.userId ?? null : null
     form.idCourse = mode === 'edit' ? initialData?.courseId ?? null : null
     form.isActive = mode === 'edit' ? initialData?.isActive ?? true : true
-    errors.idUser = ''
+    errors.idInstructor = ''
     errors.idCourse = ''
   },
   { immediate: true },
 )
 
 const handleSubmit = () => {
-  if (!validate() || form.idUser === null || form.idCourse === null) return
+  if (!validate() || form.idInstructor === null || form.idCourse === null) return
 
   const payload = {
-    idUser: form.idUser,
+    idInstructor: form.idInstructor,
     idCourse: form.idCourse,
   }
 

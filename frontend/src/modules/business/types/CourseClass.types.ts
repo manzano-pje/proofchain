@@ -28,7 +28,7 @@ export interface CourseClass {
 }
 
 export interface CourseClassCreatePayload {
-  idUser: number
+  idInstructor: number
   idCourse: number
 }
 
