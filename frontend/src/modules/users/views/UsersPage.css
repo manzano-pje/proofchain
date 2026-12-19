@@ -323,9 +323,9 @@ BEM (Bloco__Elemento--Modificador)
   width: min(100%, 440px);
   padding: var(--space-xl);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .users-page__confirmation-title {
@@ -341,7 +341,7 @@ BEM (Bloco__Elemento--Modificador)
 
 .users-page__confirmation-warning {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 
@@ -359,9 +359,9 @@ BEM (Bloco__Elemento--Modificador)
   width: min(420px, calc(100% - var(--space-xl)));
   padding: var(--space-xl);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .users-page__feedback-title {

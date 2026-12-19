@@ -285,13 +285,13 @@ BEM (Bloco__Elemento--Modificador)
 
 .course-class-page__modal-subtitle {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 
 .course-class-page__modal-title {
   margin: 0;
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-xl);
   font-weight: var(--weight-bold);
 }
@@ -308,7 +308,7 @@ BEM (Bloco__Elemento--Modificador)
 }
 
 .course-class-page__class-label {
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-sm);
   font-weight: var(--weight-semibold);
 }
@@ -318,8 +318,8 @@ BEM (Bloco__Elemento--Modificador)
   padding: var(--space-sm) var(--space-md);
   border: var(--border-width-thin) solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text-primary);
+  background: var(--background);
+  color: var(--text-inverse);
   font-size: var(--font-sm);
 }
 
@@ -327,7 +327,7 @@ BEM (Bloco__Elemento--Modificador)
 .course-class-page__participant-loading {
   margin: 0;
   padding: var(--space-md) 0;
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
   text-align: center;
 }
@@ -351,14 +351,14 @@ BEM (Bloco__Elemento--Modificador)
 
 .course-class-page__detail-term {
   margin-bottom: var(--space-xs);
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-xs);
   font-weight: var(--weight-semibold);
 }
 
 .course-class-page__detail-value {
   margin: 0;
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-sm);
 }
 
@@ -390,7 +390,7 @@ BEM (Bloco__Elemento--Modificador)
 .course-class-page__participants-empty,
 .course-class-page__participants-error {
   margin: var(--space-sm) 0 0;
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 
@@ -419,9 +419,9 @@ BEM (Bloco__Elemento--Modificador)
   width: min(100%, 440px);
   padding: var(--space-xl);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .course-class-page__confirmation-title {
@@ -437,7 +437,7 @@ BEM (Bloco__Elemento--Modificador)
 
 .course-class-page__confirmation-warning {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 
@@ -455,9 +455,9 @@ BEM (Bloco__Elemento--Modificador)
   width: min(420px, calc(100% - var(--space-xl)));
   padding: var(--space-xl);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .course-class-page__feedback-title {

@@ -150,7 +150,7 @@ BEM
   align-items: center;
   justify-content: center;
   padding: var(--space-lg);
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--overlay-dark);
 }
 
 .participant-page__delete-modal {
@@ -160,17 +160,18 @@ BEM
   width: min(100%, 440px);
   padding: var(--space-xl);
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
+  color: var(--text-inverse);
 }
 
 .participant-page__delete-title {
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-lg);
 }
-.participant-page__delete-warning
+.participant-page__delete-warning,
 .participant-page__delete-message {
-  color: var(--text-secondary);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 
@@ -348,6 +349,7 @@ BEM
   border-radius: var(--radius-lg);
   background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
+  color: var(--text-inverse);
 }
 
 .participant-page__modal-header {
@@ -399,8 +401,9 @@ BEM
   padding: var(--space-xl);
   border: 1px solid var(--border-buttom);
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
+  color: var(--text-inverse);
 }
 
 .participant-page__feedback-modal h2,
@@ -409,12 +412,12 @@ BEM
 }
 
 .participant-page__feedback-modal h2 {
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-lg);
 }
 
 .participant-page__feedback-modal p {
-  color: var(--text-secondary);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 
