@@ -1,13 +1,13 @@
 package com.proofchain.business.courseClass.infrastructure.repository;
 
 import com.proofchain.business.courseClass.domain.model.CourseClass;
-import org.springframework.data.domain.Example;
+import com.proofchain.business.courseClass.interfaces.dto.response.RecentCourseClassReturn;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -74,12 +74,24 @@ public interface CourseClassRepository extends JpaRepository<CourseClass, Long> 
     );
 
     @Query("""
-            SELECT COUNT(c) 
+            SELECT COUNT(c)
             FROM CourseClass c
-            WHERE c.institution.id = :institutionId 
+            WHERE c.institution.id = :institutionId
             AND c.isActive = true
             """)
     Long lengthCourseClass(@Param("institutionId") Long institutionId);
 
-
+    @Query("""
+            SELECT new com.proofchain.business.courseClass.interfaces.dto.response.RecentCourseClassReturn(
+                   cc.id, c.name, cc.startIn, cc.finishIn)
+            FROM CourseClass cc
+            INNER JOIN cc.course c
+            WHERE cc.institution.id =:institutionId
+            AND cc.isActive = true
+            ORDER BY cc.createAt DESC, c.name ASC
+            """)
+    List<RecentCourseClassReturn> listRecentClasses(@Param("institutionId")
+                                                    Long institutionId,
+                                                    Pageable page
+                                                    );
 }

@@ -107,7 +107,7 @@ public class CourseController {
      */
 
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
-    @GetMapping("/lENGTH")
+    @GetMapping("/length")
     public ResponseEntity<Long> lengthCourses() {
 
         Long response = lengthCourses.lengthCourses();

@@ -263,15 +263,12 @@ situação dos certificados e atividades recentes.
                 >
                   <div class="dashboard-view__class-copy">
                     <strong class="dashboard-view__class-name">{{ courseClass.name }}</strong>
-                    <span class="dashboard-view__class-count">
-                      {{ courseClass.studentCount }} alunos
-                    </span>
                   </div>
                   <span
                     class="dashboard-view__class-badge"
                     :class="{
-                      'dashboard-view__class-badge--active': courseClass.status === 'Ativa',
-                      'dashboard-view__class-badge--completed': courseClass.status === 'Concluída',
+                      'dashboard-view__class-badge--in-progress': courseClass.status === 'EM ANDAMENTO',
+                      'dashboard-view__class-badge--completed': courseClass.status === 'FINALIZADO',
                     }"
                   >
                     {{ courseClass.status }}

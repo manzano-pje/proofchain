@@ -525,8 +525,7 @@ BEM (Bloco__Elemento--Modificador)
 }
 
 .dashboard-view__activity-detail,
-.dashboard-view__activity-time,
-.dashboard-view__class-count {
+.dashboard-view__activity-time {
   color: var(--text-muted);
   font-size: var(--font-xs);
 }
@@ -563,6 +562,11 @@ BEM (Bloco__Elemento--Modificador)
 .dashboard-view__class-badge--completed {
   background: var(--background);
   color: var(--text-muted);
+}
+
+.dashboard-view__class-badge--in-progress {
+  background: var(--warning-light);
+  color: var(--warning-dark, var(--warning));
 }
 
 /* =========================================================

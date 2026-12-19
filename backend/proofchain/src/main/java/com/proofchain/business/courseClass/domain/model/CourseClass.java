@@ -50,7 +50,8 @@ public class CourseClass {
     private Instant createAt;
 
     // TODO: inserir campo startIn
-    //    private Instant startIn;
+
+    private Instant startIn;
     private Instant finishIn;
 
     @UpdateTimestamp
