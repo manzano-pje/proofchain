@@ -73,7 +73,7 @@ public class Course extends BaseEntity {
     private Instant createdAt;
 
     @UpdateTimestamp
-    private Instant updateAt;
+    private Instant updatedAt;
 
 
     @ManyToOne
@@ -101,6 +101,7 @@ public class Course extends BaseEntity {
         course.hours = hours;
         course.isActive = isActive;
         course.institution = institution;
+        course.createdAt = Instant.now();
 
         return course;
     }
@@ -119,6 +120,7 @@ public class Course extends BaseEntity {
         this.description = textNormalize.normalize(description);
         this.hours = hours;
         this.isActive = isActive;
+        this.updatedAt = Instant.now();
     }
 
     /*
