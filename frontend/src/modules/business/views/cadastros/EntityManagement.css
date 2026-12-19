@@ -684,10 +684,11 @@
   max-width: 620px;
   max-height: 88vh;
   overflow: hidden;
-  border: 1px solid var(--border-focus);
+  border: 1px solid var(--border-buttom);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
+  color: var(--text-inverse);
   animation: entity-modal-in 240ms ease;
 }
 .modal-content__header {
@@ -711,6 +712,7 @@
 }
 .modal-content__title {
   overflow: hidden;
+  color: var(--text-inverse);
   font-size: var(--font-lg);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -718,7 +720,7 @@
 .modal-content__subtitle {
   overflow: hidden;
   margin-top: var(--space-xs);
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -727,7 +729,15 @@
   width: 32px;
   height: 32px;
   flex: 0 0 32px;
+  border: 1px solid var(--border-buttom);
   border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--text-inverse);
+}
+.modal-content__close:hover {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--text-primary);
 }
 .modal-content__body {
   padding: var(--space-xl);
@@ -747,10 +757,10 @@
   padding: var(--space-sm);
   border: 1px solid var(--border-buttom);
   border-radius: var(--radius-md);
-  background: var(--brand);
+  background: var(--background);
 }
 .modal-content__label {
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-xs);
   font-weight: var(--weight-bold);
   text-transform: uppercase;
@@ -758,12 +768,12 @@
 }
 .modal-content__value {
   margin: 0;
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-sm);
   word-break: break-word;
 }
 .modal-content__value--mono {
-  color: var(--text-secondary);
+  color: var(--text-disabled);
   font-family: var(--font-monospace);
   font-size: var(--font-xs);
 }

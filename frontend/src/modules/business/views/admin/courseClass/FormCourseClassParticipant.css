@@ -15,7 +15,7 @@ BEM (Bloco__Elemento--Modificador)
 
 .course-class-participant-form__class {
   margin: 0 0 var(--space-lg);
-  color: var(--text-secondary);
+  color: var(--text-inverse);
   font-size: var(--font-sm);
 }
 
@@ -28,7 +28,7 @@ BEM (Bloco__Elemento--Modificador)
 
 .course-class-participant-form__legend {
   margin-bottom: var(--space-sm);
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-sm);
   font-weight: var(--weight-semibold);
 }
@@ -39,12 +39,13 @@ BEM (Bloco__Elemento--Modificador)
   padding: 0;
   overflow-y: auto;
   list-style: none;
-  border: var(--border-width-thin) solid var(--border);
+  border: var(--border-width-thin) solid var(--border-buttom);
   border-radius: var(--radius-md);
+  background: var(--background);
 }
 
 .course-class-participant-form__item + .course-class-participant-form__item {
-  border-top: var(--border-width-thin) solid var(--border);
+  border-top: var(--border-width-thin) solid var(--border-buttom);
 }
 
 .course-class-participant-form__option {
@@ -53,24 +54,24 @@ BEM (Bloco__Elemento--Modificador)
   gap: var(--space-sm);
   min-height: 2.75rem;
   padding: var(--space-sm) var(--space-md);
-  color: var(--text-primary);
+  color: var(--text-inverse);
   cursor: pointer;
 }
 
 .course-class-participant-form__option--disabled {
-  color: var(--text-muted);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
 .course-class-participant-form__badge {
   margin-left: auto;
   font-size: var(--font-xs);
-  color: var(--text-muted);
+  color: var(--text-disabled);
 }
 
 .course-class-participant-form__state {
   padding: var(--space-lg);
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
   text-align: center;
 }

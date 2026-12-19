@@ -186,8 +186,9 @@ onMounted(loadInstitution)
   padding: var(--space-xl);
   border: 1px solid var(--border-buttom);
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
+  color: var(--text-inverse);
 }
 
 .institution-page__feedback-modal h2,
@@ -196,12 +197,12 @@ onMounted(loadInstitution)
 }
 
 .institution-page__feedback-modal h2 {
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-lg);
 }
 
 .institution-page__feedback-modal p {
-  color: var(--text-secondary);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 

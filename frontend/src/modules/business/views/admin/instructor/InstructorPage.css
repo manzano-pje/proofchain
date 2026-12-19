@@ -260,8 +260,9 @@ Descrição.....: Estilos da página de administração de instrutores.
   padding: var(--space-xl);
   border: 1px solid var(--border-buttom);
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
+  color: var(--text-inverse);
 }
 
 .instructor-page__feedback-modal h2,
@@ -270,12 +271,12 @@ Descrição.....: Estilos da página de administração de instrutores.
 }
 
 .instructor-page__feedback-modal h2 {
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-lg);
 }
 
 .instructor-page__feedback-modal p {
-  color: var(--text-secondary);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 
@@ -306,8 +307,9 @@ Descrição.....: Estilos da página de administração de instrutores.
   overflow-y: auto;
   padding: var(--space-xl);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--background-card-form);
   box-shadow: var(--shadow-xl);
+  color: var(--text-inverse);
 }
 
 .instructor-page__modal--compact {
@@ -329,14 +331,14 @@ Descrição.....: Estilos da página de administração de instrutores.
 
 .instructor-page__modal-header p {
   margin: 0.4rem 0 0;
-  color: var(--text-secondary);
+  color: var(--text-disabled);
   font-size: var(--font-sm);
 }
 
 .instructor-page__modal-close {
   border: 0;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--text-inverse);
   font-size: var(--font-2xl);
   line-height: 1;
   cursor: pointer;
@@ -350,8 +352,8 @@ Descrição.....: Estilos da página de administração de instrutores.
 .instructor-page__notice {
   padding: var(--space-md);
   border-radius: var(--radius-md);
-  color: var(--text-primary);
-  background: var(--brand-card);
+  color: var(--text-inverse);
+  background: var(--background);
   font-size: var(--font-sm);
   line-height: 1.5;
 }
@@ -362,7 +364,7 @@ Descrição.....: Estilos da página de administração de instrutores.
 }
 
 .instructor-page__field label {
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-size: var(--font-sm);
   font-weight: var(--weight-semibold);
 }
@@ -378,8 +380,8 @@ Descrição.....: Estilos da página de administração de instrutores.
   padding: 0 var(--space-md);
   border: 1px solid var(--border-buttom);
   border-radius: var(--radius-md);
-  background: var(--background-dark);
-  color: var(--text-primary);
+  background: var(--background);
+  color: var(--text-inverse);
   font: inherit;
 }
 
@@ -397,7 +399,7 @@ Descrição.....: Estilos da página de administração de instrutores.
 }
 
 .instructor-page__field small {
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-xs);
   line-height: 1.4;
 }
@@ -423,13 +425,13 @@ Descrição.....: Estilos da página de administração de instrutores.
 }
 
 .instructor-page__details dt {
-  color: var(--text-muted);
+  color: var(--text-disabled);
   font-size: var(--font-xs);
 }
 
 .instructor-page__details dd {
   margin: 0;
-  color: var(--text-primary);
+  color: var(--text-inverse);
   font-weight: var(--weight-semibold);
   overflow-wrap: anywhere;
 }
