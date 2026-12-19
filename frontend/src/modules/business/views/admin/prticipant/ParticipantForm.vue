@@ -13,6 +13,7 @@
 
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue';
+import './ParticipantForm.css';
 import BaseButton from '@/core/components/base/BaseButton/BaseButton.vue';
 import type { ParticipantRequest } from '../../../types/Participant.types';
 import { emptyParticipant } from '../../../types/Participant.types';
@@ -318,6 +319,4 @@ const title = computed(() => {
     </div>
   </form>
 </template>
-<style scoped>
-@import './ParticipantForm.css';
-</style>
+
