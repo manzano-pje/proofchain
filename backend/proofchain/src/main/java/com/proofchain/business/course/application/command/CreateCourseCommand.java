@@ -4,6 +4,8 @@ import com.proofchain.business.course.interfaces.dto.request.CourseRequestDto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import java.time.Instant;
+
 /**
  * CreateCourseCommand
  *
@@ -35,12 +37,14 @@ public class CreateCourseCommand {
     private final String description;
     private final int hours;
     private final boolean isActive;
+    private final Instant createdAt;
 
     public CreateCourseCommand(CourseRequestDto dto) {
         this.name = dto.name();
         this.description = dto.description();
         this.hours = dto.hours();
         this.isActive = dto.isActive();
+        this.createdAt = dto.createdAt();
 
     }
 }

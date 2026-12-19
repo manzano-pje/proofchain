@@ -41,8 +41,7 @@ public record CourseRequestDto(
 
     @Size(max = 200)
     String description,
-
     int hours,
-
-    boolean isActive
+    boolean isActive,
+    Instant createdAt
 ) {}

@@ -12,6 +12,7 @@ import com.proofchain.shared.util.TenantValidation;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.util.Optional;
 
 /**
@@ -96,7 +97,6 @@ public class CreateCourseHandler {
                 command.getHours(),
                 institution.get(),
                 command.isActive()
-
         );
 
         /*
