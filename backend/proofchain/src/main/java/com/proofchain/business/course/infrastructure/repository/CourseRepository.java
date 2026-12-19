@@ -37,6 +37,11 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     boolean existsByNameAndInstitutionId(String name, Long institutionId);
     boolean existsByIdAndInstitutionId(Long id, Long institutionId);
 
-    @Query("SELECT COUNT(*) FROM tb_courses WHERE institution_id = :institutionId AND deletedAs IS null")
+    @Query("""
+            SELECT COUNT(c) 
+            FROM Course c 
+            WHERE c.institution.id = :institutionId 
+
+            """)
     Long lengthCourses(@Param("institutionId" ) Long institutionId );
 }

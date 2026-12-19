@@ -1,0 +1,22 @@
+package com.proofchain.business.courseClass.application.Query;
+
+import com.proofchain.business.courseClass.infrastructure.repository.CourseClassRepository;
+import com.proofchain.shared.security.SecurityUtils;
+import com.proofchain.shared.util.TenantValidation;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@AllArgsConstructor
+public class LengthCourseClassQuery {
+
+    private final CourseClassRepository courseClassRepository;
+    private final TenantValidation tenantValidation;
+
+    public Long LengthCourseClassQuery(){
+
+        Long institutionId = SecurityUtils.getInstitutionId();
+        tenantValidation.validateInstitution(institutionId);
+        return courseClassRepository.lengthCourseClass(institutionId);
+    }
+}

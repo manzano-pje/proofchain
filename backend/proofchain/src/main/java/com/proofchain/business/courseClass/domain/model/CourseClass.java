@@ -49,7 +49,10 @@ public class CourseClass {
     @CreationTimestamp
     private Instant createAt;
 
-    private Instant finishAt;
+    // TODO: inserir campo startIn
+
+    private Instant startIn;
+    private Instant finishIn;
 
     @UpdateTimestamp
     private Instant updateAt;

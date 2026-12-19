@@ -1,11 +1,16 @@
 package com.proofchain.business.courseClass.interfaces.controller;
 
+import com.proofchain.business.courseClass.application.Query.LengthCourseClassQuery;
+import com.proofchain.business.courseClass.application.Query.ListAllCourseClassQuery;
+import com.proofchain.business.courseClass.application.Query.ListOneCourseClassQuery;
+import com.proofchain.business.courseClass.application.Query.ListRecentCourseClassQuery;
 import com.proofchain.business.courseClass.application.command.RequestCourseClassCommand;
 import com.proofchain.business.courseClass.application.handler.*;
 import com.proofchain.business.courseClass.interfaces.dto.request.AddParticipantToCourseClassRequest;
 import com.proofchain.business.courseClass.interfaces.dto.request.RequestCourseClassDto;
 import com.proofchain.business.courseClass.interfaces.dto.response.CourseClassReturn;
 import com.proofchain.business.courseClass.interfaces.dto.response.ListCourseClassReturn;
+import com.proofchain.business.courseClass.interfaces.dto.response.RecentCourseClassReturn;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -57,6 +62,8 @@ public class CourseClassController {
 //    private final DeleteCourseClassHandler delete;
     private final AddParticipantToCourseClassHandler addParticipant;
     private final DeleteParticipantToCourseClass deleteParticipant;
+    private final LengthCourseClassQuery lengthCourseClass;
+    private final ListRecentCourseClassQuery listRecentClasses;
 
     /*
      * =========================================================
@@ -93,6 +100,31 @@ public class CourseClassController {
 
         return listOne.listOneCourclass(id);
     }
+
+    /*
+     * =========================================================
+     * ENDPOINT: LIST 4 RECENT COURSECLASS
+     * =========================================================
+     */
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
+    @GetMapping("/recentClasses")
+    public List<RecentCourseClassReturn> recentClasses(){
+        return listRecentClasses.recentClasses();
+    }
+
+    /*
+     * =========================================================
+     * ENDPOINT: LENGTH COURSECLASS
+     * =========================================================
+     */
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN', 'USER')")
+    @GetMapping("/length")
+    public ResponseEntity<Long> lengthCourseClass(){
+        Long response = lengthCourseClass.LengthCourseClassQuery();
+        return ResponseEntity.ok(response);
+    }
+
+
 
     /*
      * =========================================================

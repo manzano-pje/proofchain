@@ -17,7 +17,7 @@ Responsabilidades:
 
 export type DashboardPeriod = '7d' | '30d' | '90d' | '1y'
 
-export type CourseClassStatus = 'Ativa' | 'Concluída'
+export type CourseClassStatus = 'ATIVA' | 'EM ANDAMENTO' | 'FINALIZADO'
 
 export interface PlanConsumption {
   planName: string
@@ -62,7 +62,6 @@ export interface RecentActivity {
 export interface RecentCourseClass {
   id: number
   name: string
-  studentCount: number
   status: CourseClassStatus
 }
 
