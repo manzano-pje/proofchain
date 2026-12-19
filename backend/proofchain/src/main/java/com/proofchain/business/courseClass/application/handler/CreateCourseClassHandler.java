@@ -80,6 +80,10 @@ public class CreateCourseClassHandler {
          * =========================================================
          */
         Optional<Instructor> instructor = instructorRepository.findByIdInstructorAndInstitution_IdAndInstitutionDeletedAtIsNull(command.getIdInstructor(), institutionId);
+
+        System.out.println("\n\n##########################\n");
+        System.out.println(command.getIdInstructor());
+        System.out.println("\n##########################\n\n");
         if(instructor.isEmpty()){
             throw new NotFoundException(InstructorMessages.INSTRUCTOR_NOT_FOUND);
         }

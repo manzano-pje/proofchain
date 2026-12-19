@@ -22,7 +22,7 @@ describe('courseClassService pending endpoint contracts', () => {
   })
 
   it('sends an update payload to the provisional class update route', async () => {
-    const payload = { idUser: 3, idCourse: 8, isActive: false }
+    const payload = { idInstructor: 3, idCourse: 8, isActive: false }
 
     await courseClassService.update('test-token', 12, payload)
 
@@ -67,7 +67,7 @@ describe('courseClassService pending endpoint contracts', () => {
 
     await expect(
       courseClassService.create('test-token', {
-        idUser: 3,
+        idInstructor: 3,
         idCourse: 8
 
       }),
@@ -86,7 +86,7 @@ describe('courseClassService pending endpoint contracts', () => {
 
     await expect(
       courseClassService.create('test-token', {
-        idUser: 3,
+        idInstructor: 3,
         idCourse: 8,
       }),
     ).rejects.toThrow('A turma já está cadastrada.')

@@ -13,10 +13,10 @@ import lombok.Setter;
 public class RequestCourseClassDto {
 
     @Column(nullable = false)
-    Long idInstructor;
+    private Long idInstructor;
 
     @Column(nullable = false)
-    Long idCourse;
+    private Long idCourse;
 
 }
 
