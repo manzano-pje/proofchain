@@ -124,11 +124,10 @@ const getAccessToken = (): string | null => {
 /**
  * Identifica o curso mais recente associado ao participante.
  *
- * A consulta depende dos participantes retornados pelo endpoint
- * de courseclass. Enquanto o endpoint não disponibilizar essa
- * associação, o resultado permanece como "—".
+ * Usa a associação das turmas como fallback quando o resumo do
+ * participante não informa o curso mais recente.
  */
-const latestCourseForParticipant = (participantId?: number): string => {
+const latestCourseName = (participantId?: number): string => {
   if (participantId == null) return '—'
 
   // O endpoint courseclass atualmente pode não retornar os
@@ -162,19 +161,29 @@ const latestCourseForParticipant = (participantId?: number): string => {
 /**
  * Lista de cursos disponíveis para o filtro da grade.
  */
-const courseOptions = computed(() => [...new Set(
-  courseAssignments.value
-    .map((assignment) => assignment.course?.name)
-    .filter((name): name is string => Boolean(name)),
-)])
+const courseOptions = computed(() => {
+  const uniqueCourses = new Map<string, string>()
+
+  participants.value.forEach((participant) => {
+    const name = participant.latestCourseName.trim()
+    if (!name || name === '—') return
+
+    const normalizedName = name.toLocaleLowerCase('pt-BR')
+    if (!uniqueCourses.has(normalizedName)) {
+      uniqueCourses.set(normalizedName, name)
+    }
+  })
+
+  return [...uniqueCourses.values()].sort(
+    (left, right) => left.localeCompare(right, 'pt-BR'),
+  )
+})
 
 /**
  * Indica se existem dados de curso associados aos participantes.
  */
 const hasParticipantCourseData = computed(() =>
-  participants.value.some(
-    (participant) => participant.latestCourseName !== '—',
-  ),
+  courseOptions.value.length > 0,
 )
 
 /**
@@ -191,7 +200,8 @@ const filteredParticipants = computed(() => {
 
     const matchesCourse =
       !courseFilter.value
-      || participant.latestCourseName === courseFilter.value
+      || participant.latestCourseName.trim().toLocaleLowerCase('pt-BR')
+        === courseFilter.value.toLocaleLowerCase('pt-BR')
 
     const matchesStatus =
       statusFilter.value === 'all'
@@ -273,7 +283,10 @@ const loadCourseAssignments = async (): Promise<void> => {
 
     participants.value = participants.value.map((participant) => ({
       ...participant,
-      latestCourseName: latestCourseForParticipant(participant.id),
+      latestCourseName:
+        participant.latestCourseName !== '—'
+          ? participant.latestCourseName
+          : latestCourseName(participant.id),
     }))
   } catch (error) {
     showFeedback(
@@ -313,7 +326,7 @@ const loadParticipants = async (
         clientKey: `participant-${record.id}`,
         latestCourseName:
           record.latestCourseName
-          || latestCourseForParticipant(record.id),
+          || latestCourseName(record.id),
       }),
     )
 
