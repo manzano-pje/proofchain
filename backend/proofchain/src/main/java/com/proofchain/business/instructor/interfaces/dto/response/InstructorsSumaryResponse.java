@@ -7,14 +7,20 @@ import java.time.Instant;
 public record InstructorsSumaryResponse (
     Long id,
     String name,
-    String email
+    String email,
+    String course,
+    Long idCourse,
+    boolean isActive
 ){
 
     public InstructorsSumaryResponse(Instructor instructor) {
         this(
                 instructor.getIdInstructor(),
                 instructor.getUser().getName(),
-                instructor.getUser().getEmail()
+                instructor.getUser().getEmail(),
+                instructor.getCourse().getName(),
+                instructor.getCourse().getId(),
+                instructor.isActive()
         );
     }
 }

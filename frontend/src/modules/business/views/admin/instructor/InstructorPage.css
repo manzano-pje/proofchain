@@ -85,7 +85,7 @@ Descrição.....: Estilos da página de administração de instrutores.
 
 .instructor-page__table {
   width: 100%;
-  min-width: 560px;
+  min-width: 680px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -122,6 +122,23 @@ Descrição.....: Estilos da página de administração de instrutores.
 .instructor-page__person-name {
   color: var(--text-primary);
   font-weight: var(--weight-semibold);
+}
+
+.instructor-page__status {
+  display: inline-flex;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.instructor-page__status--active {
+  background: var(--success-light);
+  color: var(--success-dark);
+}
+
+.instructor-page__status--inactive {
+  background: var(--danger-light);
+  color: var(--danger);
 }
 
 .instructor-page__actions-heading,

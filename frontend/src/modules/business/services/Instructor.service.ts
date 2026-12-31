@@ -38,7 +38,10 @@ function isInstructorSummary(value: unknown): value is InstructorSummary {
     typeof instructor.id === 'number' &&
     Number.isFinite(instructor.id) &&
     typeof instructor.name === 'string' &&
-    typeof instructor.email === 'string'
+    typeof instructor.email === 'string' &&
+    typeof instructor.course === 'string' &&
+    typeof instructor.idCourse === 'number' &&
+    typeof instructor.isActive === 'boolean'
   )
 }
 
