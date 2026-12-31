@@ -13,13 +13,11 @@ import com.proofchain.shared.exception.AlreadyExistsException;
 import com.proofchain.shared.exception.NotFoundException;
 import com.proofchain.shared.exception.messages.CourseMessages;
 import com.proofchain.shared.exception.messages.InstructorMessages;
-import com.proofchain.shared.exception.messages.UserMessage;
 import com.proofchain.shared.security.SecurityUtils;
 import com.proofchain.shared.util.TenantValidation;
-import com.proofchain.user.domain.model.User;
-import com.proofchain.user.infrastructure.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -42,6 +40,7 @@ public class CreateCourseClassHandler {
     private final InstructorRepository instructorRepository;
     private final TenantValidation tenantValidation;
 
+    @Transactional
     public void create(RequestCourseClassCommand command){
 
         /*

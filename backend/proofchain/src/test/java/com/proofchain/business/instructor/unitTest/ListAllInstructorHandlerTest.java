@@ -40,7 +40,7 @@ class ListAllInstructorHandlerTest {
 
         try (MockedStatic<SecurityUtils> securityUtils = mockStatic(SecurityUtils.class)) {
             securityUtils.when(SecurityUtils::getInstitutionId).thenReturn(institutionId);
-            when(instructorRepository.findAllByInstitution_IdAndIsActiveTrue(institutionId))
+            when(instructorRepository.findAllByInstitution(institutionId))
                     .thenReturn(List.of(instructor));
 
             List<InstructorsSumaryResponse> result = handler.listAllInstructors();
@@ -49,7 +49,7 @@ class ListAllInstructorHandlerTest {
             assertEquals(3L, result.get(0).id());
             assertEquals("Ana Silva", result.get(0).name());
             verify(tenantValidation).validateInstitution(institutionId);
-            verify(instructorRepository).findAllByInstitution_IdAndIsActiveTrue(institutionId);
+            verify(instructorRepository).findAllByInstitution(institutionId);
         }
     }
 
@@ -59,7 +59,7 @@ class ListAllInstructorHandlerTest {
 
         try (MockedStatic<SecurityUtils> securityUtils = mockStatic(SecurityUtils.class)) {
             securityUtils.when(SecurityUtils::getInstitutionId).thenReturn(institutionId);
-            when(instructorRepository.findAllByInstitution_IdAndIsActiveTrue(institutionId))
+            when(instructorRepository.findAllByInstitution(institutionId))
                     .thenReturn(List.of());
 
             assertEquals(List.of(), handler.listAllInstructors());
