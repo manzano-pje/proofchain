@@ -29,7 +29,7 @@ Dependências:
 Observações:
 - A instituição é identificada pelo backend através do token.
 - O backend exige os IDs do usuário e do curso no cadastro.
-- A listagem atual do backend retorna somente instrutores ativos.
+- A listagem do backend deve retornar instrutores ativos e inativos.
 - O handler de atualização aplica somente o campo `active`.
 =========================================================
 -->
@@ -77,6 +77,7 @@ Observações:
             <tr>
               <th scope="col">Instrutor</th>
               <th scope="col">E-mail</th>
+              <th scope="col">Situação</th>
               <th scope="col" class="instructor-page__actions-heading">
                 Ações
               </th>
@@ -94,6 +95,17 @@ Observações:
                 </span>
               </td>
               <td>{{ instructor.email }}</td>
+              <td>
+                <span
+                  class="instructor-page__status"
+                  :class="{
+                    'instructor-page__status--active': instructor.isActive,
+                    'instructor-page__status--inactive': !instructor.isActive,
+                  }"
+                >
+                  {{ instructor.isActive ? 'Ativo' : 'Inativo' }}
+                </span>
+              </td>
               <td class="instructor-page__actions">
                 <button
                   type="button"
@@ -119,12 +131,19 @@ Observações:
                 <button
                   type="button"
                   class="instructor-page__icon-button instructor-page__icon-button--warning"
-                  title="Desativar instrutor"
-                  :aria-label="`Desativar ${instructor.name}`"
+                  :title="instructor.isActive ? 'Desativar instrutor' : 'Ativar instrutor'"
+                  :aria-label="
+                    instructor.isActive
+                      ? `Desativar ${instructor.name}`
+                      : `Ativar ${instructor.name}`
+                  "
                   :disabled="isSubmitting"
-                  @click="changeStatus(instructor, false)"
+                  @click="changeStatus(instructor)"
                 >
-                  <BaseIcon name="disable" size="md" />
+                  <BaseIcon
+                    :name="instructor.isActive ? 'disable' : 'enable'"
+                    size="md"
+                  />
                 </button>
 
                   <button
@@ -140,7 +159,7 @@ Observações:
               </td>
             </tr>
             <tr v-if="paginatedInstructors.length === 0">
-              <td colspan="3" class="instructor-page__empty">
+              <td colspan="4" class="instructor-page__empty">
                 <strong>Nenhum instrutor encontrado.</strong>
                 <br />
                 <span v-if="searchTerm">
@@ -997,7 +1016,6 @@ const confirmEdit = async (): Promise<void> => {
  */
 const changeStatus = async (
   instructor: InstructorSummary,
-  active: boolean,
 ): Promise<void> => {
   const token = getAccessToken()
   if (!token) return
@@ -1006,8 +1024,10 @@ const changeStatus = async (
 
   try {
     const instructorDetails = await instructorService.getById(instructor.id, token)
+    const active = !instructorDetails.isActive
+
     await instructorService.update(
-      instructor.id,
+      instructorDetails.idInstructor,
       {
         idCourse: instructorDetails.idCourse,
         active,

@@ -21,6 +21,8 @@ export interface InstructorSummary {
   id: number
   name: string
   email: string
+  course: number
+  isActive: boolean
 }
 
 /** Resposta de GET /api/v1/instructor/get/{id}. */
