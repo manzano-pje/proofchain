@@ -13,7 +13,6 @@ import java.time.Instant;
 @Setter
 public class UpdateInstructor {
 
-    private String specialty;
-    private Instant hiringDate;
+    private Long idCourse;
     private boolean active;
 }

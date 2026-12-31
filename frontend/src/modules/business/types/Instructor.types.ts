@@ -28,6 +28,7 @@ export interface Instructor {
   idInstructor: number
   name: string
   email: string
+  idCourse: number
   course: string
   isActive: boolean
   creatAt: string
@@ -42,7 +43,6 @@ export interface InstructorCreatePayload {
 
 /** Payload aceito por PATCH /api/v1/instructor/update/{id}. */
 export interface InstructorUpdatePayload {
-  specialty?: string
-  hiringDate?: string
+  idCourse: number
   active: boolean
 }

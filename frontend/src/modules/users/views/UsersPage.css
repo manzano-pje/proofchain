@@ -330,7 +330,7 @@ BEM (Bloco__Elemento--Modificador)
 
 .users-page__confirmation-title {
   margin: 0;
-  font-size: var(--font-lg);
+  font-size: var(--font-xl);
   font-weight: var(--weight-bold);
 }
 

@@ -7,8 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
-
 @Component
 @AllArgsConstructor
 @NoArgsConstructor
@@ -16,13 +14,11 @@ import java.time.Instant;
 @Setter
 public class UpdateInstructorCommand {
 
-    private String specialty;
-    private Instant hiringDate;
+    private Long idCourse;
     private boolean isActive;
 
     public UpdateInstructorCommand(UpdateInstructor dto) {
-        this.specialty = dto.getSpecialty();
-        this.hiringDate = dto.getHiringDate();
+        this.idCourse = dto.getIdCourse();
         this.isActive = dto.isActive();
     }
 }

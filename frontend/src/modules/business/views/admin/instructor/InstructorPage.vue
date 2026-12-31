@@ -222,25 +222,11 @@ Observações:
           <header class="instructor-page__modal-header">
             <div>
               <h2 id="instructor-form-title">Novo Instrutor</h2>
-              <p>
-                Associe um usuário já cadastrado a um curso da instituição.
-              </p>
             </div>
-
-            <button
-              type="button"
-              class="instructor-page__modal-close"
-              aria-label="Fechar formulário"
-              @click="closeForm"
-            >
-              ×
-            </button>
           </header>
 
           <form class="instructor-page__form" @submit.prevent="handleCreate">
-            <div class="instructor-page__notice">
-              Selecione um usuário cadastrado e um curso disponível.
-            </div>
+
 
             <div
               v-if="isFormOptionsLoading"
@@ -351,49 +337,89 @@ Observações:
               <h2 id="instructor-details-title">Dados do Instrutor</h2>
               <p>Informações retornadas pelo cadastro.</p>
             </div>
-
-            <button
-              type="button"
-              class="instructor-page__modal-close"
-              aria-label="Fechar detalhes"
-              @click="closeDetails"
-            >
-              ×
-            </button>
           </header>
 
           <div v-if="isDetailsLoading" class="instructor-page__state">
             Carregando dados...
           </div>
 
-          <dl v-else-if="selectedInstructor" class="instructor-page__details">
-            <div>
-              <dt>Nome</dt>
-              <dd>{{ selectedInstructor.name }}</dd>
+          <form
+            v-else-if="selectedInstructor"
+            class="instructor-page__form instructor-page__details-form"
+            @submit.prevent
+          >
+            <div class="instructor-page__field">
+              <label for="instructor-details-name">Nome</label>
+              <input
+                id="instructor-details-name"
+                type="text"
+                class="instructor-page__readonly-input"
+                :value="selectedInstructor.name"
+                readonly
+                aria-readonly="true"
+              />
             </div>
-            <div>
-              <dt>E-mail</dt>
-              <dd>{{ selectedInstructor.email }}</dd>
+
+            <div class="instructor-page__field">
+              <label for="instructor-details-email">E-mail</label>
+              <input
+                id="instructor-details-email"
+                type="email"
+                class="instructor-page__readonly-input"
+                :value="selectedInstructor.email"
+                readonly
+                aria-readonly="true"
+              />
             </div>
-            <div>
-              <dt>Curso</dt>
-              <dd>{{ selectedInstructor.course || '—' }}</dd>
+
+            <div class="instructor-page__field">
+              <label for="instructor-details-course">Curso</label>
+              <input
+                id="instructor-details-course"
+                type="text"
+                class="instructor-page__readonly-input"
+                :value="selectedInstructor.course || '—'"
+                readonly
+                aria-readonly="true"
+              />
             </div>
-            <div>
-              <dt>Situação</dt>
-              <dd>
-                {{ selectedInstructor.isActive ? 'Ativo' : 'Inativo' }}
-              </dd>
+
+            <div class="instructor-page__field">
+              <label for="instructor-details-status">Situação</label>
+              <input
+                id="instructor-details-status"
+                type="text"
+                class="instructor-page__readonly-input"
+                :value="selectedInstructor.isActive ? 'Ativo' : 'Inativo'"
+                readonly
+                aria-readonly="true"
+              />
             </div>
-            <div>
-              <dt>Data de cadastro</dt>
-              <dd>{{ formatDate(selectedInstructor.creatAt) }}</dd>
+
+            <div class="instructor-page__field">
+              <label for="instructor-details-created-at">Data de cadastro</label>
+              <input
+                id="instructor-details-created-at"
+                type="text"
+                class="instructor-page__readonly-input"
+                :value="formatDate(selectedInstructor.creatAt)"
+                readonly
+                aria-readonly="true"
+              />
             </div>
-            <div>
-              <dt>Data de exclusão</dt>
-              <dd>{{ formatDate(selectedInstructor.deletedAt) }}</dd>
+
+            <div class="instructor-page__field">
+              <label for="instructor-details-deleted-at">Data de exclusão</label>
+              <input
+                id="instructor-details-deleted-at"
+                type="text"
+                class="instructor-page__readonly-input"
+                :value="formatDate(selectedInstructor.deletedAt)"
+                readonly
+                aria-readonly="true"
+              />
             </div>
-          </dl>
+          </form>
 
           <footer class="instructor-page__form-actions">
             <BaseButton type="button" @click="closeDetails">
@@ -403,14 +429,13 @@ Observações:
         </section>
       </div>
 
-      <!-- Modal de alteração da situação -->
+      <!-- Modal de alteração -->
       <div
         v-if="isEditOpen"
         class="instructor-page__overlay"
-        @click.self="closeEdit"
       >
         <section
-          class="instructor-page__modal instructor-page__modal--compact"
+          class="instructor-page__modal"
           role="dialog"
           aria-modal="true"
           aria-labelledby="instructor-edit-title"
@@ -418,57 +443,98 @@ Observações:
           <header class="instructor-page__modal-header">
             <div>
               <h2 id="instructor-edit-title">Alterar Instrutor</h2>
-              <p>{{ selectedInstructor?.name || 'Informações do instrutor' }}</p>
             </div>
-            <button
-              type="button"
-              class="instructor-page__modal-close"
-              aria-label="Fechar formulário"
-              :disabled="isSubmitting"
-              @click="closeEdit"
-            >
-              ×
-            </button>
           </header>
 
           <div v-if="isEditLoading" class="instructor-page__state">
             Carregando dados...
           </div>
 
-          <div v-else class="instructor-page__field">
-            <label for="instructor-active">
-              Situação
-            </label>
-            <label class="instructor-page__checkbox-label">
+          <form
+            v-else-if="selectedInstructor"
+            class="instructor-page__form instructor-page__details-form"
+            @submit.prevent="confirmEdit"
+          >
+            <div class="instructor-page__field">
+              <label for="instructor-edit-name">Nome do instrutor</label>
               <input
+                id="instructor-edit-name"
+                type="text"
+                class="instructor-page__readonly-input"
+                :value="selectedInstructor.name"
+                readonly
+                aria-readonly="true"
+              />
+            </div>
+
+            <div class="instructor-page__field">
+              <label for="instructor-edit-course">Curso</label>
+              <select
+                id="instructor-edit-course"
+                v-model.number="editCourseId"
+                required
+                :disabled="isSubmitting || courses.length === 0"
+              >
+                <option :value="null" disabled>Selecione um curso</option>
+                <option
+                  v-if="
+                    editCourseId !== null
+                    && !courses.some((course) => course.id === editCourseId)
+                  "
+                  :value="editCourseId"
+                >
+                  {{ selectedInstructor.course }}
+                </option>
+                <option
+                  v-for="course in courses"
+                  :key="course.id"
+                  :value="course.id"
+                >
+                  {{ course.name }}
+                </option>
+              </select>
+              <small v-if="courses.length === 0">
+                Não há cursos disponíveis para alteração.
+              </small>
+            </div>
+
+            <div class="instructor-page__field">
+              <label for="instructor-active">Situação</label>
+              <select
                 id="instructor-active"
                 v-model="editActive"
-                type="checkbox"
                 :disabled="isSubmitting"
-              />
-              Instrutor ativo
-            </label>
-          </div>
+              >
+                <option :value="true">Ativo</option>
+                <option :value="false">Inativo</option>
+              </select>
+            </div>
 
-          <footer class="instructor-page__form-actions">
-            <BaseButton
-              type="button"
-              variant="secondary"
-              :disabled="isSubmitting"
-              @click="closeEdit"
-            >
-              Cancelar
-            </BaseButton>
+            <footer class="instructor-page__form-actions">
+              <BaseButton
+                type="button"
+                variant="secondary"
+                :disabled="isSubmitting"
+                @click="closeEdit"
+              >
+                Cancelar
+              </BaseButton>
 
-            <BaseButton
-              type="button"
-              :loading="isSubmitting"
-              :disabled="isSubmitting || isEditLoading"
-              @click="confirmEdit"
-            >
-              Confirmar atualização
-            </BaseButton>
-          </footer>
+              <BaseButton
+                type="submit"
+                :loading="isSubmitting"
+                :disabled="
+                  isSubmitting
+                  || isEditLoading
+                  || editCourseId === null
+                  || !courses.some((course) => course.id === editCourseId)
+                "
+              >
+                Confirmar atualização
+              </BaseButton>
+            </footer>
+          </form>
+
         </section>
       </div>
 
@@ -573,6 +639,7 @@ const isDetailsLoading = ref(false)
 const isEditOpen = ref(false)
 const isEditLoading = ref(false)
 const editActive = ref(true)
+const editCourseId = ref<number | null>(null)
 const isDeleteOpen = ref(false)
 
 const selectedInstructor = ref<Instructor | null>(null)
@@ -642,9 +709,15 @@ const notify = (
   feedback.value = { message, type }
 }
 
-/** Fecha a mensagem de feedback. */
+/** Fecha o feedback e retorna à página principal. */
 const dismissFeedback = (): void => {
   feedback.value = null
+  isFormOpen.value = false
+  isDetailsOpen.value = false
+  isEditOpen.value = false
+  isDeleteOpen.value = false
+  selectedInstructor.value = null
+  instructorToDelete.value = null
 }
 
 /**
@@ -823,7 +896,7 @@ const closeDetails = (): void => {
    Alteração
    ============================================================ */
 
-/** Abre o formulário de alteração da situação do instrutor. */
+/** Abre o formulário de alteração do instrutor. */
 const openEdit = async (
   instructor: InstructorSummary,
 ): Promise<void> => {
@@ -832,12 +905,27 @@ const openEdit = async (
 
   selectedInstructor.value = null
   editActive.value = true
+  editCourseId.value = null
   isEditOpen.value = true
   isEditLoading.value = true
 
   try {
-    selectedInstructor.value = await instructorService.getById(instructor.id, token)
-    editActive.value = selectedInstructor.value.isActive
+    const [instructorDetails, availableCourses] = await Promise.all([
+      instructorService.getById(instructor.id, token),
+      courseService.getAll(token),
+    ])
+
+    selectedInstructor.value = instructorDetails
+    courses.value = availableCourses
+    editActive.value = instructorDetails.isActive
+    const currentCourse = availableCourses.find(
+      (course) => course.id === instructorDetails.idCourse,
+    ) ?? availableCourses.find(
+      (course) =>
+        course.name.trim().toLocaleLowerCase()
+        === instructorDetails.course.trim().toLocaleLowerCase(),
+    )
+    editCourseId.value = currentCourse?.id ?? instructorDetails.idCourse ?? null
   } catch (error) {
     isEditOpen.value = false
     notify(
@@ -864,12 +952,23 @@ const confirmEdit = async (): Promise<void> => {
   const instructor = selectedInstructor.value
   if (!token || !instructor) return
 
+  if (
+    editCourseId.value === null
+    || !courses.value.some((course) => course.id === editCourseId.value)
+  ) {
+    notify('Selecione um curso válido.', 'error')
+    return
+  }
+
   isSubmitting.value = true
 
   try {
     await instructorService.update(
       instructor.idInstructor,
-      { active: editActive.value },
+      {
+        idCourse: editCourseId.value,
+        active: editActive.value,
+      },
       token,
     )
     closeEdit()
@@ -894,9 +993,7 @@ const confirmEdit = async (): Promise<void> => {
 /**
  * Atualiza a situação do instrutor.
  *
- * O endpoint PATCH aceita o campo `active`. O handler atual
- * aplica somente esse campo; specialty e hiringDate não são
- * alterados por esta tela.
+ * O endpoint PATCH recebe o curso selecionado e a situação.
  */
 const changeStatus = async (
   instructor: InstructorSummary,
@@ -908,9 +1005,13 @@ const changeStatus = async (
   isSubmitting.value = true
 
   try {
+    const instructorDetails = await instructorService.getById(instructor.id, token)
     await instructorService.update(
       instructor.id,
-      { active },
+      {
+        idCourse: instructorDetails.idCourse,
+        active,
+      },
       token,
     )
 
