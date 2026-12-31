@@ -28,7 +28,7 @@ public class ListAllInstructorHandler {
         tenantValidation.validateInstitution(institutionId);
 
         List<Instructor> instructors =
-                instructorRepository.findAllByInstitution_IdAndIsActiveTrue(institutionId);
+                instructorRepository.findAllByInstitution(institutionId);
         List<InstructorsSumaryResponse> insntructorResponse = instructors
                 .stream()
                 .map(InstructorsSumaryResponse::new)
