@@ -323,10 +323,19 @@ Descrição.....: Estilos da página de administração de instrutores.
   gap: var(--space-md);
   margin-bottom: var(--space-xl);
 }
+/* .instructor-page__modal-header {
+  margin: 0;
+  color: var(--text-inverse);
+  font-size: var(--font-xl);
+  font-weight: var(--weight-semibold);
+} */
 
 .instructor-page__modal-header h2,
 .instructor-page__modal h2 {
   margin: 0;
+  color: var(--text-inverse);
+  font-size: var(--font-xl);
+  font-weight: var(--weight-semibold);
 }
 
 .instructor-page__modal-header p {
@@ -377,15 +386,18 @@ Descrição.....: Estilos da página de administração de instrutores.
 .instructor-page__field select {
   width: 100%;
   min-height: 2.5rem;
-  padding: 0 var(--space-md);
-  border: 1px solid var(--border-buttom);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--border-buttom);
   border-radius: var(--radius-md);
   background: var(--background);
   color: var(--text-inverse);
-  font: inherit;
+  font-size: var(--body-small);
+  font-family: var(--font-body);
+  box-shadow: 0 1px 2px var(--brand);
+  transition: all 0.2s ease;
 }
 
-.instructor-page__field input:focus-visible,
+.instructor-page__field input:focus,
 .instructor-page__field select:focus-visible {
   outline: none;
   border-color: var(--action);
@@ -402,6 +414,21 @@ Descrição.....: Estilos da página de administração de instrutores.
   color: var(--text-disabled);
   font-size: var(--font-xs);
   line-height: 1.4;
+}
+
+.instructor-page__details-form {
+  gap: var(--space-md);
+}
+
+.instructor-page__readonly-input[readonly] {
+  opacity: 0.65;
+  cursor: default;
+  box-shadow: none;
+}
+
+.instructor-page__readonly-input[readonly]:focus {
+  border-color: var(--border-buttom);
+  box-shadow: none;
 }
 
 .instructor-page__form-actions {
